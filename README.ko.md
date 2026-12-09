@@ -16,8 +16,8 @@ VCF 9은 English / 日本語 / Español / Français만 제공합니다 — 이 �
 
 - **탐색하는 대로 번역** — 클라이언트 측 DOM 텍스트 실시간 치환; 서버 변경 없음, vCenter에 아무것도 설치하지 않음.
 - **프라이버시 우선** — 페이지 내용은 절대 브라우저 밖으로 나가지 않음; 사전은 순수 데이터 JSON.
-- **언어당 5만+ 검수 용어**, VMware 공식 현지화 팩 + 현장 수집 용어로 구축.
-  중국어 간체는 일상 화면의 약 90%를 커버; 한국어/독일어/이탈리아어는 사용 가능하며 계속 개선 중 — 피드백을 환영합니다!
+- **언어당 5만+ 사전 항목**, VMware 공식 현지화 팩 + 현장 수집 용어로 구축.
+  번역 범위는 콘솔과 버전에 따라 다릅니다. 일부 항목은 기계 번역 초안입니다.
 - **폐쇄망 사용 가능** — 오프라인 패키지에 모든 사전 내장; 설치 후 네트워크 불필요.
 - **사전 자동 업데이트**(스토어 버전) — 새 용어가 CDN을 통해 설치된 사용자에게 자동 전달.
 
@@ -43,8 +43,10 @@ vCenter / VCF / Aria Ops 콘솔 열기 → 확장 아이콘 클릭 → 언어 �
 
 ## 번역되지 않은 텍스트를 발견했다면?
 
-팝업에서 **"Collect untranslated terms"** 를 켜고 해당 화면을 탐색한 뒤 **Export JSON** 또는
-**Contribute**(미리 채워진 GitHub Issue 열기)를 누르세요. 영어 UI 문자열만 전송되며 업무 데이터는 절대 포함되지 않습니다.
+팝업에서 **Collect untranslated terms**를 켜고 해당 화면을 둘러본 뒤 JSON 파일을 로컬로 내보냅니다. 파일을 확인하고 민감한 정보를 제거한 뒤 관련 UI 문자열만 공유해 주세요.
+
+[번역 의견 남기기](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml)
+
 이슈 / 새 언어 요청: <https://github.com/vcf-rosetta/vcf-rosetta/issues>
 
 ## 저장소 구조

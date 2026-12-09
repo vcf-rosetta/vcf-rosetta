@@ -1,13 +1,10 @@
 # contrib — 社区词条贡献
 
-让各地区运维一键回传"没翻到的界面词条",维护者只需 `git pull` + 合并。
+## 贡献词条
 
-## 贡献者(零门槛)
-1. 安装 Rosetta 扩展,打开弹窗,勾选 **收集未翻译词条**。
-2. 正常浏览 vCenter(任务、告警、权限等缺词页面)。
-3. 点 **一键贡献到 GitHub** → 浏览器打开预填好的 Issue → 点 **Submit**。
-   - 内容只有界面英文词条(JSON 数组),不含任何业务数据。
-   - 词条很多时,Issue 会自动只带前一批;其余用 **导出 JSON(本地)** 后拖进评论即可。
+1. 在扩展弹窗开启 **收集未翻译词条**，浏览相关页面。
+2. 点 **导出 JSON**，在本机审阅文件。
+3. 在 [词条贡献 Issue](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml) 中注明组件、版本、页面和目标语言。仅贴相关界面词条，先移除主机名、账户名和业务数据等敏感信息。
 
 ## 维护者(我只管拉)
 1. 收到带 `translation-contribution` 标签的 Issue,把里面的 JSON 数组存成文件,例如 `/tmp/terms.json`。

@@ -5,15 +5,18 @@ labels: ["i18n", "translation-contribution"]
 body:
   - type: input
     id: lang
-    attributes: { label: 目标语言 / Target language, placeholder: "如 zh-CN / ja / fr / ko" }
+    attributes: { label: 目标语言 / Target language, placeholder: "如 zh-CN / zh-TW / de / it / ko" }
     validations: { required: true }
   - type: input
     id: region
     attributes: { label: 地区或署名 / Region or credit (可选), placeholder: "CN-华东 / Zhang San" }
+  - type: input
+    id: context
+    attributes: { label: "组件、版本与页面 / Component, version and screen", placeholder: "vCenter 9.1.2 / VM overview" }
   - type: textarea
     id: terms
     attributes:
       label: 未翻译词条 JSON / Untranslated strings (JSON array)
-      description: 扩展「一键贡献」会自动填好;手动提交请贴一个 JSON 字符串数组。
+      description: 先审阅本地导出文件，去掉敏感信息，再粘贴相关界面词条的 JSON 字符串数组。
       render: json
     validations: { required: true }

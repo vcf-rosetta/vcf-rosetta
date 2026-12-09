@@ -12,6 +12,11 @@ const ext = join(here, "..");                       // browser-extension/
 const manifest = JSON.parse(readFileSync(join(ext, "manifest.json"), "utf8"));
 const ver = manifest.version;
 const OFFLINE = process.argv.includes("--offline");
+const stableName = process.argv.includes("--stable-name");
+
+if (stableName && !OFFLINE) {
+  throw new Error("--stable-name requires --offline");
+}
 
 // 上传包白名单:保持轻量 —— 只放代码与清单。词典运行时按需从语言包源下载并本地缓存。
 // 注:cwd=browser-extension/,白名单只含本目录文件;同级的 plugin/(暂缓 POC)绝不入包。
@@ -41,7 +46,8 @@ for (const p of INCLUDE) {
 
 const dist = join(ext, "dist");
 mkdirSync(dist, { recursive: true });
-const out = join(dist, `vcf-rosetta-${ver}${OFFLINE ? "-offline" : ""}.zip`);
+const filename = stableName ? "vcf-rosetta-offline.zip" : `vcf-rosetta-${ver}${OFFLINE ? "-offline" : ""}.zip`;
+const out = join(dist, filename);
 rmSync(out, { force: true });
 
 // 用系统 zip,保持目录结构;-x 排除任何意外的 dotfile
@@ -49,5 +55,5 @@ execFileSync("zip", ["-r", "-X", out, ...INCLUDE, "-x", "*/.DS_Store", "*/node_m
   cwd: ext, stdio: "inherit",
 });
 console.log(`\n打包完成:${out}`);
-if (OFFLINE) console.log("离线安装:chrome://extensions → 开发者模式 → 加载已解压(或拖入 zip)。隔离网/客户现场可用,无需 CDN。");
+if (OFFLINE) console.log("离线安装：解压 ZIP，打开 chrome://extensions → 开发者模式 → 加载已解压的文件夹。");
 else console.log("上传到 Chrome 开发者后台 → 上传新项目/新版本。清单见 store/SUBMIT-CHECKLIST.md");

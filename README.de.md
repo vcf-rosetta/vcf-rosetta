@@ -16,8 +16,8 @@ fünf gestrichenen Sprachen zurück: **简体中文 · 繁體中文 · Deutsch �
 
 - **Übersetzt beim Browsen** — clientseitige DOM-Textersetzung in Echtzeit; keine Serveränderungen, nichts wird auf vCenter installiert.
 - **Privacy by Design** — Seiteninhalte verlassen niemals den Browser; Wörterbücher sind reine Daten-JSONs.
-- **50k+ kuratierte Begriffe pro Sprache**, gebaut aus VMwares offiziellen Sprachpaketen plus Feldsammlung.
-  Vereinfachtes Chinesisch deckt ~90 % der Alltagsbildschirme ab; Deutsch/Italienisch/Koreanisch sind nutzbar und werden laufend besser — Feedback willkommen!
+- **50k+ Wörterbucheinträge pro Sprache**, gebaut aus VMwares offiziellen Sprachpaketen plus Feldsammlung.
+  Die Abdeckung hängt von Konsole und Version ab. Einige Einträge sind maschinell übersetzte Entwürfe.
 - **Air-gapped-tauglich** — das Offline-Paket bündelt alle Wörterbücher; nach der Installation ist kein Netz nötig.
 - **Selbstaktualisierende Wörterbücher** (Store-Version) — neue Begriffe erreichen installierte Nutzer automatisch per CDN.
 
@@ -43,8 +43,10 @@ vCenter- / VCF- / Aria-Ops-Konsole öffnen → Erweiterungssymbol anklicken → 
 
 ## Unübersetzten Text gefunden?
 
-Im Popup **„Collect untranslated terms"** aktivieren, die betroffenen Bildschirme durchklicken, dann **Export JSON**
-oder **Contribute** (öffnet ein vorausgefülltes GitHub Issue). Es werden nur englische UI-Strings gesendet — niemals Geschäftsdaten.
+Aktivieren Sie im Popup **Collect untranslated terms**, öffnen Sie die betroffenen Seiten und exportieren Sie die JSON-Datei lokal. Prüfen Sie die Datei und teilen Sie nur die relevanten Oberflächentexte ohne sensible Angaben.
+
+[Übersetzungsfeedback](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml)
+
 Issues / Wünsche für neue Sprachen: <https://github.com/vcf-rosetta/vcf-rosetta/issues>
 
 ## Repository-Struktur

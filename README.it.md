@@ -16,8 +16,8 @@ le cinque lingue abbandonate dalla piattaforma: **简体中文 · 繁體中文 �
 
 - **Traduce mentre navighi** — sostituzione del testo DOM lato client, in tempo reale; nessuna modifica al server, nulla da installare su vCenter.
 - **Privacy by design** — il contenuto delle pagine non lascia mai il browser; i dizionari sono JSON di soli dati.
-- **50k+ termini curati per lingua**, costruiti dai pacchetti di localizzazione ufficiali VMware più la terminologia raccolta sul campo.
-  Il cinese semplificato copre ~90% delle schermate quotidiane; italiano/tedesco/coreano sono utilizzabili e in costante miglioramento — il tuo feedback è prezioso!
+- **50k+ voci di dizionario per lingua**, costruiti dai pacchetti di localizzazione ufficiali VMware più la terminologia raccolta sul campo.
+  La copertura varia in base alla console e alla versione. Alcune voci sono bozze di traduzione automatica.
 - **Funziona air-gapped** — il pacchetto offline include tutti i dizionari; zero rete dopo l'installazione.
 - **Dizionari ad aggiornamento automatico** (versione store) — i nuovi termini raggiungono gli utenti via CDN, senza nuove release.
 
@@ -43,8 +43,10 @@ Apri la console vCenter / VCF / Aria Ops → clicca l'icona dell'estensione → 
 
 ## Hai trovato testo non tradotto?
 
-Attiva **"Collect untranslated terms"** nel popup, naviga le schermate interessate, poi **Export JSON** oppure
-**Contribute** (apre una GitHub Issue precompilata). Vengono inviate solo stringhe UI in inglese — mai dati aziendali.
+Nel popup attiva **Collect untranslated terms**, visita le pagine interessate ed esporta il file JSON in locale. Controlla il file e condividi solo le stringhe pertinenti dopo aver rimosso i dati sensibili.
+
+[Segnala una traduzione](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml)
+
 Issue / richieste di nuove lingue: <https://github.com/vcf-rosetta/vcf-rosetta/issues>
 
 ## Struttura del repository

@@ -42,4 +42,11 @@ jobs:
       - name: Pack dry-run (store zip)
         run: node browser-extension/scripts/pack-store.mjs
       - name: Pack dry-run (offline zip)
-        run: node browser-extension/scripts/pack-store.mjs --offline
+        run: |
+          node browser-extension/scripts/pack-store.mjs --offline --stable-name
+          archive=browser-extension/dist/vcf-rosetta-offline.zip
+          unzip -tq "$archive"
+          unzip -p "$archive" manifest.json | cmp - browser-extension/manifest.json
+          for dict in browser-extension/dict.*.json; do
+            unzip -p "$archive" "${dict##*/}" | cmp - "$dict"
+          done

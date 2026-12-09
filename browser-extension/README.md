@@ -107,26 +107,21 @@ node browser-extension/scripts/pack-store.mjs --offline  # 离线包(~6MB):词�
 离线包把**最新词典内置**进扩展,装上选语言即用、**全程不联网**,适合内网隔离环境和客户现场。
 > 分发渠道:**固定直链(推荐,永远指向最新离线包)**
 > <https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip>
-> [Releases](https://github.com/vcf-rosetta/vcf-rosetta/releases/latest) 页**只提供离线包**(按版本命名的
-> `vcf-rosetta-<版本>-offline.zip` + 固定名副本,均词典内置)——不再附带轻量包,避免用户下错不含词典的包;
-> 轻量版 = Chrome 应用商店渠道(`pack-store.mjs` 产出的 lite zip 仅用于商店后台上传)。
+> GitHub Releases 使用固定附件名 `vcf-rosetta-offline.zip`。轻量包仅用于 Chrome 应用商店。
 > 隔离网也可由维护者下载后经内网共享 / U 盘 / IM 转交。`dist/` 本身不入库。
 
 ### A. 维护者:产出并发布离线包
 
+在待发布的标签对应提交上打包，并将 `<版本>` 替换为 `manifest.json` 的版本号。
+
 ```bash
-git pull                                                 # 取最新词库
-node browser-extension/build-dict.mjs                    # 从 glossary 重建内置词典(★勿漏)
-node browser-extension/scripts/pack-store.mjs --offline  # 产出 dist/vcf-rosetta-<版本>-offline.zip(~6MB)
-node browser-extension/scripts/pack-store.mjs            # 产出 dist/vcf-rosetta-<版本>.zip(轻量,~63KB)
-# 发布到 GitHub Releases(版本号取 manifest.json):
-# ★ Release 只传离线包(词典内置)—— 轻量包仅用于商店后台上传,不随 Release 分发
-gh release create v<版本> browser-extension/dist/vcf-rosetta-<版本>-offline.zip -t "v<版本>" -n "离线包(词典内置)"
-# ★勿漏:同一离线包再传一份固定名副本,保持「最新离线包」直链常青:
-cp browser-extension/dist/vcf-rosetta-<版本>-offline.zip /tmp/vcf-rosetta-offline.zip
-gh release upload v<版本> /tmp/vcf-rosetta-offline.zip
+node browser-extension/scripts/validate-dicts.mjs
+node browser-extension/scripts/pack-store.mjs --offline --stable-name
+unzip -p browser-extension/dist/vcf-rosetta-offline.zip manifest.json | cmp - browser-extension/manifest.json
+gh release create 'v<版本>' browser-extension/dist/vcf-rosetta-offline.zip --verify-tag --latest -t 'v<版本>' -n '离线包，内置词典'
+curl -fL https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip -o /tmp/vcf-rosetta-offline.zip
+cmp /tmp/vcf-rosetta-offline.zip browser-extension/dist/vcf-rosetta-offline.zip
 ```
-产物在 `browser-extension/dist/`。附到对应 tag 的 Release 即可,普通使用者从 Releases 页面下载。
 
 ### B. 使用者:下载 + 导入安装(Chrome / Edge,一步步)
 
@@ -138,13 +133,13 @@ gh release upload v<版本> /tmp/vcf-rosetta-offline.zip
 4. 点左上 **「加载已解压的扩展程序 / Load unpacked」** → 选**第 1 步解压出的文件夹**(里面有 `manifest.json` 那一层)。
    > ⚠️ 是选**解压后的文件夹**,不是 zip 本身;Chrome 的「加载已解压」不接受 zip。
 5. 列表出现 **VCF Rosetta**、有图标即装好。打开 **vCenter / VCF / Aria Ops** 页面 → 点扩展图标 → **选「简体中文」** → 自动翻译。
-6. **核对版本**:点扩展弹窗,「词典」行应显示 **`zh-CN · 50401 条 · 内置`**(条数对上即最新)。
+6. **核对版本**：在扩展管理页查看扩展版本，在弹窗查看词典是否显示为「内置」。
 
 ### C. 使用者:升级到新离线包
 
 1. 维护者给新 zip(版本号更大)→ 解压。
 2. `chrome://extensions` → VCF Rosetta → 若覆盖原文件夹,点 **↻ 重新加载**;若解压到新目录,先「移除」旧的再「加载已解压」新文件夹。
-3. 回 vCenter **硬刷新**(Cmd/Ctrl+Shift+R),弹窗核对条数已变新。
+3. 回 vCenter **硬刷新**(Cmd/Ctrl+Shift+R),在扩展管理页核对版本号。
 
 > 企业批量分发:也可用浏览器的 **ExtensionInstallForcelist / 组策略**指向打包好的扩展统一推送;离线/隔离网下用解压文件夹 + 开发者模式最简单。
 
@@ -152,7 +147,7 @@ gh release upload v<版本> /tmp/vcf-rosetta-offline.zip
 
 - **翻译语言**:即开关 —— 选 `English(原文)`=不翻译;选某语言=翻译。**没有独立的"启用"开关**(选语言即生效)。
 - **强制启用的站点**:留空则自动识别(`/ui` 路径 / 标题含 vSphere、vCenter、SDDC Manager、Aria/VCF Operations、Log / Clarity 框架特征);可一键「添加/移除当前站点」。
-- **收集未翻译词条**(默认关):浏览缺词页面后,一键导出 JSON / 贡献到 GitHub / 邮件回流(见 [`../contrib/`](../contrib/))。
+- **收集未翻译词条**(默认关): 浏览缺词页面后导出本地 JSON。分享前先审阅并删除敏感信息（见 [词条贡献指南](../contrib/README.md)）。
 - 切换语言或保存后**刷新页面**生效。
 
 ## 工作原理

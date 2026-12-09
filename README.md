@@ -16,8 +16,8 @@ five languages the platform dropped: **简体中文 · 繁體中文 · Deutsch �
 
 - **Translates as you browse** — client-side DOM text replacement, in real time; no server changes, nothing installed on vCenter.
 - **Private by design** — page content never leaves your browser; dictionaries are data-only JSON.
-- **50k+ curated terms per language**, built from VMware's official localization packs plus field-collected terminology.
-  Simplified Chinese covers ~90% of everyday console screens; Traditional Chinese is close behind; de/it/ko are usable and improving.
+- **50k+ dictionary entries per language**, built from VMware's official localization packs plus field-collected terminology.
+  Dictionary coverage varies by console and version. Some entries are machine-translated drafts.
 - **Works air-gapped** — the offline pack bundles all dictionaries; zero network needed.
 - **Self-updating dictionaries** (store version) — new terms reach installed users automatically via CDN, no re-release needed.
 
@@ -44,8 +44,10 @@ Dictionaries download on demand (via jsDelivr with mirror fallbacks) and stay up
 
 ## Found untranslated text?
 
-Enable **"Collect untranslated terms"** in the popup, browse the affected screens, then **Export JSON** or
-**Contribute** (opens a pre-filled GitHub Issue). Only English UI strings are sent — never business data.
+Enable **Collect untranslated terms** in the popup, browse the affected pages, then export a local JSON file. Review the file and share only the relevant UI strings after removing sensitive details.
+
+[Translation feedback](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml)
+
 Issues / new-language requests: <https://github.com/vcf-rosetta/vcf-rosetta/issues>
 
 ## How dictionaries are delivered

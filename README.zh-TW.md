@@ -16,8 +16,8 @@ VCF 9 官方只提供 English / 日本語 / Español / Français —— 這個�
 
 - **瀏覽即翻譯** —— 純前端 DOM 即時替換;不修改 vCenter 伺服器,不在伺服器端安裝任何東西。
 - **隱私優先** —— 頁面內容絕不外傳;字典是純資料 JSON。
-- **每語言 5 萬+ 審校詞條**,基於 VMware 官方語言包 + 現場採集回流建置。
-  簡體中文已涵蓋日常介面約 90%;繁體中文緊隨其後;德/義/韓可用且持續改進。
+- **每語言 5 萬+ 字典詞條**,基於 VMware 官方語言包 + 現場採集回流建置。
+  字典涵蓋範圍依主控台與版本而異，部分詞條為機器翻譯草稿。
 - **隔離網可用** —— 離線包內建全部字典,安裝後零連線。
 - **字典自動更新**(商店版)—— 新詞條經 CDN 自動送達已安裝的使用者,無需等擴充功能改版。
 
@@ -44,8 +44,10 @@ VCF 9 官方只提供 English / 日本語 / Español / Français —— 這個�
 
 ## 發現沒翻譯的詞?
 
-在彈出視窗開啟**「收集未翻譯詞條」**,瀏覽相關頁面後點**「匯出 JSON」**或**「貢獻」**(自動開啟預填好的
-GitHub Issue)。只回傳英文介面詞條,絕不含業務資料。
+在彈出視窗開啟**「收集未翻譯詞條」**，瀏覽相關頁面後匯出本機 JSON。分享前請檢查檔案、移除敏感資訊，只提交相關介面詞條。
+
+[回報翻譯問題](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml)
+
 Bug / 新語言需求:<https://github.com/vcf-rosetta/vcf-rosetta/issues>
 
 ## 字典怎麼來
@@ -65,7 +67,7 @@ Bug / 新語言需求:<https://github.com/vcf-rosetta/vcf-rosetta/issues>
 |------|------|
 | [`browser-extension/`](browser-extension/) | **擴充功能本體**(Chrome/Edge MV3);打包與上架素材見 `scripts/` 與 `store/` |
 | [`plugin/i18n/`](plugin/i18n/) | 術語詞庫(英 → 5 種語言),字典由此建置 |
-| [`contrib/`](contrib/) | 社群詞條回流工具(採集 → Issue → 合併) |
+| [`contrib/`](contrib/) | 社群詞條回流工具(本機匯出 → 審閱 → 提交) |
 | [`docs/`](docs/) | 安裝指南(GitHub Pages)、架構、路線圖 |
 | [`plugin/`](plugin/) | (暫緩)vSphere Client remote plug-in PoC —— 程式碼保留,不部署 |
 

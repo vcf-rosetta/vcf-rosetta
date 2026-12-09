@@ -30,9 +30,9 @@ No personal data is collected. Page content is **never** sent to any server — 
 
 ## Contributing · 贡献
 
-Found UI text that isn't translated yet? In the popup, enable **"Collect untranslated terms"**, browse the pages, then **Export JSON** or **Contribute** (opens a pre-filled GitHub Issue here). Only English UI strings are sent — never business data.
+Enable **Collect untranslated terms** in the popup, browse the affected pages, then export a local JSON file. Review the file and share only the relevant UI strings after removing sensitive details.
 
-> 发现未翻译的界面词?在弹窗里开启「收集未翻译词条」,浏览相关页面后点「导出 JSON」或「贡献 GitHub」(会在本仓库打开预填的 Issue)。只回传英文界面词条,不含业务数据。
+> 在弹窗开启**「收集未翻译词条」**，浏览相关页面后导出本地 JSON。分享前请检查文件、去掉敏感信息，只提交相关界面词条。
 
 - Issues / new-language requests: <https://github.com/vcf-rosetta/vcf-rosetta/issues>
 
