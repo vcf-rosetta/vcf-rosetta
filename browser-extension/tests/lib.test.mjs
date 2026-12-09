@@ -7,6 +7,34 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const L = require('../content/lib.js');
 
+test('applyPhrases: HyperArmor 的计数和许可状态保留当前值', () => {
+  const alerts = '2–17 of 42 alerts · Last 24 hours';
+  assert.equal(L.applyPhrases(alerts, 'zh-CN'), '第 2–17 条，共 42 条警示 · 最近 24 小时');
+  assert.equal(L.applyPhrases(alerts, 'zh-TW'), '第 2–17 則，共 42 則警示 · 最近 24 小時');
+  assert.equal(L.applyPhrases(alerts, 'de'), '2–17 von 42 Warnmeldungen · Letzte 24 Std.');
+  assert.equal(L.applyPhrases(alerts, 'it'), '2–17 di 42 avvisi · Ultime 24 ore');
+  assert.equal(L.applyPhrases(alerts, 'ko'), '경고 42개 중 2~17개 · 최근 24시간');
+  assert.equal(L.applyPhrases(alerts, 'en'), alerts);
+  assert.equal(L.applyPhrases('License 000123 expires in 6 days', 'zh-CN'), '许可证 000123 将在 6 天后到期');
+  assert.equal(L.applyPhrases('admin-123', 'zh-CN'), 'admin-123');
+});
+
+test('applyPhrases: HyperArmor SSH MFA 文案保留账号、修订版和来源地址', () => {
+  const account = "Hypervisor user 'operator-7' deleted.";
+  const source = 'SSH MFA: login not completed, password accepted but no TOTP code was entered (source IP 2001:db8::7)';
+  assert.equal(L.applyPhrases(account, 'zh-CN'), '已删除虚拟机监控程序用户“operator-7”。');
+  assert.equal(L.applyPhrases(account, 'zh-TW'), '已刪除 Hypervisor 使用者「operator-7」。');
+  assert.equal(L.applyPhrases(account, 'de'), 'Hypervisor-Benutzer „operator-7“ gelöscht.');
+  assert.equal(L.applyPhrases(account, 'it'), 'Utente hypervisor «operator-7» eliminato.');
+  assert.equal(L.applyPhrases(account, 'ko'), '하이퍼바이저 사용자 ‘operator-7’이 삭제되었습니다.');
+  for (const lang of ['zh-CN', 'zh-TW', 'de', 'it', 'ko']) {
+    assert.match(L.applyPhrases(source, lang), /2001:db8::7/);
+    assert.notEqual(L.applyPhrases(source, lang), source);
+    assert.match(L.applyPhrases('Published in revision 27. Confirm hosts applied it.', lang), /27/);
+    assert.equal(L.applyPhrases('operator-7', lang), 'operator-7');
+  }
+});
+
 // ── sanitizeDict ──────────────────────────────────────────
 test('sanitizeDict: 只保留字符串值,落到无原型对象', () => {
   const d = L.sanitizeDict({ Hello: '你好', _note: '备注也是字符串,保留', n: 42, o: {}, a: [] });

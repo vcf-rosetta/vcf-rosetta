@@ -1,0 +1,2818 @@
+{
+  "_note": "VCF 9.1.2 现场 UI 词条，覆盖 HyperArmor、ESX Host Client 和 NSX。动态计数用扩展的受控模式处理。",
+  "(Updated) VMware Lifecycle Manager Generated Image (VMware, Inc.)": {
+    "de": "(Aktualisiert) Von VMware Lifecycle Manager generiertes Image (VMware, Inc.)",
+    "it": "(Aggiornata) Immagine generata da VMware Lifecycle Manager (VMware, Inc.)",
+    "ko": "(업데이트됨) VMware Lifecycle Manager에서 생성한 이미지(VMware, Inc.)"
+  },
+  "(opens in a new tab)": {
+    "de": "(öffnet in einem neuen Tab)",
+    "it": "(si apre in una nuova scheda)",
+    "ko": "(새 탭에서 열림)"
+  },
+  "(setup key version": {
+    "de": "(Einrichtungsschlüssel, Version",
+    "it": "(versione della chiave di configurazione",
+    "ko": "(설정 키 버전"
+  },
+  ", highest priority first)": {
+    "de": ", höchste Priorität zuerst)",
+    "it": ", priorità più alta per prima)",
+    "ko": ", 우선 순위가 높은 항목부터)"
+  },
+  ". Hosts apply it at their next check-in. This does not show that MFA is enforced.": {
+    "de": ". Die Hosts wenden die Änderung bei der nächsten Statusmeldung an. Ob MFA erzwungen wird, muss noch geprüft werden.",
+    "it": ". Gli host applicheranno la modifica al prossimo contatto. Resta da verificare l’applicazione dell’MFA.",
+    "ko": ". 호스트는 다음 체크인 시 변경 사항을 적용합니다. MFA가 실제로 적용되는지는 별도로 확인해야 합니다."
+  },
+  "15 to 30 days": {
+    "de": "15 bis 30 Tage",
+    "it": "Da 15 a 30 giorni",
+    "ko": "15~30일"
+  },
+  "7-day grace period · Management restrictions do not disable running Agents": {
+    "de": "7 Tage Verlängerungsfrist · Verwaltungseinschränkungen deaktivieren keine laufenden Agents",
+    "it": "Periodo di tolleranza di 7 giorni · Le restrizioni di gestione non disattivano gli agenti in esecuzione",
+    "ko": "7일의 유예 기간 · 관리 제한으로 실행 중인 에이전트가 비활성화되지는 않습니다"
+  },
+  ": newly attached": {
+    "de": ": neu zugeordnet",
+    "it": ": appena associato",
+    "ko": ": 새로 연결됨"
+  },
+  "<url>/api/v1/auth/oidc/callback": {
+    "de": "<url>/api/v1/auth/oidc/callback",
+    "it": "<url>/api/v1/auth/oidc/callback",
+    "ko": "<url>/api/v1/auth/oidc/callback"
+  },
+  "A host with no successful Agent check-in for the configured days releases its cores.": {
+    "de": "Wenn sich der Agent eines Hosts für die konfigurierte Anzahl von Tagen nicht erfolgreich meldet, werden die Kerne des Hosts freigegeben.",
+    "it": "Se l'agente di un host non effettua correttamente il check-in per il numero di giorni configurato, i core dell'host vengono rilasciati.",
+    "ko": "구성된 일수 동안 에이전트 체크인이 성공하지 않으면 해당 호스트의 코어가 해제됩니다."
+  },
+  "A rule created from a file is not enforced until it is added to a Policy and that Policy is published to its Groups.": {
+    "de": "Eine aus einer Datei erstellte Regel wird erst durchgesetzt, wenn sie einer Richtlinie hinzugefügt und diese für ihre Gruppen veröffentlicht wurde.",
+    "it": "Una regola creata da un file viene applicata solo dopo essere stata aggiunta a un criterio pubblicato nei gruppi associati.",
+    "ko": "파일에서 생성한 규칙은 정책에 추가되고 해당 정책이 그룹에 게시된 후에 적용됩니다."
+  },
+  "A temporarily offline host still counts until that window passes.": {
+    "de": "Ein vorübergehend nicht erreichbarer Host zählt bis zum Ende dieses Zeitraums weiter.",
+    "it": "Un host temporaneamente offline continua a essere conteggiato fino alla fine di questo periodo.",
+    "ko": "일시적으로 오프라인 상태인 호스트도 해당 기간이 끝날 때까지 계속 계산됩니다."
+  },
+  "API access": {
+    "de": "API-Zugriff",
+    "it": "Accesso API",
+    "ko": "API 액세스"
+  },
+  "API token access": {
+    "de": "API-Tokenzugriff",
+    "it": "Accesso con token API",
+    "ko": "API 토큰 액세스"
+  },
+  "AUDIT": {
+    "de": "Überwachung",
+    "it": "Controllo",
+    "ko": "감사"
+  },
+  "About Hypervisor Protection": {
+    "de": "Informationen zum Hypervisor-Schutz",
+    "it": "Informazioni sulla protezione dell'hypervisor",
+    "ko": "하이퍼바이저 보호 정보"
+  },
+  "Access control tampering": {
+    "de": "Manipulation der Zugriffskontrolle",
+    "it": "Manomissione del controllo degli accessi",
+    "ko": "액세스 제어 변조"
+  },
+  "Account tampering": {
+    "de": "Kontomanipulation",
+    "it": "Manomissione degli account",
+    "ko": "계정 변조"
+  },
+  "Acknowledge selected": {
+    "de": "Ausgewählte Warnmeldungen bestätigen",
+    "it": "Prendi in carico gli avvisi selezionati",
+    "ko": "선택한 경고 확인"
+  },
+  "Action *": {
+    "de": "Aktion *",
+    "it": "Azione *",
+    "ko": "작업 *"
+  },
+  "Action: All": {
+    "de": "Aktion: Alle",
+    "it": "Azione: Tutte",
+    "ko": "작업: 모두"
+  },
+  "Active Security Alerts": {
+    "de": "Aktive Sicherheitswarnmeldungen",
+    "it": "Avvisi di sicurezza attivi",
+    "ko": "활성 보안 경고"
+  },
+  "Actor": {
+    "de": "Akteur",
+    "it": "Attore",
+    "ko": "행위자"
+  },
+  "Actor IP": {
+    "de": "IP-Adresse des Akteurs",
+    "it": "Indirizzo IP dell’attore",
+    "ko": "행위자 IP 주소"
+  },
+  "Add Connection": {
+    "de": "Verbindung hinzufügen",
+    "it": "Aggiungi connessione",
+    "ko": "연결 추가"
+  },
+  "Add Hypervisor User": {
+    "de": "Hypervisor-Benutzer hinzufügen",
+    "it": "Aggiungi utente hypervisor",
+    "ko": "하이퍼바이저 사용자 추가"
+  },
+  "Add a destination to forward events, audit logs, or alerts.": {
+    "de": "Fügen Sie ein Ziel für die Weiterleitung von Ereignissen, Überwachungsprotokollen oder Warnmeldungen hinzu.",
+    "it": "Aggiungi una destinazione per inoltrare eventi, registri di controllo o avvisi.",
+    "ko": "이벤트, 감사 로그 또는 경고를 전달할 대상을 추가합니다."
+  },
+  "Add a user, or import several from a CSV file, to set up SSH MFA. Members of a selected group who are not enrolled get no SSH MFA rule or credential.": {
+    "de": "Fügen Sie zur Einrichtung der SSH-MFA einen Benutzer hinzu oder importieren Sie mehrere aus einer CSV-Datei. Nicht registrierte Mitglieder einer ausgewählten Gruppe erhalten weder eine SSH-MFA-Regel noch Anmeldedaten.",
+    "it": "Per configurare l’MFA SSH, aggiungi un utente o importane più di uno da un file CSV. I membri non registrati del gruppo selezionato non ricevono regole o credenziali MFA SSH.",
+    "ko": "SSH MFA를 설정하려면 사용자를 추가하거나 CSV 파일에서 여러 사용자를 가져오세요. 선택한 그룹에서 등록되지 않은 멤버에게는 SSH MFA 규칙이나 자격 증명이 부여되지 않습니다."
+  },
+  "Add mapping": {
+    "de": "Zuordnung hinzufügen",
+    "it": "Aggiungi mappatura",
+    "ko": "매핑 추가"
+  },
+  "Add rules for specific users": {
+    "de": "Regeln für bestimmte Benutzer hinzufügen",
+    "it": "Aggiungi regole per utenti specifici",
+    "ko": "특정 사용자의 규칙 추가"
+  },
+  "Add server": {
+    "de": "Server hinzufügen",
+    "it": "Aggiungi server",
+    "ko": "서버 추가"
+  },
+  "After expiration, there is a 7-day renewal grace period. After the grace period, console use is restricted.": {
+    "de": "Nach Ablauf der Lizenz gilt eine Verlängerungsfrist von 7 Tagen. Danach ist die Nutzung der Konsole eingeschränkt.",
+    "it": "Dopo la scadenza è previsto un periodo di tolleranza di 7 giorni per il rinnovo. Al termine di questo periodo, l'uso della console è limitato.",
+    "ko": "만료 후 갱신을 위한 7일의 유예 기간이 있습니다. 유예 기간이 지나면 콘솔 사용이 제한됩니다."
+  },
+  "After you save, the authenticator setup (QR code and manual setup key) is shown once.": {
+    "de": "Nach dem Speichern werden die Einrichtungsdaten des Authentifikators (QR-Code und manueller Einrichtungsschlüssel) einmalig angezeigt.",
+    "it": "Dopo il salvataggio, i dati per configurare l’autenticatore (codice QR e chiave di configurazione manuale) vengono mostrati una sola volta.",
+    "ko": "저장 후 인증 앱 설정 정보(QR 코드 및 수동 설정 키)가 한 번만 표시됩니다."
+  },
+  "Agent Health": {
+    "de": "Agentzustand",
+    "it": "Stato di integrità dell'agente",
+    "ko": "에이전트 상태"
+  },
+  "Agent VIB": {
+    "de": "Agent-VIB",
+    "it": "VIB dell'agente",
+    "ko": "에이전트 VIB"
+  },
+  "Agent check-in": {
+    "de": "Agent-Check-in",
+    "it": "Check-in dell'agente",
+    "ko": "에이전트 체크인"
+  },
+  "Agent commands": {
+    "de": "Agent-Befehle",
+    "it": "Comandi dell'agente",
+    "ko": "에이전트 명령"
+  },
+  "Agent rollout and enrollment status": {
+    "de": "Bereitstellungs- und Registrierungsstatus der Agents",
+    "it": "Stato di distribuzione e registrazione degli agenti",
+    "ko": "에이전트 배포 및 등록 상태"
+  },
+  "Agent rollout and enrollment visibility across your hypervisors.": {
+    "de": "Überblick über die Bereitstellung und Registrierung von Agents auf Ihren Hypervisoren.",
+    "it": "Visualizza la distribuzione e la registrazione degli agenti negli hypervisor.",
+    "ko": "하이퍼바이저의 에이전트 배포 및 등록 현황을 확인합니다."
+  },
+  "Agent routes": {
+    "de": "Agent-API-Routen",
+    "it": "Route API degli agenti",
+    "ko": "에이전트 API 경로"
+  },
+  "Agent running": {
+    "de": "Agent wird ausgeführt",
+    "it": "Agente in esecuzione",
+    "ko": "에이전트 실행 중"
+  },
+  "Agent status": {
+    "de": "Agentstatus",
+    "it": "Stato dell'agente",
+    "ko": "에이전트 상태"
+  },
+  "Agent version": {
+    "de": "Agentversion",
+    "it": "Versione dell'agente",
+    "ko": "에이전트 버전"
+  },
+  "Agent-reported security activity.": {
+    "de": "Von Agents gemeldete Sicherheitsaktivität.",
+    "it": "Attività di sicurezza segnalata dagli agenti.",
+    "ko": "에이전트가 보고한 보안 활동입니다."
+  },
+  "Alert Rules": {
+    "de": "Warnmeldungsregeln",
+    "it": "Regole di avviso",
+    "ko": "경고 규칙"
+  },
+  "Alert rules": {
+    "de": "Warnmeldungsregeln",
+    "it": "Regole di avviso",
+    "ko": "경고 규칙"
+  },
+  "Alert summary": {
+    "de": "Zusammenfassung der Warnmeldung",
+    "it": "Riepilogo dell’avviso",
+    "ko": "경고 요약"
+  },
+  "Alerts and triage actions": {
+    "de": "Warnmeldungen und Maßnahmen zur Ersteinschätzung",
+    "it": "Avvisi e azioni di triage",
+    "ko": "경고 및 초기 분류 작업"
+  },
+  "All API tokens": {
+    "de": "Alle API-Token",
+    "it": "Tutti i token API",
+    "ko": "모든 API 토큰"
+  },
+  "All Agent VIB states": {
+    "de": "Alle Agent-VIB-Status",
+    "it": "Tutti gli stati dei VIB dell'agente",
+    "ko": "모든 에이전트 VIB 상태"
+  },
+  "All Alerts (Any State)": {
+    "de": "Alle Warnmeldungen (beliebiger Status)",
+    "it": "Tutti gli avvisi (qualsiasi stato)",
+    "ko": "모든 경고(모든 상태)"
+  },
+  "All Classes": {
+    "de": "Alle Klassen",
+    "it": "Tutte le classi",
+    "ko": "모든 클래스"
+  },
+  "All Group modes": {
+    "de": "Alle Gruppenmodi",
+    "it": "Tutte le modalità del gruppo",
+    "ko": "모든 그룹 모드"
+  },
+  "All Help topics": {
+    "de": "Alle Hilfethemen",
+    "it": "Tutti gli argomenti della guida",
+    "ko": "모든 도움말 항목"
+  },
+  "All Operations": {
+    "de": "Alle Vorgänge",
+    "it": "Tutte le operazioni",
+    "ko": "모든 작업"
+  },
+  "All Origins": {
+    "de": "Alle Ursprünge",
+    "it": "Tutte le origini",
+    "ko": "모든 발생 위치"
+  },
+  "All Outcomes": {
+    "de": "Alle Ergebnisse",
+    "it": "Tutti gli esiti",
+    "ko": "모든 결과"
+  },
+  "All Rule Types": {
+    "de": "Alle Regeltypen",
+    "it": "Tutti i tipi di regola",
+    "ko": "모든 규칙 유형"
+  },
+  "All Rules": {
+    "de": "Alle Regeln",
+    "it": "Tutte le regole",
+    "ko": "모든 규칙"
+  },
+  "All Severities": {
+    "de": "Alle Schweregrade",
+    "it": "Tutti i livelli di gravità",
+    "ko": "모든 심각도"
+  },
+  "All Statuses": {
+    "de": "Alle Status",
+    "it": "Tutti gli stati",
+    "ko": "모든 상태"
+  },
+  "All connection states": {
+    "de": "Alle Verbindungsstatus",
+    "it": "Tutti gli stati di connessione",
+    "ko": "모든 연결 상태"
+  },
+  "All enrollment states": {
+    "de": "Alle Registrierungsstatus",
+    "it": "Tutti gli stati di registrazione",
+    "ko": "모든 등록 상태"
+  },
+  "All files": {
+    "de": "Alle Dateien",
+    "it": "Tutti i file",
+    "ko": "모든 파일"
+  },
+  "All global states": {
+    "de": "Alle globalen Zustände",
+    "it": "Tutti gli stati globali",
+    "ko": "모든 전역 상태"
+  },
+  "All licensing statuses": {
+    "de": "Alle Lizenzstatus",
+    "it": "Tutti gli stati di licenza",
+    "ko": "모든 라이선스 상태"
+  },
+  "All modes": {
+    "de": "Alle Modi",
+    "it": "Tutte le modalità",
+    "ko": "모든 모드"
+  },
+  "All roles": {
+    "de": "Alle Rollen",
+    "it": "Tutti i ruoli",
+    "ko": "모든 역할"
+  },
+  "All runtime outcomes": {
+    "de": "Alle Laufzeitergebnisse",
+    "it": "Tutti gli esiti di runtime",
+    "ko": "모든 런타임 결과"
+  },
+  "All sources": {
+    "de": "Alle Quellen",
+    "it": "Tutte le origini",
+    "ko": "모든 소스"
+  },
+  "All states": {
+    "de": "Alle Zustände",
+    "it": "Tutti gli stati",
+    "ko": "모든 상태"
+  },
+  "All statuses": {
+    "de": "Alle Status",
+    "it": "Tutti gli stati",
+    "ko": "모든 상태"
+  },
+  "All up to date": {
+    "de": "Alles auf dem neuesten Stand",
+    "it": "Tutto aggiornato",
+    "ko": "모두 최신 상태"
+  },
+  "All vCenters": {
+    "de": "Alle vCenter",
+    "it": "Tutti i vCenter",
+    "ko": "모든 vCenter"
+  },
+  "Allow ESX Quick Boot compatibility check": {
+    "de": "ESX Quick Boot-Kompatibilitätsprüfung zulassen",
+    "it": "Consenti la verifica di compatibilità di ESX Quick Boot",
+    "ko": "ESX Quick Boot 호환성 검사 허용"
+  },
+  "Allow ESX Quick Boot ramdisk load": {
+    "de": "Laden der ESX Quick Boot-RAM-Disk zulassen",
+    "it": "Consenti il caricamento del ramdisk di ESX Quick Boot",
+    "ko": "ESX Quick Boot RAM 디스크 로드 허용"
+  },
+  "Allow SDDC LSI storage controller management": {
+    "de": "Verwaltung des SDDC-LSI-Speichercontrollers zulassen",
+    "it": "Consenti la gestione del controller di storage LSI SDDC",
+    "ko": "SDDC LSI 스토리지 컨트롤러 관리 허용"
+  },
+  "Allow SDDC SSD identification": {
+    "de": "SDDC-SSD-Erkennung zulassen",
+    "it": "Consenti l'identificazione degli SSD SDDC",
+    "ko": "SDDC SSD 식별 허용"
+  },
+  "Allow SDDC SSD identification (5.0)": {
+    "de": "SDDC-SSD-Erkennung (5.0) zulassen",
+    "it": "Consenti l'identificazione degli SSD SDDC (5.0)",
+    "ko": "SDDC SSD 식별(5.0) 허용"
+  },
+  "Allow Tanzu Spherelet / CRX Pod Execution": {
+    "de": "Ausführung von Tanzu Spherelet / CRX Pod zulassen",
+    "it": "Consenti l'esecuzione di Tanzu Spherelet / CRX Pod",
+    "ko": "Tanzu Spherelet / CRX Pod 실행 허용"
+  },
+  "Allow ramdisk cleanup": {
+    "de": "Bereinigung der RAM-Disk zulassen",
+    "it": "Consenti la pulizia del ramdisk",
+    "ko": "RAM 디스크 정리 허용"
+  },
+  "Allow vm-support": {
+    "de": "vm-support zulassen",
+    "it": "Consenti vm-support",
+    "ko": "vm-support 허용"
+  },
+  "Application Timeout": {
+    "de": "Anwendungszeitüberschreitung",
+    "it": "Timeout dell'applicazione",
+    "ko": "애플리케이션 시간 초과"
+  },
+  "Applied by host": {
+    "de": "Vom Host angewendet",
+    "it": "Applicato dall’host",
+    "ko": "호스트 적용 완료"
+  },
+  "Applied by host means the host acknowledged the revision, not that MFA works. Enforcement is verified only by a test SSH login on a compatible Agent; the Console cannot see it. An older Agent may apply the revision without enforcing it. Test with one dedicated user and keep ESX host client or DCUI access.": {
+    "de": "„Vom Host angewendet“ bedeutet, dass der Host die Revision bestätigt hat. Ob MFA erzwungen wird, lässt sich nur durch eine SSH-Testanmeldung bei einem kompatiblen Agenten prüfen. Die Konsole kann das nicht erkennen. Ein älterer Agent kann die Revision anwenden, ohne MFA zu erzwingen. Testen Sie mit einem dedizierten Benutzer und halten Sie den Zugriff auf den ESX Host Client oder die DCUI verfügbar.",
+    "it": "«Applicato dall’host» indica che l’host ha confermato la revisione. Per verificare l’applicazione dell’MFA, occorre provare un accesso SSH con un agente compatibile. La console non è in grado di verificarla. Un agente meno recente può applicare la revisione senza imporre l’MFA. Esegui il test con un utente dedicato e mantieni disponibile l’accesso a ESX Host Client o alla DCUI.",
+    "ko": "‘호스트 적용 완료’는 호스트가 리비전을 확인했다는 의미입니다. MFA가 실제로 적용됐는지 확인하려면 호환되는 에이전트에서 SSH 로그인을 테스트해야 합니다. 콘솔에서는 이 상태를 확인할 수 없습니다. 이전 버전 에이전트는 MFA를 적용하지 않고도 리비전을 반영할 수 있습니다. 전용 사용자 한 명으로 테스트하고 ESX Host Client 또는 DCUI에 계속 액세스할 수 있게 하세요."
+  },
+  "Applied revision": {
+    "de": "Angewendete Revision",
+    "it": "Revisione applicata",
+    "ko": "적용된 리비전"
+  },
+  "Applied revision matches": {
+    "de": "Angewendete Revision stimmt überein",
+    "it": "La revisione applicata corrisponde",
+    "ko": "적용된 개정 버전 일치"
+  },
+  "Approved": {
+    "de": "Genehmigt",
+    "it": "Approvato",
+    "ko": "승인됨"
+  },
+  "Approved, unapproved and banned prevalence": {
+    "de": "Verbreitung genehmigter, nicht genehmigter und gesperrter Dateien",
+    "it": "Diffusione dei file approvati, non approvati e bloccati",
+    "ko": "승인됨, 승인되지 않음 및 금지된 파일의 분포"
+  },
+  "Arbitrary python usage": {
+    "de": "Beliebige Python-Nutzung",
+    "it": "Utilizzo arbitrario di Python",
+    "ko": "임의의 Python 사용"
+  },
+  "Assign Rules": {
+    "de": "Regeln zuweisen",
+    "it": "Assegna regole",
+    "ko": "규칙 할당"
+  },
+  "Associated Hypervisors": {
+    "de": "Zugeordnete Hypervisoren",
+    "it": "Hypervisor associati",
+    "ko": "연결된 하이퍼바이저"
+  },
+  "Audit": {
+    "de": "Überwachung",
+    "it": "Controllo",
+    "ko": "감사"
+  },
+  "Audit only": {
+    "de": "Nur protokollieren",
+    "it": "Solo audit",
+    "ko": "감사만 수행"
+  },
+  "Audits and records policy violations, but does not block.": {
+    "de": "Überwacht und protokolliert Richtlinienverstöße, blockiert sie jedoch nicht.",
+    "it": "Controlla e registra le violazioni dei criteri senza bloccarle.",
+    "ko": "정책 위반을 감사하고 기록하지만 차단하지 않습니다."
+  },
+  "Authenticator Status": {
+    "de": "Status der Authentifikator-App",
+    "it": "Stato dell’app di autenticazione",
+    "ko": "인증 앱 상태"
+  },
+  "Authenticator setup": {
+    "de": "Authenticator-Einrichtung",
+    "it": "Configurazione dell’autenticatore",
+    "ko": "인증 앱 설정"
+  },
+  "Auto-Enroll": {
+    "de": "Automatisch registrieren",
+    "it": "Registrazione automatica",
+    "ko": "자동 등록"
+  },
+  "Automatic enrollment": {
+    "de": "Automatische Registrierung",
+    "it": "Registrazione automatica",
+    "ko": "자동 등록"
+  },
+  "Available cores": {
+    "de": "Verfügbare Kerne",
+    "it": "Core disponibili",
+    "ko": "사용 가능한 코어"
+  },
+  "Avoid an SSH lockout": {
+    "de": "SSH-Aussperrung vermeiden",
+    "it": "Evita di perdere l’accesso SSH",
+    "ko": "SSH 로그인 차단 방지"
+  },
+  "BIOS release date": {
+    "de": "BIOS-Veröffentlichungsdatum",
+    "it": "Data di rilascio del BIOS",
+    "ko": "BIOS 릴리스 날짜"
+  },
+  "Banned": {
+    "de": "Gesperrt",
+    "it": "Bloccato",
+    "ko": "금지됨"
+  },
+  "Bash libraries": {
+    "de": "Bash-Bibliotheken",
+    "it": "Librerie Bash",
+    "ko": "Bash 라이브러리"
+  },
+  "Behavioral / PAM": {
+    "de": "Verhalten / PAM",
+    "it": "Comportamento / PAM",
+    "ko": "동작 / PAM"
+  },
+  "Binary / Hash": {
+    "de": "Binärdatei / Hash",
+    "it": "File binario / Hash",
+    "ko": "바이너리 / 해시"
+  },
+  "Binary execution": {
+    "de": "Ausführung von Binärdateien",
+    "it": "Esecuzione di file binari",
+    "ko": "바이너리 실행"
+  },
+  "Boot-bank commits": {
+    "de": "Änderungen an der Bootbank übernehmen",
+    "it": "Commit delle modifiche alla boot bank",
+    "ko": "부팅 뱅크 변경 커밋"
+  },
+  "Boot-plane and kernel configuration changes": {
+    "de": "Änderungen an der Boot-Ebene und Kernelkonfiguration",
+    "it": "Modifiche al piano di avvio e alla configurazione del kernel",
+    "ko": "부팅 계층 및 커널 구성 변경"
+  },
+  "Built-in": {
+    "de": "Integriert",
+    "it": "Integrato",
+    "ko": "기본 제공"
+  },
+  "Bundled": {
+    "de": "Mitgeliefert",
+    "it": "Incluso",
+    "ko": "번들에 포함됨"
+  },
+  "CPUs / physical cores": {
+    "de": "CPUs / physische Kerne",
+    "it": "CPU / core fisici",
+    "ko": "CPU / 물리적 코어"
+  },
+  "Challenge outcomes and affected hypervisors": {
+    "de": "Ergebnisse der Authentifizierungsabfragen und betroffene Hypervisoren",
+    "it": "Esiti delle verifiche e hypervisor interessati",
+    "ko": "인증 확인 결과 및 영향을 받는 하이퍼바이저"
+  },
+  "Change security namespace": {
+    "de": "Sicherheits-Namespace ändern",
+    "it": "Modifica dello spazio dei nomi di sicurezza",
+    "ko": "보안 네임스페이스 변경"
+  },
+  "Changes are not yet published and not active on Agents.": {
+    "de": "Die Änderungen wurden noch nicht veröffentlicht und sind auf den Agenten noch nicht aktiv.",
+    "it": "Le modifiche non sono ancora state pubblicate e non sono attive sugli agenti.",
+    "ko": "변경 사항이 아직 게시되지 않아 에이전트에서 활성화되지 않았습니다."
+  },
+  "Changes to vSwitch configuration": {
+    "de": "Änderungen an der vSwitch-Konfiguration",
+    "it": "Modifiche alla configurazione di vSwitch",
+    "ko": "vSwitch 구성 변경"
+  },
+  "Charged cores": {
+    "de": "Berechnete Kerne",
+    "it": "Core addebitati",
+    "ko": "과금 대상 코어"
+  },
+  "Check Agent Software": {
+    "de": "Agent-Software prüfen",
+    "it": "Verifica software dell'agente",
+    "ko": "에이전트 소프트웨어 확인"
+  },
+  "Check the change, then save it in the Console.": {
+    "de": "Prüfen Sie die Änderung und speichern Sie sie in der Konsole.",
+    "it": "Controlla la modifica, quindi salvala nella console.",
+    "ko": "변경 사항을 확인한 후 콘솔에 저장하세요."
+  },
+  "Checking": {
+    "de": "Prüfung läuft",
+    "it": "Verifica in corso",
+    "ko": "확인 중"
+  },
+  "Choose the Hypervisor user groups that must pass SSH MFA. Members who are not enrolled, are revoked or are disabled get no rule or credential until they are enrolled.": {
+    "de": "Wählen Sie die Hypervisor-Benutzergruppen aus, die die SSH-MFA bestehen müssen. Nicht registrierte, widerrufene oder deaktivierte Mitglieder erhalten erst nach der Registrierung Regeln und Anmeldedaten.",
+    "it": "Seleziona i gruppi di utenti hypervisor soggetti all’MFA SSH. I membri non registrati, revocati o disabilitati non ricevono regole né credenziali fino alla registrazione.",
+    "ko": "SSH MFA를 통과해야 하는 하이퍼바이저 사용자 그룹을 선택하세요. 등록되지 않았거나 등록이 취소되었거나 비활성화된 멤버는 등록할 때까지 규칙이나 자격 증명을 받지 않습니다."
+  },
+  "Choose the administrator object or activity that should define the Rule. Agent schema details stay behind this workflow.": {
+    "de": "Wählen Sie das Administratorobjekt oder die Aktivität aus, für die die Regel gelten soll. Details zum Agentenschema werden im Hintergrund verarbeitet.",
+    "it": "Scegli l’oggetto amministrativo o l’attività che definisce la regola. I dettagli dello schema dell’agente vengono gestiti automaticamente.",
+    "ko": "규칙을 정의할 관리자 개체 또는 활동을 선택하세요. 에이전트 스키마 세부 정보는 이 워크플로에서 자동으로 처리됩니다."
+  },
+  "Choose what this Group requires. Nothing is saved yet.": {
+    "de": "Wählen Sie die Anforderungen für diese Gruppe aus. Es wurde noch nichts gespeichert.",
+    "it": "Scegli i requisiti per questo gruppo. Nessuna impostazione è ancora stata salvata.",
+    "ko": "이 그룹의 요구 사항을 선택하세요. 아직 저장된 설정은 없습니다."
+  },
+  "Choose which API routes an API token can call. The token owner’s role still applies to every call, and signing in to the Console is not affected.": {
+    "de": "Legen Sie fest, welche API-Routen API-Token aufrufen dürfen. Die Rolle des Token-Inhabers gilt weiterhin für jeden Aufruf. Die Konsolenanmeldung bleibt unverändert.",
+    "it": "Scegli quali route API può chiamare un token API. Il ruolo del proprietario del token continua ad applicarsi a ogni chiamata. L'accesso alla console non cambia.",
+    "ko": "API 토큰이 호출할 수 있는 API 경로를 선택합니다. 각 호출에는 토큰 소유자의 역할이 계속 적용되며 콘솔 로그인에는 영향이 없습니다."
+  },
+  "Client ID": {
+    "de": "Client-ID",
+    "it": "ID client",
+    "ko": "클라이언트 ID"
+  },
+  "Client secret (optional, leave empty for a public PKCE client)": {
+    "de": "Client-Geheimnis (optional, für öffentliche PKCE-Clients leer lassen)",
+    "it": "Segreto client (facoltativo, lasciare vuoto per un client PKCE pubblico)",
+    "ko": "클라이언트 암호(선택 사항, 공개 PKCE 클라이언트의 경우 비워 둠)"
+  },
+  "Clock-skew tolerance (seconds)": {
+    "de": "Toleranz für Uhrabweichung (Sekunden)",
+    "it": "Tolleranza della differenza di orario (secondi)",
+    "ko": "시계 오차 허용 범위(초)"
+  },
+  "Combine Rules and assign protection to Groups.": {
+    "de": "Kombinieren Sie Regeln und weisen Sie Gruppen einen Schutz zu.",
+    "it": "Combina le regole e assegna la protezione ai gruppi.",
+    "ko": "규칙을 조합하여 그룹에 보호 기능을 할당합니다."
+  },
+  "Combined valid core pool": {
+    "de": "Gemeinsamer Pool gültiger Kerne",
+    "it": "Pool combinato di core validi",
+    "ko": "유효 코어 통합 풀"
+  },
+  "Commands sent to Agents on hosts": {
+    "de": "An Agents auf Hosts gesendete Befehle",
+    "it": "Comandi inviati agli agenti sugli host",
+    "ko": "호스트 에이전트에 전송된 명령"
+  },
+  "Complete enrollment": {
+    "de": "Registrierung abschließen",
+    "it": "Completa la registrazione",
+    "ko": "등록 완료"
+  },
+  "Configstore modifications": {
+    "de": "Änderungen am Configstore",
+    "it": "Modifiche a Configstore",
+    "ko": "Configstore 수정"
+  },
+  "Configuration could not be applied": {
+    "de": "Konfiguration konnte nicht angewendet werden",
+    "it": "Impossibile applicare la configurazione",
+    "ko": "구성을 적용할 수 없음"
+  },
+  "Configuration plugins": {
+    "de": "Konfigurations-Plug-ins",
+    "it": "Plug-in di configurazione",
+    "ko": "구성 플러그인"
+  },
+  "Configure SSH MFA:": {
+    "de": "SSH-MFA konfigurieren:",
+    "it": "Configura l’MFA SSH:",
+    "ko": "SSH MFA 구성:"
+  },
+  "Configure the OpenID Connect identity provider used for single sign-on and map its groups to console roles.": {
+    "de": "Konfigurieren Sie den OpenID Connect-Identitätsanbieter für SSO und ordnen Sie seine Gruppen den Konsolenrollen zu.",
+    "it": "Configura il provider di identità OpenID Connect per il Single Sign-On e associa i relativi gruppi ai ruoli della console.",
+    "ko": "Single Sign-On에 사용할 OpenID Connect ID 제공자를 구성하고 해당 그룹을 콘솔 역할에 매핑합니다."
+  },
+  "Configure, test and maintain RFC 5424 destinations.": {
+    "de": "RFC 5424-Ziele konfigurieren, testen und verwalten.",
+    "it": "Configura, verifica e gestisci destinazioni RFC 5424.",
+    "ko": "RFC 5424 대상을 구성하고 테스트하며 관리합니다."
+  },
+  "Configured mode": {
+    "de": "Konfigurierter Modus",
+    "it": "Modalità configurata",
+    "ko": "구성된 모드"
+  },
+  "Configured mode:": {
+    "de": "Konfigurierter Modus:",
+    "it": "Modalità configurata:",
+    "ko": "구성된 모드:"
+  },
+  "Connected (Watching)": {
+    "de": "Verbunden (Überwachung)",
+    "it": "Connesso (monitoraggio)",
+    "ko": "연결됨(관찰 중)"
+  },
+  "Console Users": {
+    "de": "Konsolenbenutzer",
+    "it": "Utenti della console",
+    "ko": "콘솔 사용자"
+  },
+  "Console role": {
+    "de": "Konsolenrolle",
+    "it": "Ruolo della console",
+    "ko": "콘솔 역할"
+  },
+  "Console session": {
+    "de": "Konsolensitzung",
+    "it": "Sessione della console",
+    "ko": "콘솔 세션"
+  },
+  "Consumed cores": {
+    "de": "Belegte Kerne",
+    "it": "Core utilizzati",
+    "ko": "사용 중인 코어"
+  },
+  "Consuming": {
+    "de": "In Verwendung",
+    "it": "In uso",
+    "ko": "사용 중"
+  },
+  "Contributing policies": {
+    "de": "Beteiligte Richtlinien",
+    "it": "Criteri pertinenti",
+    "ko": "관련 정책"
+  },
+  "Contribution": {
+    "de": "Beitrag",
+    "it": "Contributo",
+    "ko": "기여"
+  },
+  "Copy QR image": {
+    "de": "QR-Bild kopieren",
+    "it": "Copia l’immagine QR",
+    "ko": "QR 이미지 복사"
+  },
+  "Copy key": {
+    "de": "Schlüssel kopieren",
+    "it": "Copia la chiave",
+    "ko": "키 복사"
+  },
+  "Core balance": {
+    "de": "Kernsaldo",
+    "it": "Saldo dei core",
+    "ko": "코어 잔량"
+  },
+  "Core entitlements from active licenses are combined into one shared pool.": {
+    "de": "Die Kernberechtigungen aktiver Lizenzen werden in einem gemeinsamen Pool zusammengefasst.",
+    "it": "Le autorizzazioni per i core delle licenze attive vengono riunite in un pool condiviso.",
+    "ko": "활성 라이선스의 코어 사용 권한은 하나의 공유 풀로 통합됩니다."
+  },
+  "Create Rule": {
+    "de": "Regel erstellen",
+    "it": "Crea regola",
+    "ko": "규칙 생성"
+  },
+  "Create Security Rule": {
+    "de": "Sicherheitsregel erstellen",
+    "it": "Crea regola di sicurezza",
+    "ko": "보안 규칙 생성"
+  },
+  "Create a group, add Hypervisor users to it, then select it in an SSH MFA rule.": {
+    "de": "Erstellen Sie eine Gruppe, fügen Sie Hypervisor-Benutzer hinzu und wählen Sie die Gruppe in einer SSH-MFA-Regel aus.",
+    "it": "Crea un gruppo, aggiungi gli utenti hypervisor e poi seleziona il gruppo in una regola MFA SSH.",
+    "ko": "그룹을 생성하고 하이퍼바이저 사용자를 추가한 다음 SSH MFA 규칙에서 해당 그룹을 선택하세요."
+  },
+  "Create rule": {
+    "de": "Regel erstellen",
+    "it": "Crea regola",
+    "ko": "규칙 생성"
+  },
+  "Created By": {
+    "de": "Erstellt von",
+    "it": "Creato da",
+    "ko": "만든 사람"
+  },
+  "Current inventory records": {
+    "de": "Aktuelle Bestandsdatensätze",
+    "it": "Record di inventario correnti",
+    "ko": "현재 인벤토리 레코드"
+  },
+  "Current operational status.": {
+    "de": "Aktueller Betriebsstatus.",
+    "it": "Stato operativo corrente.",
+    "ko": "현재 작동 상태입니다."
+  },
+  "Customize layout": {
+    "de": "Layout anpassen",
+    "it": "Personalizza layout",
+    "ko": "레이아웃 사용자 지정"
+  },
+  "Data retention": {
+    "de": "Datenaufbewahrung",
+    "it": "Conservazione dei dati",
+    "ko": "데이터 보존"
+  },
+  "Datastore destruction": {
+    "de": "Zerstörung von Datenspeichern",
+    "it": "Distruzione dei datastore",
+    "ko": "데이터스토어 파괴"
+  },
+  "Datastore file deletion": {
+    "de": "Löschen von Datenspeicherdateien",
+    "it": "Eliminazione dei file del datastore",
+    "ko": "데이터스토어 파일 삭제"
+  },
+  "Date range: All Time": {
+    "de": "Zeitraum: Gesamter Zeitraum",
+    "it": "Intervallo di date: Tutto il periodo",
+    "ko": "날짜 범위: 전체 기간"
+  },
+  "Date/time on host": {
+    "de": "Datum und Uhrzeit auf dem Host",
+    "it": "Data e ora dell'host",
+    "ko": "호스트 날짜 및 시간"
+  },
+  "Debug tools usage": {
+    "de": "Nutzung von Debugging-Tools",
+    "it": "Utilizzo di strumenti di debug",
+    "ko": "디버깅 도구 사용"
+  },
+  "Default Group": {
+    "de": "Standardgruppe",
+    "it": "Gruppo predefinito",
+    "ko": "기본 그룹"
+  },
+  "Default role": {
+    "de": "Standardrolle",
+    "it": "Ruolo predefinito",
+    "ko": "기본 역할"
+  },
+  "Defaults in use": {
+    "de": "Standardeinstellungen werden verwendet",
+    "it": "Impostazioni predefinite in uso",
+    "ko": "기본값 사용 중"
+  },
+  "Define": {
+    "de": "Definieren",
+    "it": "Definisci",
+    "ko": "정의"
+  },
+  "Delete Hypervisor user?": {
+    "de": "Hypervisor-Benutzer löschen?",
+    "it": "Eliminare l’utente hypervisor?",
+    "ko": "하이퍼바이저 사용자를 삭제하시겠습니까?"
+  },
+  "Delivery": {
+    "de": "Verteilung",
+    "it": "Distribuzione",
+    "ko": "전달"
+  },
+  "Deploy & Admin": {
+    "de": "Bereitstellung und Verwaltung",
+    "it": "Distribuzione e amministrazione",
+    "ko": "배포 및 관리"
+  },
+  "Deployment summary": {
+    "de": "Bereitstellungsübersicht",
+    "it": "Riepilogo della distribuzione",
+    "ko": "배포 요약"
+  },
+  "Destructive, lockout, and persistence operations": {
+    "de": "Destruktive, sperrende und persistente Vorgänge",
+    "it": "Operazioni distruttive, di blocco e di persistenza",
+    "ko": "파괴, 잠금 및 지속성 작업"
+  },
+  "Detected": {
+    "de": "Erkannt",
+    "it": "Rilevato",
+    "ko": "감지됨"
+  },
+  "Disabling SecureBoot": {
+    "de": "Deaktivieren von Secure Boot",
+    "it": "Disabilitazione di Secure Boot",
+    "ko": "보안 부팅 비활성화"
+  },
+  "Disabling execInstalledOnly": {
+    "de": "Deaktivieren von execInstalledOnly",
+    "it": "Disabilitazione di execInstalledOnly",
+    "ko": "execInstalledOnly 비활성화"
+  },
+  "Disabling firewall": {
+    "de": "Deaktivieren der Firewall",
+    "it": "Disabilitazione del firewall",
+    "ko": "방화벽 비활성화"
+  },
+  "Discover": {
+    "de": "Ermitteln",
+    "it": "Individua",
+    "ko": "검색"
+  },
+  "Discovered Hosts": {
+    "de": "Ermittelte Hosts",
+    "it": "Host individuati",
+    "ko": "검색된 호스트"
+  },
+  "Discovered hypervisors": {
+    "de": "Ermittelte Hypervisoren",
+    "it": "Hypervisor individuati",
+    "ko": "검색된 하이퍼바이저"
+  },
+  "Domain ID modification": {
+    "de": "Änderung der Domänen-ID",
+    "it": "Modifica dell'ID di dominio",
+    "ko": "도메인 ID 수정"
+  },
+  "Download QR (.svg)": {
+    "de": "QR-Code herunterladen (.svg)",
+    "it": "Scarica il codice QR (.svg)",
+    "ko": "QR 코드 다운로드 (.svg)"
+  },
+  "Dynamic loader run as a program": {
+    "de": "Dynamischen Lader als Programm ausführen",
+    "it": "Esecuzione del loader dinamico come programma",
+    "ko": "동적 로더를 프로그램으로 실행"
+  },
+  "ESX Runtime Security": {
+    "de": "ESX-Laufzeitsicherheit",
+    "it": "Sicurezza di runtime di ESX",
+    "ko": "ESX 런타임 보안"
+  },
+  "Effective Protection": {
+    "de": "Wirksamer Schutz",
+    "it": "Protezione effettiva",
+    "ko": "유효 보호"
+  },
+  "Eligibility is checked in Discover": {
+    "de": "Eignung wird bei der Ermittlung geprüft",
+    "it": "L'idoneità viene verificata durante l'individuazione",
+    "ko": "검색 시 적격성 확인"
+  },
+  "Enable Enterprise SSO": {
+    "de": "Unternehmens-SSO aktivieren",
+    "it": "Abilita SSO aziendale",
+    "ko": "엔터프라이즈 SSO 활성화"
+  },
+  "Enable it for a Group only after enrolling the users who need to sign in, and test with one dedicated user first. Keep ESX host client or DCUI access available. On a current Agent, an SSH login by anyone without an enrolled authenticator is denied, root included unless a shared-root rule covers it. The Console cannot see whether a host enforces this.": {
+    "de": "Aktivieren Sie SSH-MFA für eine Gruppe erst, nachdem die Benutzer mit Anmeldebedarf registriert sind, und testen Sie zunächst mit einem dedizierten Benutzer. Halten Sie den Zugriff auf den ESX Host Client oder die DCUI verfügbar. Ein aktueller Agent verweigert SSH-Anmeldungen ohne registrierten Authentifikator, auch für root, sofern keine Regel für das gemeinsame root-Konto greift. Die Konsole erkennt nicht, ob ein Host diese Anforderung durchsetzt.",
+    "it": "Abilita l’MFA SSH per un gruppo solo dopo aver registrato gli utenti che devono accedere e provala prima con un utente dedicato. Mantieni disponibile l’accesso a ESX Host Client o alla DCUI. Un agente aggiornato nega l’accesso SSH a chiunque non disponga di un autenticatore registrato, incluso root, a meno che non si applichi una regola per l’account root condiviso. La console non può sapere se un host impone questo requisito.",
+    "ko": "로그인이 필요한 사용자를 먼저 등록한 후 그룹에서 SSH MFA를 활성화하고 전용 사용자 한 명으로 먼저 테스트하세요. ESX Host Client 또는 DCUI에 계속 액세스할 수 있게 하세요. 최신 에이전트는 등록된 인증 앱이 없는 사용자의 SSH 로그인을 거부합니다. 공유 root 규칙이 적용되지 않으면 root도 거부됩니다. 호스트가 이 요구 사항을 적용하는지는 콘솔에서 확인할 수 없습니다."
+  },
+  "Enabled malware protection for hypervisors.": {
+    "de": "Malware-Schutz für Hypervisoren aktiviert.",
+    "it": "Protezione da malware abilitata per gli hypervisor.",
+    "ko": "하이퍼바이저에 대한 맬웨어 방지가 활성화되었습니다."
+  },
+  "Enabling MFA may not be compatible with service account workflows (e.g. SDDC-Manager), Please see product documentation for more details.": {
+    "de": "Die Aktivierung der MFA ist möglicherweise mit Abläufen für Dienstkonten (z. B. SDDC-Manager) nicht kompatibel. Weitere Informationen finden Sie in der Produktdokumentation.",
+    "it": "L’attivazione dell’MFA potrebbe non essere compatibile con i flussi di lavoro degli account di servizio (ad es. SDDC-Manager). Per maggiori dettagli, consulta la documentazione del prodotto.",
+    "ko": "MFA를 사용하면 서비스 계정 워크플로(예: SDDC-Manager)와 호환되지 않을 수 있습니다. 자세한 내용은 제품 설명서를 참조하세요."
+  },
+  "Encryption of datastores": {
+    "de": "Verschlüsselung von Datenspeichern",
+    "it": "Crittografia dei datastore",
+    "ko": "데이터스토어 암호화"
+  },
+  "Enforce": {
+    "de": "Durchsetzen",
+    "it": "Applica",
+    "ko": "적용"
+  },
+  "Enforce TOTP challenges for SSH sign-ins. Matching users must provide a valid code.": {
+    "de": "Verlangen Sie bei SSH-Anmeldungen eine TOTP-Prüfung. Benutzer, auf die die Regel zutrifft, müssen einen gültigen Code angeben.",
+    "it": "Imponi la verifica TOTP per gli accessi SSH. Gli utenti a cui si applica la regola devono fornire un codice valido.",
+    "ko": "SSH 로그인에 TOTP 인증을 요구합니다. 규칙에 해당하는 사용자는 유효한 코드를 입력해야 합니다."
+  },
+  "Enforced": {
+    "de": "Erzwungen",
+    "it": "Applicazione obbligatoria",
+    "ko": "적용됨"
+  },
+  "Enroll Host": {
+    "de": "Host registrieren",
+    "it": "Registra host",
+    "ko": "호스트 등록"
+  },
+  "Enroll hypervisors": {
+    "de": "Hypervisoren registrieren",
+    "it": "Registra hypervisor",
+    "ko": "하이퍼바이저 등록"
+  },
+  "Enrolled": {
+    "de": "Registriert",
+    "it": "Registrato",
+    "ko": "등록됨"
+  },
+  "Enrolled at": {
+    "de": "Registriert am",
+    "it": "Data di registrazione",
+    "ko": "등록 시간"
+  },
+  "Enrollment by management source": {
+    "de": "Registrierung nach Verwaltungsquelle",
+    "it": "Registrazione per origine di gestione",
+    "ko": "관리 소스별 등록"
+  },
+  "Enrollment details": {
+    "de": "Registrierungsdetails",
+    "it": "Dettagli di registrazione",
+    "ko": "등록 세부 정보"
+  },
+  "Enrollment history": {
+    "de": "Registrierungsverlauf",
+    "it": "Cronologia di registrazione",
+    "ko": "등록 기록"
+  },
+  "Enrollment or software reconciliation": {
+    "de": "Abgleich der Registrierung oder des Softwarestatus",
+    "it": "Riconciliazione della registrazione o del software",
+    "ko": "등록 또는 소프트웨어 상태 조정"
+  },
+  "Enrollment status": {
+    "de": "Registrierungsstatus",
+    "it": "Stato di registrazione",
+    "ko": "등록 상태"
+  },
+  "Enterprise SSO": {
+    "de": "Unternehmens-SSO",
+    "it": "SSO aziendale",
+    "ko": "엔터프라이즈 SSO"
+  },
+  "Entitled cores": {
+    "de": "Lizenzierte Kerne",
+    "it": "Core autorizzati",
+    "ko": "사용 권한이 부여된 코어"
+  },
+  "Event matches per Rule in the last 24 hours.": {
+    "de": "Ereignistreffer pro Regel in den letzten 24 Stunden.",
+    "it": "Corrispondenze degli eventi per regola nelle ultime 24 ore.",
+    "ko": "최근 24시간의 규칙별 이벤트 일치 건수입니다."
+  },
+  "Events and alerts are raised 90, 60, 30, 7 and 1 days before a license expires.": {
+    "de": "90, 60, 30, 7 und 1 Tage vor Ablauf einer Lizenz werden Ereignisse und Warnmeldungen ausgelöst.",
+    "it": "Vengono generati eventi e avvisi 90, 60, 30, 7 e 1 giorni prima della scadenza di una licenza.",
+    "ko": "라이선스 만료 90일, 60일, 30일, 7일, 1일 전에 이벤트와 경고가 생성됩니다."
+  },
+  "Execution Stack (": {
+    "de": "Ausführungsstapel (",
+    "it": "Stack di esecuzione (",
+    "ko": "실행 스택 ("
+  },
+  "Execution of community or unsigned VIB": {
+    "de": "Ausführung von Community-VIBs oder nicht signierten VIBs",
+    "it": "Esecuzione di VIB della community o non firmati",
+    "ko": "커뮤니티 VIB 또는 서명되지 않은 VIB 실행"
+  },
+  "Exempt from MFA": {
+    "de": "Von MFA ausnehmen",
+    "it": "Esenta dall’MFA",
+    "ko": "MFA 면제"
+  },
+  "Expiration & renewal": {
+    "de": "Ablauf und Verlängerung",
+    "it": "Scadenza e rinnovo",
+    "ko": "만료 및 갱신"
+  },
+  "Export CSV": {
+    "de": "CSV exportieren",
+    "it": "Esporta CSV",
+    "ko": "CSV 내보내기"
+  },
+  "Export usage": {
+    "de": "Nutzungsdaten exportieren",
+    "it": "Esporta dati di utilizzo",
+    "ko": "사용량 내보내기"
+  },
+  "External base URL": {
+    "de": "Externe Basis-URL",
+    "it": "URL di base esterno",
+    "ko": "외부 기본 URL"
+  },
+  "False positive": {
+    "de": "Fehlalarm",
+    "it": "Falso positivo",
+    "ko": "오탐"
+  },
+  "File approval states": {
+    "de": "Dateigenehmigungsstatus",
+    "it": "Stati di approvazione dei file",
+    "ko": "파일 승인 상태"
+  },
+  "File approvals": {
+    "de": "Dateigenehmigungen",
+    "it": "Approvazioni dei file",
+    "ko": "파일 승인"
+  },
+  "File or path": {
+    "de": "Datei oder Pfad",
+    "it": "File o percorso",
+    "ko": "파일 또는 경로"
+  },
+  "Fleet posture and security status.": {
+    "de": "Schutzlage und Sicherheitsstatus der Flotte.",
+    "it": "Postura di protezione e stato di sicurezza del parco host.",
+    "ko": "호스트 그룹의 보호 태세 및 보안 상태입니다."
+  },
+  "Focused reports that can be scoped and exported.": {
+    "de": "Spezifische Berichte mit einstellbarem Bereich und Exportfunktion.",
+    "it": "Report mirati con ambito configurabile ed esportabili.",
+    "ko": "범위를 지정하고 내보낼 수 있는 맞춤 보고서입니다."
+  },
+  "General and telemetry settings": {
+    "de": "Allgemeine Einstellungen und Telemetrieeinstellungen",
+    "it": "Impostazioni generali e di telemetria",
+    "ko": "일반 및 원격 측정 설정"
+  },
+  "Ghost VM execution": {
+    "de": "Ausführung von Ghost-VMs",
+    "it": "Esecuzione di VM fantasma",
+    "ko": "고스트 VM 실행"
+  },
+  "Global file catalog and SHA-256 rules.": {
+    "de": "Globaler Dateikatalog und SHA-256-Regeln.",
+    "it": "Catalogo file globale e regole SHA-256.",
+    "ko": "전역 파일 카탈로그 및 SHA-256 규칙입니다."
+  },
+  "Global state": {
+    "de": "Globaler Status",
+    "it": "Stato globale",
+    "ko": "전역 상태"
+  },
+  "Group in Enforce mode": {
+    "de": "Gruppe im Durchsetzungsmodus",
+    "it": "Gruppo in modalità di applicazione",
+    "ko": "적용 모드의 그룹"
+  },
+  "Group mappings": {
+    "de": "Gruppenzuordnungen",
+    "it": "Mappature dei gruppi",
+    "ko": "그룹 매핑"
+  },
+  "Group mode and Hypervisor Protection": {
+    "de": "Gruppenmodus und Hypervisor-Schutz",
+    "it": "Modalità del gruppo e protezione dell'hypervisor",
+    "ko": "그룹 모드 및 하이퍼바이저 보호"
+  },
+  "Group mode does not change SSH MFA, but an older Agent may still allow SSH logins in Monitor mode.": {
+    "de": "Der Gruppenmodus ändert die SSH-MFA nicht. Ein älterer Agent kann SSH-Anmeldungen im Überwachungsmodus jedoch weiterhin zulassen.",
+    "it": "La modalità del gruppo non modifica l’MFA SSH, ma un agente meno recente potrebbe comunque consentire accessi SSH in modalità di monitoraggio.",
+    "ko": "그룹 모드는 SSH MFA를 변경하지 않습니다. 단, 이전 버전 에이전트는 모니터링 모드에서 SSH 로그인을 허용할 수 있습니다."
+  },
+  "Group mode does not transform this Rule action.": {
+    "de": "Der Gruppenmodus ändert die Aktion dieser Regel nicht.",
+    "it": "La modalità del gruppo non modifica l’azione di questa regola.",
+    "ko": "그룹 모드는 이 규칙의 작업을 변경하지 않습니다."
+  },
+  "Group mode when received": {
+    "de": "Gruppenmodus beim Empfang",
+    "it": "Modalità del gruppo alla ricezione",
+    "ko": "수신 시 그룹 모드"
+  },
+  "Groups claim": {
+    "de": "Gruppen-Claim",
+    "it": "Attestazione dei gruppi",
+    "ko": "그룹 클레임"
+  },
+  "Guest VM escapes": {
+    "de": "Ausbruch aus Gast-VMs",
+    "it": "Evasione dalle VM guest",
+    "ko": "게스트 VM 이스케이프"
+  },
+  "HASH": {
+    "de": "HASH",
+    "it": "HASH",
+    "ko": "해시"
+  },
+  "Hide QR code": {
+    "de": "QR-Code ausblenden",
+    "it": "Nascondi il codice QR",
+    "ko": "QR 코드 숨기기"
+  },
+  "Highlight new hashes, prevalence changes, local overrides and global approval decisions.": {
+    "de": "Neue Hashes, Änderungen der Verbreitung, lokale Außerkraftsetzungen und globale Genehmigungen hervorheben.",
+    "it": "Evidenzia nuovi hash, variazioni di diffusione, sostituzioni locali e decisioni di approvazione globali.",
+    "ko": "새 해시, 배포 범위 변경, 로컬 재정의 및 전역 승인 결정을 강조합니다."
+  },
+  "Historical snapshot columns and event qualification context from the canonical alert entity.": {
+    "de": "Felder der historischen Momentaufnahme und Kontext zur Einstufung des Ereignisses aus dem maßgeblichen Warnmeldungsdatensatz.",
+    "it": "Campi dell’istantanea storica e contesto di classificazione dell’evento ricavati dal record di riferimento dell’avviso.",
+    "ko": "기준 경고 레코드에서 가져온 이전 스냅샷의 열 및 이벤트 판정 컨텍스트입니다."
+  },
+  "Home dashboard summaries": {
+    "de": "Übersichten auf dem Start-Dashboard",
+    "it": "Riepiloghi del dashboard iniziale",
+    "ko": "홈 대시보드 요약"
+  },
+  "Host:Port": {
+    "de": "Host:Port",
+    "it": "Host:Porta",
+    "ko": "호스트:포트"
+  },
+  "Hosts get the user's rule and credential only after publish, and only while the user is enabled, enrolled and in a user group named by an SSH MFA rule.": {
+    "de": "Die Hosts erhalten die Regel und Anmeldedaten des Benutzers erst nach der Veröffentlichung und nur, solange der Benutzer aktiviert, registriert und Mitglied einer in einer SSH-MFA-Regel genannten Gruppe ist.",
+    "it": "Gli host ricevono la regola e le credenziali dell’utente solo dopo la pubblicazione, purché l’utente sia abilitato, registrato e membro di un gruppo indicato in una regola MFA SSH.",
+    "ko": "호스트는 게시 후에만 사용자의 규칙과 자격 증명을 받습니다. 사용자는 활성 상태로 등록되어 있어야 하며 SSH MFA 규칙에 지정된 그룹에 속해야 합니다."
+  },
+  "How inactivity affects usage": {
+    "de": "Auswirkung von Inaktivität auf die Nutzung",
+    "it": "Effetto dell'inattività sull'utilizzo",
+    "ko": "비활성 상태가 사용량에 미치는 영향"
+  },
+  "HyperArmor": {
+    "de": "HyperArmor",
+    "it": "HyperArmor",
+    "ko": "HyperArmor"
+  },
+  "HyperArmor service stop tamper protection": {
+    "de": "Manipulationsschutz gegen das Beenden des HyperArmor-Dienstes",
+    "it": "Protezione antimanomissione contro l'arresto del servizio HyperArmor",
+    "ko": "HyperArmor 서비스 중지 변조 방지"
+  },
+  "Hypervisor / Group": {
+    "de": "Hypervisor / Gruppe",
+    "it": "Hypervisor / Gruppo",
+    "ko": "하이퍼바이저 / 그룹"
+  },
+  "Hypervisor Protection": {
+    "de": "Hypervisor-Schutz",
+    "it": "Protezione dell'hypervisor",
+    "ko": "하이퍼바이저 보호"
+  },
+  "Hypervisor Users": {
+    "de": "Hypervisor-Benutzer",
+    "it": "Utenti dell'hypervisor",
+    "ko": "하이퍼바이저 사용자"
+  },
+  "Hypervisor core consumption": {
+    "de": "Kernverbrauch der Hypervisoren",
+    "it": "Consumo di core degli hypervisor",
+    "ko": "하이퍼바이저 코어 사용량"
+  },
+  "Hypervisor groups": {
+    "de": "Hypervisor-Gruppen",
+    "it": "Gruppi di hypervisor",
+    "ko": "하이퍼바이저 그룹"
+  },
+  "Hypervisor inventory; writes register and enroll hosts and carry credentials": {
+    "de": "Hypervisor-Bestand. Schreibvorgänge erfassen und registrieren Hosts und übertragen Anmeldedaten.",
+    "it": "Inventario degli hypervisor. Le operazioni di scrittura aggiungono e registrano gli host e trasmettono le credenziali.",
+    "ko": "하이퍼바이저 인벤토리입니다. 쓰기 작업은 호스트를 추가 및 등록하고 자격 증명을 전달합니다."
+  },
+  "Hypervisor users and SSH MFA": {
+    "de": "Hypervisor-Benutzer und SSH-MFA",
+    "it": "Utenti dell'hypervisor e MFA per SSH",
+    "ko": "하이퍼바이저 사용자 및 SSH MFA"
+  },
+  "Hypervisor users, groups and MFA enrollment": {
+    "de": "Hypervisor-Benutzer, Gruppen und MFA-Registrierung",
+    "it": "Utenti e gruppi dell'hypervisor e registrazione MFA",
+    "ko": "하이퍼바이저 사용자, 그룹 및 MFA 등록"
+  },
+  "Hypervisors": {
+    "de": "Hypervisoren",
+    "it": "Hypervisor",
+    "ko": "하이퍼바이저"
+  },
+  "I have captured or provided the QR code to the SSH user": {
+    "de": "Ich habe den QR-Code erfasst oder der Person mit SSH-Zugriff bereitgestellt",
+    "it": "Ho acquisito il codice QR o l’ho fornito all’utente SSH",
+    "ko": "QR 코드를 캡처했거나 SSH 사용자에게 제공했습니다"
+  },
+  "IdP group": {
+    "de": "IdP-Gruppe",
+    "it": "Gruppo IdP",
+    "ko": "IdP 그룹"
+  },
+  "If the account owner cannot scan a QR code, provide this base32 setup key instead.": {
+    "de": "Wenn der Kontoinhaber keinen QR-Code scannen kann, geben Sie stattdessen diesen Base32-Einrichtungsschlüssel weiter.",
+    "it": "Se il titolare dell’account non può scansionare un codice QR, fornisci questa chiave di configurazione Base32.",
+    "ko": "계정 소유자가 QR 코드를 스캔할 수 없으면 이 Base32 설정 키를 대신 제공하세요."
+  },
+  "Import CSV": {
+    "de": "CSV importieren",
+    "it": "Importa CSV",
+    "ko": "CSV 가져오기"
+  },
+  "Import Rule Pack": {
+    "de": "Regelpaket importieren",
+    "it": "Importa pacchetto di regole",
+    "ko": "규칙 팩 가져오기"
+  },
+  "Import license": {
+    "de": "Lizenz importieren",
+    "it": "Importa licenza",
+    "ko": "라이선스 가져오기"
+  },
+  "In restricted mode, only sign-in and license import work; Agents keep protecting hosts.": {
+    "de": "Im eingeschränkten Modus sind nur die Anmeldung und der Lizenzimport möglich. Agents schützen die Hosts weiterhin.",
+    "it": "In modalità limitata sono disponibili solo l'accesso e l'importazione delle licenze. Gli agenti continuano a proteggere gli host.",
+    "ko": "제한 모드에서는 로그인과 라이선스 가져오기만 가능합니다. 에이전트는 호스트를 계속 보호합니다."
+  },
+  "Inactive Agent reclamation": {
+    "de": "Rückgewinnung von Kernen inaktiver Agents",
+    "it": "Recupero dei core degli agenti inattivi",
+    "ko": "비활성 에이전트 코어 회수"
+  },
+  "Independently registered ESX hypervisors managed directly without vCenter. Discover, enroll, and monitor agent status.": {
+    "de": "Separat erfasste ESX-Hypervisoren werden direkt ohne vCenter verwaltet. Ermitteln und registrieren Sie Hosts und überwachen Sie den Agentstatus.",
+    "it": "Gli hypervisor ESX registrati separatamente sono gestiti direttamente senza vCenter. Individua e registra gli host e monitora lo stato degli agenti.",
+    "ko": "별도로 추가된 ESX 하이퍼바이저는 vCenter 없이 직접 관리됩니다. 호스트를 검색하고 등록하며 에이전트 상태를 모니터링합니다."
+  },
+  "Ingested": {
+    "de": "Erfasst",
+    "it": "Acquisito",
+    "ko": "수집됨"
+  },
+  "Installation of community or unsigned VIB": {
+    "de": "Installation von Community-VIBs oder nicht signierten VIBs",
+    "it": "Installazione di VIB della community o non firmati",
+    "ko": "커뮤니티 VIB 또는 서명되지 않은 VIB 설치"
+  },
+  "Installed licenses": {
+    "de": "Installierte Lizenzen",
+    "it": "Licenze installate",
+    "ko": "설치된 라이선스"
+  },
+  "Interactive vsish": {
+    "de": "Interaktives vsish",
+    "it": "vsish interattivo",
+    "ko": "대화형 vsish"
+  },
+  "Inventory status": {
+    "de": "Bestandsstatus",
+    "it": "Stato dell'inventario",
+    "ko": "인벤토리 상태"
+  },
+  "Investigate and respond to security findings.": {
+    "de": "Sicherheitsbefunde untersuchen und darauf reagieren.",
+    "it": "Analizza e rispondi ai risultati di sicurezza.",
+    "ko": "보안 발견 항목을 조사하고 대응합니다."
+  },
+  "Investigation": {
+    "de": "Untersuchung",
+    "it": "Indagine",
+    "ko": "조사"
+  },
+  "Issuer URI": {
+    "de": "Aussteller-URI",
+    "it": "URI dell'emittente",
+    "ko": "발급자 URI"
+  },
+  "Items requiring review.": {
+    "de": "Elemente, die geprüft werden müssen.",
+    "it": "Elementi da esaminare.",
+    "ko": "검토가 필요한 항목입니다."
+  },
+  "Jumpstart plugins": {
+    "de": "Jumpstart-Plug-ins",
+    "it": "Plug-in Jumpstart",
+    "ko": "Jumpstart 플러그인"
+  },
+  "Kernel module loads": {
+    "de": "Laden von Kernelmodulen",
+    "it": "Caricamento dei moduli del kernel",
+    "ko": "커널 모듈 로드"
+  },
+  "Key Version": {
+    "de": "Schlüsselversion",
+    "it": "Versione della chiave",
+    "ko": "키 버전"
+  },
+  "Last 30 days": {
+    "de": "Letzte 30 Tage",
+    "it": "Ultimi 30 giorni",
+    "ko": "최근 30일"
+  },
+  "Last 7 days": {
+    "de": "Letzte 7 Tage",
+    "it": "Ultimi 7 giorni",
+    "ko": "최근 7일"
+  },
+  "Last Sign-In": {
+    "de": "Letzte Anmeldung",
+    "it": "Ultimo accesso",
+    "ko": "마지막 로그인"
+  },
+  "Last seen": {
+    "de": "Zuletzt gesehen",
+    "it": "Ultima rilevazione",
+    "ko": "마지막 확인"
+  },
+  "Last test": {
+    "de": "Letzter Test",
+    "it": "Ultimo test",
+    "ko": "마지막 테스트"
+  },
+  "Let Administrator Full access tokens change this policy": {
+    "de": "Administrator-Token mit Vollzugriff dürfen diese Richtlinie ändern",
+    "it": "Consenti ai token amministratore con accesso completo di modificare questo criterio",
+    "ko": "전체 액세스 권한이 있는 관리자 토큰의 이 정책 변경 허용"
+  },
+  "License active": {
+    "de": "Lizenz aktiv",
+    "it": "Licenza attiva",
+    "ko": "활성 라이선스"
+  },
+  "Licenses and usage": {
+    "de": "Lizenzen und Nutzung",
+    "it": "Licenze e utilizzo",
+    "ko": "라이선스 및 사용량"
+  },
+  "Licensing & Usage": {
+    "de": "Lizenzierung und Nutzung",
+    "it": "Licenze e utilizzo",
+    "ko": "라이선스 및 사용량"
+  },
+  "Licensing status": {
+    "de": "Lizenzstatus",
+    "it": "Stato di licenza",
+    "ko": "라이선스 상태"
+  },
+  "List of ESX hosts that are associated with this group.": {
+    "de": "Liste der dieser Gruppe zugeordneten ESX-Hosts.",
+    "it": "Elenco degli host ESX associati a questo gruppo.",
+    "ko": "이 그룹에 연결된 ESX 호스트 목록입니다."
+  },
+  "Loading alert details…": {
+    "de": "Details zur Warnmeldung werden geladen…",
+    "it": "Caricamento dei dettagli dell’avviso…",
+    "ko": "경고 세부 정보 로드 중…"
+  },
+  "Loading user groups…": {
+    "de": "Benutzergruppen werden geladen…",
+    "it": "Caricamento dei gruppi di utenti…",
+    "ko": "사용자 그룹 로드 중…"
+  },
+  "Localcli plugins": {
+    "de": "Localcli-Plug-ins",
+    "it": "Plug-in Localcli",
+    "ko": "Localcli 플러그인"
+  },
+  "Lockdown scope: All vCenters · Discover hosts": {
+    "de": "Sperrbereich: Alle vCenter · Hosts ermitteln",
+    "it": "Ambito di blocco: tutti i vCenter · Individua host",
+    "ko": "잠금 범위: 모든 vCenter · 호스트 검색"
+  },
+  "MFA": {
+    "de": "MFA",
+    "it": "MFA",
+    "ko": "다단계 인증"
+  },
+  "MFA enforcement verified": {
+    "de": "MFA-Durchsetzung verifiziert",
+    "it": "Applicazione dell’MFA verificata",
+    "ko": "MFA 적용 확인됨"
+  },
+  "Manage built-in and administrator Rules.": {
+    "de": "Integrierte und von Administratoren erstellte Regeln verwalten.",
+    "it": "Gestisci le regole integrate e quelle create dagli amministratori.",
+    "ko": "기본 제공 규칙과 관리자가 만든 규칙을 관리합니다."
+  },
+  "Manage console access and SSH MFA users.": {
+    "de": "Konsolenzugriff und SSH-MFA-Benutzer verwalten.",
+    "it": "Gestisci l'accesso alla console e gli utenti MFA per SSH.",
+    "ko": "콘솔 액세스 및 SSH MFA 사용자를 관리합니다."
+  },
+  "Manage protected hosts and discover additional ESX hosts.": {
+    "de": "Verwalten Sie geschützte Hosts und ermitteln Sie weitere ESX-Hosts.",
+    "it": "Gestisci gli host protetti e individua altri host ESX.",
+    "ko": "보호된 호스트를 관리하고 추가 ESX 호스트를 검색합니다."
+  },
+  "Managed hypervisors": {
+    "de": "Verwaltete Hypervisoren",
+    "it": "Hypervisor gestiti",
+    "ko": "관리되는 하이퍼바이저"
+  },
+  "Management Server": {
+    "de": "Verwaltungsserver",
+    "it": "Server di gestione",
+    "ko": "관리 서버"
+  },
+  "Management console actions, security configuration changes, and authentication audit trail.": {
+    "de": "Aktionen der Verwaltungskonsole, Änderungen an der Sicherheitskonfiguration und Prüfprotokoll zur Authentifizierung.",
+    "it": "Azioni della console di gestione, modifiche alla configurazione di sicurezza e traccia di controllo dell'autenticazione.",
+    "ko": "관리 콘솔 작업, 보안 구성 변경 및 인증 감사 추적입니다."
+  },
+  "Management source": {
+    "de": "Verwaltungsquelle",
+    "it": "Origine di gestione",
+    "ko": "관리 소스"
+  },
+  "Manual setup key (optional fallback)": {
+    "de": "Manueller Einrichtungsschlüssel (optionale Alternative)",
+    "it": "Chiave di configurazione manuale (alternativa facoltativa)",
+    "ko": "수동 설정 키(선택적 대체 수단)"
+  },
+  "Match an ESX VIB package by name or pattern, blocking execution of files from Community Supported VIBs.": {
+    "de": "Gleicht ein ESX-VIB-Paket nach Name oder Muster ab und blockiert die Ausführung von Dateien aus VIBs der Stufe Community Supported.",
+    "it": "Identifica un pacchetto ESX VIB per nome o criterio e blocca l’esecuzione dei file dei VIB di livello Community Supported.",
+    "ko": "이름 또는 패턴으로 ESX VIB 패키지와 일치시키고 Community Supported VIB에 포함된 파일의 실행을 차단합니다."
+  },
+  "Match an ESX command, optionally constrained by its arguments.": {
+    "de": "Gleicht einen ESX-Befehl ab, optional eingeschränkt nach seinen Argumenten.",
+    "it": "Corrispondenza con un comando ESX, eventualmente limitata dagli argomenti del comando.",
+    "ko": "ESX 명령과 일치시킵니다. 필요한 경우 명령 인수로 범위를 제한할 수 있습니다."
+  },
+  "Match one specific file by its SHA-256 hash.": {
+    "de": "Gleicht eine bestimmte Datei anhand ihres SHA-256-Hashs ab.",
+    "it": "Identifica un file specifico tramite il suo hash SHA-256.",
+    "ko": "SHA-256 해시를 기준으로 특정 파일과 일치시킵니다."
+  },
+  "Matched Rule": {
+    "de": "Übereinstimmende Regel",
+    "it": "Regola corrispondente",
+    "ko": "일치하는 규칙"
+  },
+  "Matched Rule / Policy": {
+    "de": "Übereinstimmende Regel / Richtlinie",
+    "it": "Regola / Criterio corrispondente",
+    "ko": "일치하는 규칙 / 정책"
+  },
+  "Matched protection rules": {
+    "de": "Zutreffende Schutzregeln",
+    "it": "Regole di protezione corrispondenti",
+    "ko": "일치한 보호 규칙"
+  },
+  "Maximum 2000 characters": {
+    "de": "Maximal 2000 Zeichen",
+    "it": "Massimo 2000 caratteri",
+    "ko": "최대 2000자"
+  },
+  "Maximum 255 characters": {
+    "de": "Maximal 255 Zeichen",
+    "it": "Massimo 255 caratteri",
+    "ko": "최대 255자"
+  },
+  "Minimum 16 cores per physical CPU": {
+    "de": "Mindestens 16 Kerne pro physischer CPU",
+    "it": "Minimo 16 core per CPU fisica",
+    "ko": "물리적 CPU당 최소 16개 코어"
+  },
+  "Most Matched Rules": {
+    "de": "Regeln mit den meisten Treffern",
+    "it": "Regole con più corrispondenze",
+    "ko": "가장 많이 일치한 규칙"
+  },
+  "Moving a Hypervisor between Groups": {
+    "de": "Hypervisor zwischen Gruppen verschieben",
+    "it": "Spostamento di un hypervisor tra gruppi",
+    "ko": "그룹 간 하이퍼바이저 이동"
+  },
+  "NFS datastore mounts": {
+    "de": "Einbinden von NFS-Datenspeichern",
+    "it": "Montaggio dei datastore NFS",
+    "ko": "NFS 데이터스토어 마운트"
+  },
+  "Needs attention": {
+    "de": "Handlungsbedarf",
+    "it": "Richiede attenzione",
+    "ko": "주의 필요"
+  },
+  "Never available to tokens": {
+    "de": "Nie für Token verfügbar",
+    "it": "Mai disponibile per i token",
+    "ko": "토큰으로 액세스할 수 없음"
+  },
+  "New Alert": {
+    "de": "Neue Warnmeldung",
+    "it": "Nuovo avviso",
+    "ko": "새 경고"
+  },
+  "New Group": {
+    "de": "Neue Gruppe",
+    "it": "Nuovo gruppo",
+    "ko": "새 그룹"
+  },
+  "New in selected range": {
+    "de": "Neu im ausgewählten Zeitraum",
+    "it": "Nuovi nell'intervallo selezionato",
+    "ko": "선택한 기간의 새 항목"
+  },
+  "No Hypervisor users yet": {
+    "de": "Noch keine Hypervisor-Benutzer vorhanden",
+    "it": "Nessun utente hypervisor",
+    "ko": "하이퍼바이저 사용자가 아직 없습니다"
+  },
+  "No Syslog destinations": {
+    "de": "Keine Syslog-Ziele",
+    "it": "Nessuna destinazione syslog",
+    "ko": "Syslog 대상 없음"
+  },
+  "No apply status received": {
+    "de": "Kein Anwendungsstatus empfangen",
+    "it": "Nessuno stato di applicazione ricevuto",
+    "ko": "적용 상태를 받지 못함"
+  },
+  "No credentials would reach hosts": {
+    "de": "Die Hosts würden keine Anmeldedaten erhalten",
+    "it": "Gli host non riceverebbero alcuna credenziale",
+    "ko": "호스트에 전달될 자격 증명이 없습니다"
+  },
+  "No enrolled user's credential would reach this Group's hosts. On a current Agent, every SSH login to them, root included, would be denied after the code prompt. Enroll users and use them in an SSH MFA rule first.": {
+    "de": "Die Hosts dieser Gruppe würden keine Anmeldedaten registrierter Benutzer erhalten. Bei einem aktuellen Agenten würden nach der Codeabfrage sämtliche SSH-Anmeldungen abgelehnt, auch für root. Registrieren Sie zuerst Benutzer und nehmen Sie sie in eine SSH-MFA-Regel auf.",
+    "it": "Gli host di questo gruppo non riceverebbero le credenziali di alcun utente registrato. Con un agente aggiornato, dopo la richiesta del codice verrebbe negato ogni accesso SSH, incluso quello di root. Registra prima gli utenti e includili in una regola MFA SSH.",
+    "ko": "이 그룹의 호스트에 등록된 사용자의 자격 증명이 전달되지 않습니다. 최신 에이전트에서는 코드 입력을 요청한 후 root를 포함한 모든 SSH 로그인이 거부됩니다. 먼저 사용자를 등록하고 SSH MFA 규칙에 포함하세요."
+  },
+  "No group mappings yet": {
+    "de": "Noch keine Gruppenzuordnungen",
+    "it": "Nessuna mappatura dei gruppi",
+    "ko": "그룹 매핑 없음"
+  },
+  "No groups selected.": {
+    "de": "Keine Gruppen ausgewählt.",
+    "it": "Nessun gruppo selezionato.",
+    "ko": "선택한 그룹이 없습니다."
+  },
+  "No pending changes in this Group.": {
+    "de": "Für diese Gruppe stehen keine Änderungen aus.",
+    "it": "Nessuna modifica in sospeso per questo gruppo.",
+    "ko": "이 그룹에 보류 중인 변경 사항이 없습니다."
+  },
+  "No policy selected": {
+    "de": "Keine Richtlinie ausgewählt",
+    "it": "Nessun criterio selezionato",
+    "ko": "선택한 정책 없음"
+  },
+  "No standalone ESX hosts registered": {
+    "de": "Keine eigenständigen ESX-Hosts erfasst",
+    "it": "Nessun host ESX autonomo registrato",
+    "ko": "등록된 독립 실행형 ESX 호스트 없음"
+  },
+  "No successful Agent check-in for this many days. Host records stay available.": {
+    "de": "So viele Tage lang hat sich kein Agent erfolgreich gemeldet. Die Hostdatensätze bleiben verfügbar.",
+    "it": "Nessun check-in riuscito dell'agente per questo numero di giorni. I record degli host restano disponibili.",
+    "ko": "이 일수 동안 성공한 에이전트 체크인이 없습니다. 호스트 레코드는 유지됩니다."
+  },
+  "No user groups exist yet. Create one under Users & Access, Hypervisor Users, User Groups, and add enrolled users to it.": {
+    "de": "Es sind noch keine Benutzergruppen vorhanden. Erstellen Sie unter „Benutzer und Zugriff → Hypervisor-Benutzer → Benutzergruppen“ eine Gruppe und fügen Sie registrierte Benutzer hinzu.",
+    "it": "Non è ancora presente alcun gruppo di utenti. Creane uno in «Utenti e accesso → Utenti hypervisor → Gruppi di utenti» e aggiungi gli utenti registrati.",
+    "ko": "사용자 그룹이 아직 없습니다. ‘사용자 및 액세스 → 하이퍼바이저 사용자 → 사용자 그룹’에서 그룹을 생성하고 등록된 사용자를 추가하세요."
+  },
+  "No user groups yet": {
+    "de": "Noch keine Benutzergruppen",
+    "it": "Nessun gruppo di utenti",
+    "ko": "사용자 그룹이 아직 없습니다"
+  },
+  "Non-deletable group that newly registered agents join automatically. Operates in MONITOR mode for safe onboarding. Carries the shipped out-of-box policy.": {
+    "de": "Diese Gruppe kann nicht gelöscht werden und nimmt neu registrierte Agents automatisch auf. Für eine sichere Aufnahme läuft sie im Überwachungsmodus und verwendet die mitgelieferte Standardrichtlinie.",
+    "it": "Questo gruppo non può essere eliminato e include automaticamente gli agenti appena registrati. Per un onboarding sicuro funziona in modalità di monitoraggio e usa il criterio preconfigurato incluso.",
+    "ko": "이 그룹은 삭제할 수 없으며 새로 등록된 에이전트가 자동으로 가입합니다. 안전한 온보딩을 위해 모니터링 모드로 작동하며 기본 제공 정책을 사용합니다."
+  },
+  "None (deny unmapped users)": {
+    "de": "Keine (Benutzer ohne Zuordnung ablehnen)",
+    "it": "Nessuno (nega gli utenti senza mappatura)",
+    "ko": "없음(매핑되지 않은 사용자 거부)"
+  },
+  "Not enrolled": {
+    "de": "Nicht registriert",
+    "it": "Non registrato",
+    "ko": "등록되지 않음"
+  },
+  "Not reporting": {
+    "de": "Keine Meldung",
+    "it": "Nessuna segnalazione",
+    "ko": "보고되지 않음"
+  },
+  "Not verified": {
+    "de": "Nicht verifiziert",
+    "it": "Non verificato",
+    "ko": "확인되지 않음"
+  },
+  "Off by default. When on, an Administrator token with Full access can call GET and PUT /api/v1/settings/api-token-policy. Only an Administrator signed in to the Console can change this switch.": {
+    "de": "Standardmäßig deaktiviert. Wenn diese Option aktiviert ist, können Administrator-Token mit Vollzugriff GET und PUT für /api/v1/settings/api-token-policy aufrufen. Nur angemeldete Administratoren können diese Option in der Konsole ändern.",
+    "it": "Disattivato per impostazione predefinita. Se attivo, un token amministratore con accesso completo può chiamare GET e PUT su /api/v1/settings/api-token-policy. Solo un amministratore che ha effettuato l'accesso alla console può modificare l'impostazione.",
+    "ko": "기본적으로 꺼져 있습니다. 켜면 전체 액세스 권한이 있는 관리자 토큰이 /api/v1/settings/api-token-policy에서 GET 및 PUT을 호출할 수 있습니다. 콘솔에 로그인한 관리자만 이 설정을 변경할 수 있습니다."
+  },
+  "Off. No SSH MFA rule or credential is sent to the Group's hosts.": {
+    "de": "Deaktiviert. An die Hosts der Gruppe werden weder SSH-MFA-Regeln noch Anmeldedaten gesendet.",
+    "it": "Disattivato. Agli host del gruppo non vengono inviate regole o credenziali MFA per SSH.",
+    "ko": "꺼짐. 그룹 호스트에 SSH MFA 규칙이나 자격 증명을 보내지 않습니다."
+  },
+  "Open Source Event": {
+    "de": "Quellereignis öffnen",
+    "it": "Apri evento di origine",
+    "ko": "원본 이벤트 열기"
+  },
+  "OpenSSL access to datastores": {
+    "de": "OpenSSL-Zugriff auf Datenspeicher",
+    "it": "Accesso ai datastore tramite OpenSSL",
+    "ko": "OpenSSL의 데이터스토어 액세스"
+  },
+  "OpenSSL encryption": {
+    "de": "OpenSSL-Verschlüsselung",
+    "it": "Crittografia OpenSSL",
+    "ko": "OpenSSL 암호화"
+  },
+  "OpenSSL plugins": {
+    "de": "OpenSSL-Plug-ins",
+    "it": "Plug-in OpenSSL",
+    "ko": "OpenSSL 플러그인"
+  },
+  "OpenSSL usage for tamper protection": {
+    "de": "OpenSSL-Nutzung für den Manipulationsschutz",
+    "it": "Uso di OpenSSL per la protezione antimanomissione",
+    "ko": "변조 방지를 위한 OpenSSL 사용"
+  },
+  "Organize hypervisors and control rollout.": {
+    "de": "Hypervisoren organisieren und Bereitstellung steuern.",
+    "it": "Organizza gli hypervisor e controlla la distribuzione.",
+    "ko": "하이퍼바이저를 구성하고 배포를 제어합니다."
+  },
+  "Orphaned process launches": {
+    "de": "Start verwaister Prozesse",
+    "it": "Avvio di processi orfani",
+    "ko": "고아 프로세스 시작"
+  },
+  "Out-of-Box Baseline Policy": {
+    "de": "Vorkonfigurierte Baseline-Richtlinie",
+    "it": "Criterio di base preconfigurato",
+    "ko": "기본 기준선 정책"
+  },
+  "Outbound integration:": {
+    "de": "Ausgehende Integration:",
+    "it": "Integrazione in uscita:",
+    "ko": "아웃바운드 통합:"
+  },
+  "Outcome": {
+    "de": "Ergebnis",
+    "it": "Esito",
+    "ko": "결과"
+  },
+  "Outcome: All": {
+    "de": "Ergebnis: Alle",
+    "it": "Esito: Tutti",
+    "ko": "결과: 모두"
+  },
+  "PREFERENCE": {
+    "de": "EINSTELLUNG",
+    "it": "PREFERENZA",
+    "ko": "기본 설정"
+  },
+  "Path / File / Command": {
+    "de": "Pfad / Datei / Befehl",
+    "it": "Percorso / File / Comando",
+    "ko": "경로 / 파일 / 명령"
+  },
+  "Pending Publish": {
+    "de": "Veröffentlichung ausstehend",
+    "it": "In attesa di pubblicazione",
+    "ko": "게시 대기 중"
+  },
+  "Pending publish": {
+    "de": "Veröffentlichung ausstehend",
+    "it": "In attesa di pubblicazione",
+    "ko": "게시 대기 중"
+  },
+  "Permissions and timestomping changes": {
+    "de": "Änderungen von Berechtigungen und Zeitstempeln",
+    "it": "Modifiche delle autorizzazioni e dei timestamp",
+    "ko": "권한 및 타임스탬프 변경"
+  },
+  "Physical CPU cores, pooled entitlement and registration usage.": {
+    "de": "Physische CPU-Kerne, gepoolte Berechtigungen und Nutzung durch registrierte Hosts.",
+    "it": "Core CPU fisici, autorizzazioni condivise e utilizzo degli host registrati.",
+    "ko": "물리적 CPU 코어, 통합 사용 권한 및 등록 호스트 사용량입니다."
+  },
+  "Plugin creation": {
+    "de": "Erstellung von Plug-ins",
+    "it": "Creazione di plug-in",
+    "ko": "플러그인 생성"
+  },
+  "Policies and their Rules": {
+    "de": "Richtlinien und ihre Regeln",
+    "it": "Criteri e relative regole",
+    "ko": "정책 및 해당 규칙"
+  },
+  "Policy Delivery": {
+    "de": "Richtlinienverteilung",
+    "it": "Distribuzione dei criteri",
+    "ko": "정책 배포"
+  },
+  "Policy effectiveness": {
+    "de": "Wirksamkeit der Richtlinien",
+    "it": "Efficacia dei criteri",
+    "ko": "정책 효과"
+  },
+  "Policy sync": {
+    "de": "Richtliniensynchronisierung",
+    "it": "Sincronizzazione dei criteri",
+    "ko": "정책 동기화"
+  },
+  "Policy/Rule match volume and configuration health": {
+    "de": "Richtlinien- und Regeltreffer sowie Konfigurationszustand",
+    "it": "Volume di corrispondenze di criteri e regole e integrità della configurazione",
+    "ko": "정책 및 규칙 일치 횟수와 구성 상태"
+  },
+  "Portal settings": {
+    "de": "Portaleinstellungen",
+    "it": "Impostazioni del portale",
+    "ko": "포털 설정"
+  },
+  "Prevented and observed protection events": {
+    "de": "Verhinderte und beobachtete Schutzereignisse",
+    "it": "Eventi di protezione impediti e osservati",
+    "ko": "차단 및 관찰된 보호 이벤트"
+  },
+  "Prevented by a Block Rule": {
+    "de": "Durch eine Blockierregel verhindert",
+    "it": "Impedito da una regola di blocco",
+    "ko": "차단 규칙에 의해 차단됨"
+  },
+  "Process Exec": {
+    "de": "Prozessausführung",
+    "it": "Esecuzione del processo",
+    "ko": "프로세스 실행"
+  },
+  "Protect a file, folder or path on the ESX host.": {
+    "de": "Schützt eine Datei, einen Ordner oder einen Pfad auf dem ESX-Host.",
+    "it": "Protegge un file, una cartella o un percorso sull’host ESX.",
+    "ko": "ESX 호스트의 파일, 폴더 또는 경로를 보호합니다."
+  },
+  "Protected control: Hypervisor protection cannot be disabled on the Default Group.": {
+    "de": "Geschützte Einstellung: Der Hypervisor-Schutz der Standardgruppe kann nicht deaktiviert werden.",
+    "it": "Controllo protetto: la protezione dell'hypervisor non può essere disabilitata nel gruppo predefinito.",
+    "ko": "보호된 제어: 기본 그룹의 하이퍼바이저 보호는 비활성화할 수 없습니다."
+  },
+  "Protection Rule action = Block": {
+    "de": "Aktion der Schutzregel = Blockieren",
+    "it": "Azione della regola di protezione = Blocca",
+    "ko": "보호 규칙 작업 = 차단"
+  },
+  "Protection coverage": {
+    "de": "Schutzabdeckung",
+    "it": "Copertura della protezione",
+    "ko": "보호 범위"
+  },
+  "Protection intent, rollout mode and runtime outcome": {
+    "de": "Schutzziel, Bereitstellungsmodus und Laufzeitergebnis",
+    "it": "Obiettivo di protezione, modalità di distribuzione ed esito in esecuzione",
+    "ko": "보호 목적, 배포 모드 및 실행 결과"
+  },
+  "Publish Changes": {
+    "de": "Änderungen veröffentlichen",
+    "it": "Pubblica modifiche",
+    "ko": "변경 사항 게시"
+  },
+  "Publish Group": {
+    "de": "Gruppe veröffentlichen",
+    "it": "Pubblica gruppo",
+    "ko": "그룹 게시"
+  },
+  "Publish Policy": {
+    "de": "Richtlinie veröffentlichen",
+    "it": "Pubblica criterio",
+    "ko": "정책 게시"
+  },
+  "Publish later": {
+    "de": "Später veröffentlichen",
+    "it": "Pubblica più tardi",
+    "ko": "나중에 게시"
+  },
+  "Publish the affected hypervisor Groups, then check that each host has applied the new revision.": {
+    "de": "Veröffentlichen Sie die betroffenen Hypervisor-Gruppen und prüfen Sie anschließend, ob jeder Host die neue Revision angewendet hat.",
+    "it": "Pubblica i gruppi di hypervisor interessati, quindi verifica che ogni host abbia applicato la nuova revisione.",
+    "ko": "영향을 받는 하이퍼바이저 그룹을 게시한 후 각 호스트에 새 리비전이 적용되었는지 확인하세요."
+  },
+  "Published as revision": {
+    "de": "Veröffentlicht als Revision",
+    "it": "Pubblicato come revisione",
+    "ko": "게시된 리비전:"
+  },
+  "Published revision": {
+    "de": "Veröffentlichte Revision",
+    "it": "Revisione pubblicata",
+    "ko": "게시된 리비전"
+  },
+  "Published versus applied configuration.": {
+    "de": "Veröffentlichte gegenüber angewendeter Konfiguration.",
+    "it": "Confronto tra configurazione pubblicata e applicata.",
+    "ko": "게시된 구성과 적용된 구성을 비교합니다."
+  },
+  "Publishing is not the same as a host enforcing MFA.": {
+    "de": "Nach der Veröffentlichung muss noch geprüft werden, ob der Host MFA erzwingt.",
+    "it": "Dopo la pubblicazione occorre verificare che l’host imponga l’MFA.",
+    "ko": "게시한 후에도 호스트에서 MFA가 적용되는지 확인해야 합니다."
+  },
+  "Publishing makes the saved change available to the Group's hosts.": {
+    "de": "Durch die Veröffentlichung wird die gespeicherte Änderung den Hosts der Gruppe bereitgestellt.",
+    "it": "La pubblicazione rende disponibile la modifica salvata agli host del gruppo.",
+    "ko": "게시하면 그룹의 호스트에서 저장된 변경 사항을 가져올 수 있습니다."
+  },
+  "Publishing the Group...": {
+    "de": "Gruppe wird veröffentlicht…",
+    "it": "Pubblicazione del gruppo in corso…",
+    "ko": "그룹 게시 중…"
+  },
+  "Python supporting files": {
+    "de": "Unterstützungsdateien für Python",
+    "it": "File di supporto di Python",
+    "ko": "Python 지원 파일"
+  },
+  "Read and write": {
+    "de": "Lesen und Schreiben",
+    "it": "Lettura e scrittura",
+    "ko": "읽기 및 쓰기"
+  },
+  "Read more:": {
+    "de": "Weitere Informationen:",
+    "it": "Ulteriori informazioni:",
+    "ko": "자세히 읽기:"
+  },
+  "Reads to kernel configurations": {
+    "de": "Lesezugriffe auf die Kernelkonfiguration",
+    "it": "Letture delle configurazioni del kernel",
+    "ko": "커널 구성 읽기"
+  },
+  "Reconnaissance activity": {
+    "de": "Ausspähaktivität",
+    "it": "Attività di ricognizione",
+    "ko": "정찰 활동"
+  },
+  "Records": {
+    "de": "Datensätze",
+    "it": "Record",
+    "ko": "레코드"
+  },
+  "Register a standalone ESX host to manage agent installation and enrollment without vCenter.": {
+    "de": "Erfassen Sie einen eigenständigen ESX-Host, um Agent-Installation und Registrierung ohne vCenter zu verwalten.",
+    "it": "Registra un host ESX autonomo per gestire l'installazione e la registrazione dell'agente senza vCenter.",
+    "ko": "vCenter 없이 에이전트 설치 및 등록을 관리하려면 독립 실행형 ESX 호스트를 추가합니다."
+  },
+  "Registered agents": {
+    "de": "Registrierte Agents",
+    "it": "Agenti registrati",
+    "ko": "등록된 에이전트"
+  },
+  "Registration, not policy health": {
+    "de": "Registrierung ohne Richtlinienzustand",
+    "it": "Registrazione, senza stato di integrità dei criteri",
+    "ko": "등록 상태만 표시(정책 상태 제외)"
+  },
+  "Related evidence": {
+    "de": "Zugehörige Nachweise",
+    "it": "Evidenze correlate",
+    "ko": "관련 증거"
+  },
+  "Release cores after (days)": {
+    "de": "Kerne freigeben nach (Tagen)",
+    "it": "Rilascia i core dopo (giorni)",
+    "ko": "코어 해제 대기 기간(일)"
+  },
+  "Report library": {
+    "de": "Berichtsbibliothek",
+    "it": "Raccolta di report",
+    "ko": "보고서 라이브러리"
+  },
+  "Require MFA": {
+    "de": "MFA voraussetzen",
+    "it": "Richiedi l’MFA",
+    "ko": "MFA 요구"
+  },
+  "Require MFA for all SSH users": {
+    "de": "MFA für alle SSH-Benutzer voraussetzen",
+    "it": "Richiedi l’MFA a tutti gli utenti SSH",
+    "ko": "모든 SSH 사용자에게 MFA 요구"
+  },
+  "Require a one-time code for SSH sign-ins by the members of Hypervisor user groups.": {
+    "de": "Für SSH-Anmeldungen durch Mitglieder von Hypervisor-Benutzergruppen ist ein Einmalcode erforderlich.",
+    "it": "Richiedi un codice monouso per gli accessi SSH dei membri dei gruppi di utenti hypervisor.",
+    "ko": "하이퍼바이저 사용자 그룹의 멤버가 SSH로 로그인할 때 일회용 코드를 요구합니다."
+  },
+  "Reset to defaults": {
+    "de": "Auf Standardwerte zurücksetzen",
+    "it": "Ripristina impostazioni predefinite",
+    "ko": "기본값으로 재설정"
+  },
+  "Resolve": {
+    "de": "Beheben",
+    "it": "Risolvi",
+    "ko": "해결"
+  },
+  "Resolve enrollment issues": {
+    "de": "Registrierungsprobleme beheben",
+    "it": "Risolvi problemi di registrazione",
+    "ko": "등록 문제 해결"
+  },
+  "Resolve selected": {
+    "de": "Ausgewählte beheben",
+    "it": "Risolvi selezionati",
+    "ko": "선택 항목 해결"
+  },
+  "Resource pool usage": {
+    "de": "Nutzung des Ressourcenpools",
+    "it": "Utilizzo del pool di risorse",
+    "ko": "리소스 풀 사용"
+  },
+  "Retrieving TPM key": {
+    "de": "Abrufen des TPM-Schlüssels",
+    "it": "Recupero della chiave TPM",
+    "ko": "TPM 키 검색"
+  },
+  "Review & Confirm": {
+    "de": "Prüfen und bestätigen",
+    "it": "Rivedi e conferma",
+    "ko": "검토 및 확인"
+  },
+  "Review and publish Groups": {
+    "de": "Gruppen prüfen und veröffentlichen",
+    "it": "Rivedi e pubblica i gruppi",
+    "ko": "그룹 검토 및 게시"
+  },
+  "Review enrollment issues": {
+    "de": "Registrierungsprobleme prüfen",
+    "it": "Esamina problemi di registrazione",
+    "ko": "등록 문제 검토"
+  },
+  "Review focused reports that add value beyond the operational pages.": {
+    "de": "Spezifische Berichte mit ergänzenden Informationen zu den Betriebsseiten anzeigen.",
+    "it": "Consulta i report mirati che integrano le informazioni delle pagine operative.",
+    "ko": "운영 페이지의 정보를 보완하는 보고서를 검토합니다."
+  },
+  "Revision": {
+    "de": "Revision",
+    "it": "Revisione",
+    "ko": "개정 버전"
+  },
+  "Route family": {
+    "de": "Routengruppe",
+    "it": "Famiglia di route",
+    "ko": "경로 그룹"
+  },
+  "Routes": {
+    "de": "Routen",
+    "it": "Route",
+    "ko": "경로"
+  },
+  "Rows per page:": {
+    "de": "Zeilen pro Seite:",
+    "it": "Righe per pagina:",
+    "ko": "페이지당 행 수:"
+  },
+  "Rule Details": {
+    "de": "Regeldetails",
+    "it": "Dettagli della regola",
+    "ko": "규칙 세부 정보"
+  },
+  "Rule Pack": {
+    "de": "Regelpaket",
+    "it": "Pacchetto di regole",
+    "ko": "규칙 팩"
+  },
+  "Rule Pack status, feed settings and install": {
+    "de": "Status, Feed-Einstellungen und Installation des Regelpakets",
+    "it": "Stato, impostazioni del feed e installazione del pacchetto di regole",
+    "ko": "규칙 팩 상태, 피드 설정 및 설치"
+  },
+  "Rule action": {
+    "de": "Regelaktion",
+    "it": "Azione della regola",
+    "ko": "규칙 작업"
+  },
+  "Rule name *": {
+    "de": "Regelname *",
+    "it": "Nome della regola *",
+    "ko": "규칙 이름 *"
+  },
+  "Rules": {
+    "de": "Regeln",
+    "it": "Regole",
+    "ko": "규칙"
+  },
+  "Rules that name specific users are matched before the all-users rule. Exemptions you author must come first.": {
+    "de": "Regeln für bestimmte Benutzer werden vor der Regel für alle Benutzer geprüft. Von Ihnen eingerichtete Ausnahmen müssen ganz oben stehen.",
+    "it": "Le regole per utenti specifici vengono valutate prima della regola per tutti gli utenti. Le esenzioni che definisci devono avere la precedenza.",
+    "ko": "특정 사용자를 지정하는 규칙이 모든 사용자에게 적용되는 규칙보다 먼저 평가됩니다. 직접 추가한 예외는 맨 앞에 배치해야 합니다."
+  },
+  "Runtime outcome": {
+    "de": "Laufzeitergebnis",
+    "it": "Esito in esecuzione",
+    "ko": "실행 결과"
+  },
+  "SESSION": {
+    "de": "SITZUNG",
+    "it": "SESSIONE",
+    "ko": "세션"
+  },
+  "SHA-256 Digest": {
+    "de": "SHA-256-Prüfsumme",
+    "it": "Digest SHA-256",
+    "ko": "SHA-256 다이제스트"
+  },
+  "SSH MFA": {
+    "de": "SSH-MFA",
+    "it": "MFA per SSH",
+    "ko": "SSH 다단계 인증"
+  },
+  "SSH MFA Criteria": {
+    "de": "SSH-MFA-Kriterien",
+    "it": "Condizioni per l’MFA SSH",
+    "ko": "SSH MFA 조건"
+  },
+  "SSH MFA all users": {
+    "de": "SSH-MFA für alle Benutzer",
+    "it": "MFA SSH per tutti gli utenti",
+    "ko": "모든 사용자의 SSH MFA"
+  },
+  "SSH MFA default fallback": {
+    "de": "Standard-Ausweichregel für SSH-MFA",
+    "it": "Regola di ripiego predefinita per l’MFA SSH",
+    "ko": "SSH MFA 기본 대체 규칙"
+  },
+  "SSH MFA: login denied, an MFA rule applies to this user but no TOTP seed is provisioned for them": {
+    "de": "SSH-MFA: Anmeldung verweigert. Eine MFA-Regel gilt für diesen Benutzer, aber es wurde kein TOTP-Geheimnis für ihn eingerichtet.",
+    "it": "MFA SSH: accesso negato. Una regola MFA si applica all’utente, ma per questo utente non è stato configurato alcun segreto TOTP.",
+    "ko": "SSH MFA: 로그인이 거부되었습니다. 이 사용자에게 MFA 규칙이 적용되지만 TOTP 시드가 프로비저닝되지 않았습니다."
+  },
+  "SSH account": {
+    "de": "SSH-Konto",
+    "it": "Account SSH",
+    "ko": "SSH 계정"
+  },
+  "SSL configuration modifications": {
+    "de": "Änderungen an der SSL-Konfiguration",
+    "it": "Modifiche alla configurazione SSL",
+    "ko": "SSL 구성 수정"
+  },
+  "SSO settings": {
+    "de": "SSO-Einstellungen",
+    "it": "Impostazioni SSO",
+    "ko": "SSO 설정"
+  },
+  "Save and continue": {
+    "de": "Speichern und fortfahren",
+    "it": "Salva e continua",
+    "ko": "저장하고 계속"
+  },
+  "Save setting": {
+    "de": "Einstellung speichern",
+    "it": "Salva impostazione",
+    "ko": "설정 저장"
+  },
+  "Saved": {
+    "de": "Gespeichert",
+    "it": "Salvato",
+    "ko": "저장됨"
+  },
+  "Saved in Console": {
+    "de": "In der Konsole gespeichert",
+    "it": "Salvato nella console",
+    "ko": "콘솔에 저장됨"
+  },
+  "Saved in the Console - publish required": {
+    "de": "In der Konsole gespeichert. Veröffentlichung erforderlich",
+    "it": "Salvato nella console. Pubblicazione necessaria",
+    "ko": "콘솔에 저장됨. 게시 필요"
+  },
+  "Saved in the Console. Hosts are not affected until you publish this Group.": {
+    "de": "In der Konsole gespeichert. Die Änderung wirkt sich erst nach der Veröffentlichung dieser Gruppe auf die Hosts aus.",
+    "it": "Salvato nella console. La modifica avrà effetto sugli host dopo la pubblicazione del gruppo.",
+    "ko": "콘솔에 저장되었습니다. 이 그룹을 게시해야 변경 사항이 호스트에 반영됩니다."
+  },
+  "Saved inventory snapshot ·": {
+    "de": "Gespeicherter Bestands-Snapshot ·",
+    "it": "Snapshot dell'inventario salvato ·",
+    "ko": "저장된 인벤토리 스냅샷 ·"
+  },
+  "Saved, not active until published. Enroll users first.": {
+    "de": "Gespeichert, erst nach der Veröffentlichung aktiv. Registrieren Sie zuerst die Benutzer.",
+    "it": "Salvato. Diventerà attivo dopo la pubblicazione. Registra prima gli utenti.",
+    "ko": "저장되었습니다. 게시 후에 활성화됩니다. 먼저 사용자를 등록하세요."
+  },
+  "Saving in the Console...": {
+    "de": "Wird in der Konsole gespeichert…",
+    "it": "Salvataggio nella console in corso…",
+    "ko": "콘솔에 저장 중…"
+  },
+  "Saving…": {
+    "de": "Wird gespeichert…",
+    "it": "Salvataggio in corso…",
+    "ko": "저장 중…"
+  },
+  "Scan or capture the QR code and securely provide it to the intended SSH user now. It cannot be shown again; use Regenerate to issue a new one.": {
+    "de": "Scannen oder erfassen Sie den QR-Code jetzt und stellen Sie ihn der vorgesehenen Person mit SSH-Zugriff auf sicherem Weg bereit. Der Code kann nicht erneut angezeigt werden. Mit „Neu generieren“ erstellen Sie einen neuen Code.",
+    "it": "Scansiona o acquisisci ora il codice QR e forniscilo in modo sicuro all’utente SSH destinatario. Il codice non potrà essere visualizzato di nuovo. Usa «Rigenera» per emetterne uno nuovo.",
+    "ko": "지금 QR 코드를 스캔하거나 캡처하여 지정된 SSH 사용자에게 안전하게 전달하세요. 이 코드는 다시 표시할 수 없습니다. 새 코드를 발급하려면 ‘다시 생성’을 사용하세요."
+  },
+  "Scopes": {
+    "de": "Geltungsbereiche",
+    "it": "Ambiti",
+    "ko": "범위"
+  },
+  "Script interpreter execution": {
+    "de": "Ausführung eines Skriptinterpreters",
+    "it": "Esecuzione dell'interprete di script",
+    "ko": "스크립트 인터프리터 실행"
+  },
+  "Search results will be updated as you type.": {
+    "de": "Die Suchergebnisse werden während der Eingabe aktualisiert.",
+    "it": "I risultati della ricerca vengono aggiornati durante la digitazione.",
+    "ko": "입력하는 동안 검색 결과가 업데이트됩니다."
+  },
+  "Security Events": {
+    "de": "Sicherheitsereignisse",
+    "it": "Eventi di sicurezza",
+    "ko": "보안 이벤트"
+  },
+  "Security Groups, their Policies and publishing": {
+    "de": "Sicherheitsgruppen, Richtlinien und Veröffentlichung",
+    "it": "Gruppi di sicurezza, criteri e pubblicazione",
+    "ko": "보안 그룹, 정책 및 게시"
+  },
+  "Security Rules": {
+    "de": "Sicherheitsregeln",
+    "it": "Regole di sicurezza",
+    "ko": "보안 규칙"
+  },
+  "Security events": {
+    "de": "Sicherheitsereignisse",
+    "it": "Eventi di sicurezza",
+    "ko": "보안 이벤트"
+  },
+  "Security policy change": {
+    "de": "Änderung der Sicherheitsrichtlinie",
+    "it": "Modifica del criterio di sicurezza",
+    "ko": "보안 정책 변경"
+  },
+  "Select a policy from the list on the left to view its rules and settings.": {
+    "de": "Wählen Sie links eine Richtlinie aus, um ihre Regeln und Einstellungen anzuzeigen.",
+    "it": "Seleziona un criterio dall'elenco a sinistra per visualizzarne le regole e le impostazioni.",
+    "ko": "왼쪽 목록에서 정책을 선택하여 규칙과 설정을 확인합니다."
+  },
+  "Select a source to see enrollment work and history.": {
+    "de": "Wählen Sie eine Quelle aus, um laufende Vorgänge und den Registrierungsverlauf anzuzeigen.",
+    "it": "Seleziona un'origine per visualizzare le operazioni e la cronologia di registrazione.",
+    "ko": "소스를 선택하여 등록 작업과 기록을 확인합니다."
+  },
+  "Select a vCenter to filter by cluster.": {
+    "de": "Wählen Sie einen vCenter aus, um nach Cluster zu filtern.",
+    "it": "Seleziona un vCenter per filtrare per cluster.",
+    "ko": "클러스터별로 필터링할 vCenter를 선택합니다."
+  },
+  "Send usage statistics": {
+    "de": "Nutzungsstatistiken senden",
+    "it": "Invia statistiche di utilizzo",
+    "ko": "사용 통계 전송"
+  },
+  "Sensitive": {
+    "de": "Sensibel",
+    "it": "Sensibile",
+    "ko": "민감"
+  },
+  "Service account workflows": {
+    "de": "Arbeitsabläufe für Dienstkonten",
+    "it": "Flussi di lavoro degli account di servizio",
+    "ko": "서비스 계정 워크플로"
+  },
+  "Shared root principal": {
+    "de": "Gemeinsame root-Identität",
+    "it": "Identità root condivisa",
+    "ko": "공유 root 보안 주체"
+  },
+  "Shell binary execution": {
+    "de": "Ausführung einer Shell-Binärdatei",
+    "it": "Esecuzione di un file binario della shell",
+    "ko": "셸 바이너리 실행"
+  },
+  "Shipped default rule set protecting known ESXi attack actions. Bound to the Default Group. Contains only high-confidence deny-specific rules.": {
+    "de": "Mitgeliefertes Standardregelwerk zum Schutz vor bekannten ESXi-Angriffsaktionen. Der Standardgruppe zugeordnet. Enthält nur spezifische Ablehnungsregeln mit hoher Konfidenz.",
+    "it": "Set di regole predefinito incluso per proteggere da attacchi noti contro ESXi. Associato al gruppo predefinito. Contiene solo regole di blocco specifiche con elevata affidabilità.",
+    "ko": "알려진 ESXi 공격을 방지하기 위한 기본 규칙 집합입니다. 기본 그룹에 연결되며 신뢰도가 높은 특정 거부 규칙만 포함합니다."
+  },
+  "Shown on the login button.": {
+    "de": "Wird auf der Anmeldeschaltfläche angezeigt.",
+    "it": "Visualizzato sul pulsante di accesso.",
+    "ko": "로그인 버튼에 표시됩니다."
+  },
+  "Sign-in and authentication": {
+    "de": "Anmeldung und Authentifizierung",
+    "it": "Accesso e autenticazione",
+    "ko": "로그인 및 인증"
+  },
+  "Sockrelay usage for tamper protection": {
+    "de": "Sockrelay-Nutzung für den Manipulationsschutz",
+    "it": "Uso di Sockrelay per la protezione antimanomissione",
+    "ko": "변조 방지를 위한 Sockrelay 사용"
+  },
+  "Software inventory": {
+    "de": "Softwarebestand",
+    "it": "Inventario software",
+    "ko": "소프트웨어 인벤토리"
+  },
+  "Source alert rule": {
+    "de": "Ursprüngliche Warnmeldungsregel",
+    "it": "Regola di origine dell’avviso",
+    "ko": "원본 경고 규칙"
+  },
+  "Standalone ESX Hosts": {
+    "de": "Eigenständige ESX-Hosts",
+    "it": "Host ESX autonomi",
+    "ko": "독립 실행형 ESX 호스트"
+  },
+  "Started enrollment, not queued tasks": {
+    "de": "Gestartete Registrierungen ohne Aufgaben in der Warteschlange",
+    "it": "Registrazioni avviate, senza le attività in coda",
+    "ko": "시작된 등록만 표시(대기열의 작업 제외)"
+  },
+  "Status & Security": {
+    "de": "Status und Sicherheit",
+    "it": "Stato e sicurezza",
+    "ko": "상태 및 보안"
+  },
+  "Stopping syslog": {
+    "de": "Beenden von syslog",
+    "it": "Arresto di syslog",
+    "ko": "syslog 중지"
+  },
+  "Storage and retention policy": {
+    "de": "Speicher- und Aufbewahrungsrichtlinie",
+    "it": "Criterio di archiviazione e conservazione",
+    "ko": "스토리지 및 보존 정책"
+  },
+  "Suspicious guest VM disk": {
+    "de": "Verdächtiger Datenträger einer Gast-VM",
+    "it": "Disco sospetto di una VM guest",
+    "ko": "의심스러운 게스트 VM 디스크"
+  },
+  "Suspicious guest VM flags": {
+    "de": "Verdächtige Flags einer Gast-VM",
+    "it": "Flag sospetti di una VM guest",
+    "ko": "의심스러운 게스트 VM 플래그"
+  },
+  "Suspicious guest VM parent": {
+    "de": "Verdächtiger übergeordneter Prozess einer Gast-VM",
+    "it": "Processo padre sospetto di una VM guest",
+    "ko": "의심스러운 게스트 VM 상위 프로세스"
+  },
+  "Suspicious shell launch": {
+    "de": "Verdächtiger Shell-Start",
+    "it": "Avvio sospetto della shell",
+    "ko": "의심스러운 셸 시작"
+  },
+  "Syslog destinations": {
+    "de": "Syslog-Ziele",
+    "it": "Destinazioni syslog",
+    "ko": "Syslog 대상"
+  },
+  "Syslog forwarders": {
+    "de": "Syslog-Weiterleitungsdienste",
+    "it": "Server di inoltro syslog",
+    "ko": "Syslog 전달자"
+  },
+  "Syslog forwarding": {
+    "de": "Syslog-Weiterleitung",
+    "it": "Inoltro syslog",
+    "ko": "Syslog 전달"
+  },
+  "System Health": {
+    "de": "Systemzustand",
+    "it": "Stato di integrità del sistema",
+    "ko": "시스템 상태"
+  },
+  "System Information": {
+    "de": "Systeminformationen",
+    "it": "Informazioni di sistema",
+    "ko": "시스템 정보"
+  },
+  "System configuration.": {
+    "de": "Systemkonfiguration.",
+    "it": "Configurazione di sistema.",
+    "ko": "시스템 구성입니다."
+  },
+  "System daemon process name masquerading": {
+    "de": "Vortäuschen eines Systemdienst-Prozessnamens",
+    "it": "Mascheramento con il nome di un processo daemon di sistema",
+    "ko": "시스템 데몬 프로세스 이름 위장"
+  },
+  "System directory modifications": {
+    "de": "Änderungen an Systemverzeichnissen",
+    "it": "Modifiche alle directory di sistema",
+    "ko": "시스템 디렉터리 수정"
+  },
+  "Tardisk modification": {
+    "de": "Änderung von Tardisk",
+    "it": "Modifica di Tardisk",
+    "ko": "Tardisk 수정"
+  },
+  "Telemetry": {
+    "de": "Telemetrie",
+    "it": "Telemetria",
+    "ko": "원격 측정"
+  },
+  "Test discovery": {
+    "de": "Ermittlung testen",
+    "it": "Verifica individuazione",
+    "ko": "검색 테스트"
+  },
+  "The Group's mode when the Console received the event. It can differ from the mode at login around a mode change.": {
+    "de": "Modus der Gruppe beim Eingang des Ereignisses in der Konsole. Bei einem Moduswechsel kann er vom Modus zum Anmeldezeitpunkt abweichen.",
+    "it": "Modalità del gruppo al momento della ricezione dell’evento da parte della console. Se è cambiata, può differire dalla modalità attiva durante l’accesso.",
+    "ko": "콘솔이 이벤트를 수신했을 때의 그룹 모드입니다. 모드가 변경된 경우 로그인 시점의 모드와 다를 수 있습니다."
+  },
+  "The SSH account name the person signs in with.": {
+    "de": "Name des SSH-Kontos, mit dem sich die Person anmeldet.",
+    "it": "Nome dell’account SSH usato dalla persona per accedere.",
+    "ko": "사용자가 로그인할 때 사용하는 SSH 계정 이름입니다."
+  },
+  "The audit log": {
+    "de": "Das Überwachungsprotokoll",
+    "it": "Registro di controllo",
+    "ko": "감사 로그"
+  },
+  "The file catalog and file approval Rules": {
+    "de": "Der Dateikatalog und die Dateigenehmigungsregeln",
+    "it": "Catalogo file e regole di approvazione dei file",
+    "ko": "파일 카탈로그 및 파일 승인 규칙"
+  },
+  "The host record stays registered; its cores count again as soon as the Agent returns.": {
+    "de": "Der Hostdatensatz bleibt registriert. Sobald sich der Agent erneut meldet, zählen seine Kerne wieder.",
+    "it": "Il record dell'host rimane registrato. I suoi core vengono conteggiati nuovamente al ritorno dell'agente.",
+    "ko": "호스트 레코드는 등록된 상태로 유지됩니다. 에이전트가 돌아오면 해당 코어가 다시 계산됩니다."
+  },
+  "The root OS account cannot be provisioned as a named MFA identity.": {
+    "de": "Das root-Konto des Betriebssystems kann nicht als benannte MFA-Identität eingerichtet werden.",
+    "it": "L’account root del sistema operativo non può essere configurato come identità MFA nominativa.",
+    "ko": "운영 체제의 root 계정은 이름이 지정된 MFA ID로 프로비저닝할 수 없습니다."
+  },
+  "These routes can never be opened to a token and cannot be changed here:": {
+    "de": "Die folgenden Routen sind für Token gesperrt. Diese Einstellung kann hier nicht geändert werden:",
+    "it": "Le seguenti route non sono mai accessibili tramite token e non possono essere modificate qui:",
+    "ko": "다음 경로는 토큰으로 액세스할 수 없으며 여기에서 변경할 수 없습니다."
+  },
+  "This host is being managed by vCenter Server. Actions may be performed automatically by vCenter Server without your knowledge.": {
+    "de": "Dieser Host wird von vCenter Server verwaltet. vCenter Server kann Aktionen automatisch und ohne Benachrichtigung ausführen.",
+    "it": "Questo host è gestito da vCenter Server, che può eseguire azioni automaticamente senza avvisare l'utente.",
+    "ko": "이 호스트는 vCenter Server에서 관리합니다. vCenter Server에서 사용자에게 알리지 않고 작업을 자동으로 수행할 수 있습니다."
+  },
+  "This setup is shown once": {
+    "de": "Diese Einrichtungsdaten werden nur einmal angezeigt",
+    "it": "Questi dati di configurazione vengono mostrati una sola volta",
+    "ko": "이 설정 정보는 한 번만 표시됩니다"
+  },
+  "Timestamp (UTC)": {
+    "de": "Zeitstempel (UTC)",
+    "it": "Timestamp (UTC)",
+    "ko": "타임스탬프 (UTC)"
+  },
+  "To require MFA for every SSH user of a Group, use the SSH MFA switch on the Groups page.": {
+    "de": "Um MFA für alle SSH-Benutzer einer Gruppe zu verlangen, aktivieren Sie SSH-MFA auf der Seite „Gruppen“.",
+    "it": "Per richiedere l’MFA a tutti gli utenti SSH di un gruppo, attiva l’interruttore MFA SSH nella pagina «Gruppi».",
+    "ko": "그룹의 모든 SSH 사용자에게 MFA를 요구하려면 ‘그룹’ 페이지에서 SSH MFA를 켜세요."
+  },
+  "Token access": {
+    "de": "Tokenzugriff",
+    "it": "Accesso con token",
+    "ko": "토큰 액세스"
+  },
+  "Token management": {
+    "de": "Tokenverwaltung",
+    "it": "Gestione dei token",
+    "ko": "토큰 관리"
+  },
+  "Tolerated clock difference between this console and the IdP; keep the default unless your clocks drift": {
+    "de": "Zulässige Zeitabweichung zwischen dieser Konsole und dem IdP. Behalten Sie den Standardwert bei, sofern keine Zeitabweichung vorliegt.",
+    "it": "Differenza oraria tollerata tra questa console e l'IdP. Mantieni il valore predefinito se gli orologi sono sincronizzati.",
+    "ko": "이 콘솔과 IdP 간에 허용되는 시간 차이입니다. 시계에 오차가 없으면 기본값을 유지합니다."
+  },
+  "Top Alerts": {
+    "de": "Wichtigste Warnmeldungen",
+    "it": "Avvisi principali",
+    "ko": "주요 경고"
+  },
+  "Turn on \"Require MFA for all SSH users\" in Default Group.": {
+    "de": "Aktivieren Sie in der Standardgruppe „MFA für alle SSH-Benutzer voraussetzen“.",
+    "it": "Nel gruppo predefinito, attiva «Richiedi l’MFA a tutti gli utenti SSH».",
+    "ko": "기본 그룹에서 ‘모든 SSH 사용자에게 MFA 요구’를 켜세요."
+  },
+  "Turning Hypervisor Protection off stops rule evaluation for the hosts in this Group. The Agents stay installed and keep checking in. Turning it back on makes each Agent rescan its system files before it resumes. No publish is needed. Administrators can see the result each Agent reported in the Agent Commands card in the host details on Hypervisors, Managed.": {
+    "de": "Wenn der Hypervisor-Schutz deaktiviert wird, endet die Regelauswertung für Hosts in dieser Gruppe. Die Agents bleiben installiert und melden sich weiterhin. Nach dem erneuten Aktivieren scannt jeder Agent seine Systemdateien, bevor er den Schutz wieder aufnimmt. Eine Veröffentlichung ist nicht erforderlich. Administratoren finden das von jedem Agent gemeldete Ergebnis unter „Hypervisoren > Verwaltet“ in den Hostdetails auf der Karte „Agent-Befehle“.",
+    "it": "La disattivazione della protezione dell'hypervisor interrompe la valutazione delle regole per gli host di questo gruppo. Gli agenti restano installati e continuano a effettuare il check-in. Quando riattivi la protezione, ogni agente esegue di nuovo la scansione dei file di sistema prima di riprenderla. Non è necessaria la pubblicazione. Gli amministratori possono visualizzare il risultato segnalato da ciascun agente nella scheda Comandi dell'agente, nei dettagli dell'host in Hypervisor, Gestiti.",
+    "ko": "하이퍼바이저 보호를 끄면 이 그룹의 호스트에 대한 규칙 평가가 중지됩니다. 에이전트는 설치된 상태로 유지되고 계속 체크인합니다. 보호를 다시 켜면 각 에이전트가 보호를 재개하기 전에 시스템 파일을 다시 검사합니다. 게시할 필요는 없습니다. 관리자는 하이퍼바이저의 관리됨 탭에서 호스트 세부 정보의 에이전트 명령 카드를 열어 각 에이전트가 보고한 결과를 확인할 수 있습니다."
+  },
+  "Type: All": {
+    "de": "Typ: Alle",
+    "it": "Tipo: Tutti",
+    "ko": "유형: 모두"
+  },
+  "Unallowed vim-cmd configuration changes": {
+    "de": "Nicht zulässige Konfigurationsänderungen über vim-cmd",
+    "it": "Modifiche alla configurazione non consentite tramite vim-cmd",
+    "ko": "허용되지 않은 vim-cmd 구성 변경"
+  },
+  "Unapproved": {
+    "de": "Nicht genehmigt",
+    "it": "Non approvato",
+    "ko": "승인되지 않음"
+  },
+  "Unauthorized child service launch": {
+    "de": "Nicht autorisierter Start eines untergeordneten Dienstes",
+    "it": "Avvio non autorizzato di un servizio figlio",
+    "ko": "승인되지 않은 하위 서비스 시작"
+  },
+  "Unauthorized outbound network connections": {
+    "de": "Nicht autorisierte ausgehende Netzwerkverbindungen",
+    "it": "Connessioni di rete in uscita non autorizzate",
+    "ko": "승인되지 않은 아웃바운드 네트워크 연결"
+  },
+  "Unenroll": {
+    "de": "Registrierung aufheben",
+    "it": "Annulla registrazione",
+    "ko": "등록 취소"
+  },
+  "Unique-file posture and fleet prevalence.": {
+    "de": "Sicherheitsstatus einzelner Dateien und ihre Verbreitung in der Flotte.",
+    "it": "Posizione di sicurezza dei singoli file e diffusione nel parco host.",
+    "ko": "개별 파일의 보안 태세와 호스트 그룹 내 분포입니다."
+  },
+  "Unmapped users are denied unless a default role is set.": {
+    "de": "Benutzern ohne Zuordnung wird der Zugriff verweigert, sofern keine Standardrolle festgelegt ist.",
+    "it": "L'accesso è negato agli utenti senza mappatura, a meno che non sia impostato un ruolo predefinito.",
+    "ko": "기본 역할이 설정되지 않으면 매핑되지 않은 사용자는 액세스할 수 없습니다."
+  },
+  "Up-to-date": {
+    "de": "Aktuell",
+    "it": "Aggiornato",
+    "ko": "최신"
+  },
+  "Usage of openssl": {
+    "de": "Verwendung von openssl",
+    "it": "Utilizzo di openssl",
+    "ko": "openssl 사용"
+  },
+  "Usage telemetry reports": {
+    "de": "Nutzungstelemetrieberichte",
+    "it": "Report di telemetria sull'utilizzo",
+    "ko": "사용량 원격 측정 보고서"
+  },
+  "Use Hypervisors to review inventory and connectivity.": {
+    "de": "Prüfen Sie unter „Hypervisoren“ den Bestand und die Konnektivität.",
+    "it": "Usa la pagina Hypervisor per esaminare l'inventario e la connettività.",
+    "ko": "하이퍼바이저 페이지에서 인벤토리 및 연결 상태를 검토합니다."
+  },
+  "User groups *": {
+    "de": "Benutzergruppen *",
+    "it": "Gruppi di utenti *",
+    "ko": "사용자 그룹 *"
+  },
+  "User preferences": {
+    "de": "Benutzereinstellungen",
+    "it": "Preferenze utente",
+    "ko": "사용자 기본 설정"
+  },
+  "Users and Access": {
+    "de": "Benutzer und Zugriff",
+    "it": "Utenti e accesso",
+    "ko": "사용자 및 액세스"
+  },
+  "Users and roles": {
+    "de": "Benutzer und Rollen",
+    "it": "Utenti e ruoli",
+    "ko": "사용자 및 역할"
+  },
+  "VM core dump creation": {
+    "de": "Erstellung eines VM-Core-Dumps",
+    "it": "Creazione di un core dump della VM",
+    "ko": "VM 코어 덤프 생성"
+  },
+  "VM data collection & cloning": {
+    "de": "Erfassung und Klonen von VM-Daten",
+    "it": "Raccolta e clonazione dei dati delle VM",
+    "ko": "VM 데이터 수집 및 복제"
+  },
+  "VM power-off or kill": {
+    "de": "Ausschalten oder Beenden einer VM",
+    "it": "Spegnimento o terminazione della VM",
+    "ko": "VM 전원 끄기 또는 강제 종료"
+  },
+  "VMware": {
+    "de": "VMware",
+    "it": "VMware",
+    "ko": "VMware"
+  },
+  "VProbe device modification": {
+    "de": "Änderung eines VProbe-Geräts",
+    "it": "Modifica di un dispositivo VProbe",
+    "ko": "VProbe 디바이스 수정"
+  },
+  "VProbe usage": {
+    "de": "Verwendung von VProbe",
+    "it": "Utilizzo di VProbe",
+    "ko": "VProbe 사용"
+  },
+  "Verify": {
+    "de": "Überprüfen",
+    "it": "Verifica",
+    "ko": "확인"
+  },
+  "View All Alerts": {
+    "de": "Alle Warnmeldungen anzeigen",
+    "it": "Visualizza tutti gli avvisi",
+    "ko": "모든 경고 보기"
+  },
+  "View All Events": {
+    "de": "Alle Ereignisse anzeigen",
+    "it": "Mostra tutti gli eventi",
+    "ko": "모든 이벤트 보기"
+  },
+  "View All Rules": {
+    "de": "Alle Regeln anzeigen",
+    "it": "Visualizza tutte le regole",
+    "ko": "모든 규칙 보기"
+  },
+  "View Groups": {
+    "de": "Gruppen anzeigen",
+    "it": "Visualizza gruppi",
+    "ko": "그룹 보기"
+  },
+  "View Hypervisors": {
+    "de": "Hypervisoren anzeigen",
+    "it": "Visualizza hypervisor",
+    "ko": "하이퍼바이저 보기"
+  },
+  "View enrolled Agents": {
+    "de": "Registrierte Agents anzeigen",
+    "it": "Visualizza gli agenti registrati",
+    "ko": "등록된 에이전트 보기"
+  },
+  "Virtual NIC for vMotion": {
+    "de": "Virtuelle NIC für vMotion",
+    "it": "Scheda NIC virtuale per vMotion",
+    "ko": "vMotion용 가상 NIC"
+  },
+  "VisorFS ramdisk manipulation": {
+    "de": "Manipulation der VisorFS-RAM-Disk",
+    "it": "Manipolazione del ramdisk VisorFS",
+    "ko": "VisorFS RAM 디스크 조작"
+  },
+  "Waiting for apply result": {
+    "de": "Warten auf Anwendungsergebnis",
+    "it": "In attesa dell'esito dell'applicazione",
+    "ko": "적용 결과 대기 중"
+  },
+  "What do you want to protect?": {
+    "de": "Was möchten Sie schützen?",
+    "it": "Che cosa vuoi proteggere?",
+    "ko": "무엇을 보호하시겠습니까?"
+  },
+  "What to protect": {
+    "de": "Schutzobjekt",
+    "it": "Oggetto da proteggere",
+    "ko": "보호 대상"
+  },
+  "Which API routes an API token can call": {
+    "de": "API-Routen, die ein API-Token aufrufen kann",
+    "it": "Route API che un token API può chiamare",
+    "ko": "API 토큰이 호출할 수 있는 API 경로"
+  },
+  "Writes to VM configurations": {
+    "de": "Schreibzugriffe auf VM-Konfigurationen",
+    "it": "Scritture nelle configurazioni delle VM",
+    "ko": "VM 구성 쓰기"
+  },
+  "Writes to datastores": {
+    "de": "Schreibzugriffe auf Datenspeicher",
+    "it": "Scritture nei datastore",
+    "ko": "데이터스토어 쓰기"
+  },
+  "Writes to kernel configurations": {
+    "de": "Schreibzugriffe auf die Kernelkonfiguration",
+    "it": "Scritture nelle configurazioni del kernel",
+    "ko": "커널 구성 쓰기"
+  },
+  "Writes to persistence files": {
+    "de": "Schreibzugriffe auf Persistenzdateien",
+    "it": "Scritture nei file di persistenza",
+    "ko": "지속성 파일 쓰기"
+  },
+  "and its authenticator? Group memberships are removed too.": {
+    "de": "und den zugehörigen Authentifikator löschen? Die Gruppenmitgliedschaften werden ebenfalls entfernt.",
+    "it": "e il relativo autenticatore? Verranno rimosse anche le appartenenze ai gruppi.",
+    "ko": "및 해당 인증 앱을 삭제하시겠습니까? 그룹 멤버 자격도 제거됩니다."
+  },
+  "audit records": {
+    "de": "Überwachungsdatensätze",
+    "it": "Record di controllo",
+    "ko": "감사 레코드"
+  },
+  "configStoreBackup with arguments": {
+    "de": "configStoreBackup mit Argumenten",
+    "it": "configStoreBackup con argomenti",
+    "ko": "인수가 있는 configStoreBackup"
+  },
+  "configstorecli writes": {
+    "de": "configstorecli-Schreibvorgänge",
+    "it": "Operazioni di scrittura di configstorecli",
+    "ko": "configstorecli 쓰기"
+  },
+  "first matched": {
+    "de": "Erster Treffer",
+    "it": "Prima corrispondenza",
+    "ko": "최초 일치"
+  },
+  "forward selected security findings, alerts and administrative audit records to customer SIEM infrastructure. TLS is preferred; each destination can be tested before saving or after configuration.": {
+    "de": "Leiten Sie ausgewählte Sicherheitsbefunde, Warnmeldungen und administrative Überwachungsdatensätze an die SIEM-Infrastruktur des Kunden weiter. TLS wird empfohlen. Jedes Ziel kann vor dem Speichern oder nach der Konfiguration getestet werden.",
+    "it": "Inoltra i risultati di sicurezza, gli avvisi e i record di controllo amministrativi selezionati all'infrastruttura SIEM del cliente. Si consiglia TLS. Ogni destinazione può essere verificata prima del salvataggio o dopo la configurazione.",
+    "ko": "선택한 보안 발견 항목, 경고 및 관리 감사 레코드를 고객 SIEM 인프라로 전달합니다. TLS가 권장됩니다. 저장 전이나 구성 후에 각 대상을 테스트할 수 있습니다."
+  },
+  "hypervisors": {
+    "de": "Hypervisoren",
+    "it": "hypervisor",
+    "ko": "하이퍼바이저"
+  },
+  "inetd service addition": {
+    "de": "Hinzufügen eines inetd-Dienstes",
+    "it": "Aggiunta di un servizio inetd",
+    "ko": "inetd 서비스 추가"
+  },
+  "not recently observed": {
+    "de": "In letzter Zeit nicht beobachtet",
+    "it": "Non osservato di recente",
+    "ko": "최근에 관찰되지 않음"
+  },
+  "number of datastores": {
+    "de": "Anzahl der Datenspeicher",
+    "it": "Numero di datastore",
+    "ko": "데이터스토어 수"
+  },
+  "number of portgroups": {
+    "de": "Anzahl der Portgruppen",
+    "it": "Numero di gruppi di porte",
+    "ko": "포트 그룹 수"
+  },
+  "policy(ies)": {
+    "de": "Richtlinien",
+    "it": "Criteri",
+    "ko": "정책"
+  },
+  "pooled cores": {
+    "de": "Kerne im Pool",
+    "it": "Core nel pool",
+    "ko": "풀의 코어"
+  },
+  "records": {
+    "de": "Datensätze",
+    "it": "Record",
+    "ko": "레코드"
+  },
+  "rules": {
+    "de": "Regeln",
+    "it": "regole",
+    "ko": "규칙"
+  },
+  "sqlite3 from an SSH session": {
+    "de": "sqlite3 aus einer SSH-Sitzung",
+    "it": "sqlite3 da una sessione SSH",
+    "ko": "SSH 세션에서 sqlite3 실행"
+  },
+  "srestd cloning": {
+    "de": "Klonen von srestd",
+    "it": "Clonazione di srestd",
+    "ko": "srestd 복제"
+  },
+  "srestd socket squatting": {
+    "de": "Unbefugtes Belegen des srestd-Sockets",
+    "it": "Occupazione abusiva del socket di srestd",
+    "ko": "srestd 소켓 무단 점유"
+  },
+  "sshd cloning": {
+    "de": "Klonen von sshd",
+    "it": "Clonazione di sshd",
+    "ko": "sshd 복제"
+  },
+  "vCenter Connections": {
+    "de": "vCenter-Verbindungen",
+    "it": "Connessioni vCenter",
+    "ko": "vCenter 연결"
+  },
+  "vCenter Server:": {
+    "de": "vCenter Server:",
+    "it": "vCenter Server:",
+    "ko": "vCenter Server:"
+  },
+  "vCenter connections": {
+    "de": "vCenter-Verbindungen",
+    "it": "Connessioni vCenter",
+    "ko": "vCenter 연결"
+  },
+  "vCenter connections and their stored credentials": {
+    "de": "vCenter-Verbindungen und ihre gespeicherten Anmeldedaten",
+    "it": "Connessioni vCenter e relative credenziali salvate",
+    "ko": "vCenter 연결 및 저장된 자격 증명"
+  },
+  "vCenter connections provide automated inventory discovery and lifecycle management for clustered and vCenter-managed hypervisors.": {
+    "de": "vCenter-Verbindungen ermöglichen die automatisierte Bestandsermittlung und Lebenszyklusverwaltung für Hypervisoren in Clustern und unter vCenter-Verwaltung.",
+    "it": "Le connessioni vCenter consentono l'individuazione automatica dell'inventario e la gestione del ciclo di vita degli hypervisor nei cluster e di quelli gestiti da vCenter.",
+    "ko": "vCenter 연결을 사용하면 클러스터에 있거나 vCenter에서 관리하는 하이퍼바이저의 인벤토리 검색 및 수명 주기 관리를 자동화할 수 있습니다."
+  },
+  "vMotion Supported": {
+    "de": "vMotion wird unterstützt",
+    "it": "vMotion supportato",
+    "ko": "vMotion 지원"
+  },
+  "vim-cmd configuration changes": {
+    "de": "Konfigurationsänderungen über vim-cmd",
+    "it": "Modifiche alla configurazione tramite vim-cmd",
+    "ko": "vim-cmd 구성 변경"
+  },
+  "vim-cmd operations": {
+    "de": "vim-cmd-Vorgänge",
+    "it": "Operazioni vim-cmd",
+    "ko": "vim-cmd 작업"
+  },
+  "vmtoolsd plugins": {
+    "de": "vmtoolsd-Plug-ins",
+    "it": "Plug-in vmtoolsd",
+    "ko": "vmtoolsd 플러그인"
+  },
+  "· Only fields relevant to this protection are shown.": {
+    "de": "· Es werden nur Felder angezeigt, die für diesen Schutz relevant sind.",
+    "it": "· Vengono mostrati solo i campi pertinenti a questa protezione.",
+    "ko": "· 이 보호와 관련된 필드만 표시됩니다."
+  }
+}

@@ -34,6 +34,7 @@
   // 纯函数(词典清洗/归一化/采集过滤/受控模式 PHRASES)在 content/lib.js,
   // manifest 里先于本文件注入 —— 同一隔离世界,直接取全局命名空间。
   const { TAIL_RE, normTerm, sanitizeDict, buildAux, classifyFlags, looksTranslatable, applyPhrases } = globalThis.__vcLib;
+  const HYPERARMOR_TITLE = /^(?:VMware\s+)?Hyper\s*Armor(?:\s+Management Console)?$/i;
 
   let dict = Object.create(null);
   let loadedLang = null;
@@ -219,6 +220,7 @@
   // 关键:VCF 套件多为 SPA,document.title 常为空或加载晚 —— 只认 title 会全部退到
   // 裸 hostname(如 fleet-ops.knight.com),套件分不开。故合并 title + hostname + path 一起判。
   function detectTool() {
+    if (HYPERARMOR_TITLE.test(document.title.trim())) return 'hyperarmor';
     const hay = ((document.title || '') + ' ' + (location.hostname || '') + ' ' + (location.pathname || '')).toLowerCase();
     if (/log\s*insight|operations for logs|vrealize log|loginsight/.test(hay)) return 'log';
     if (/aria.?operations|vcf.?operations|vrops|vrealize.?operations|fleet.?ops|\bops\b/.test(hay)) return 'aria-ops';
@@ -276,12 +278,12 @@
   // 翻译 VCF 控制台页面。两条激活路径(加法,不互斥):
   //   ① 用户用「添加当前站点」显式强制启用的主机 —— 任何 VCF 工具页都能这样一键加白名单;
   //   ② 自动检测 Clarity / VCF 工具特征(vCenter / SDDC Manager / Aria Operations / Aria Operations
-  //      for Logs(Log Insight)/ NSX 等)。
+  //      for Logs(Log Insight)/ NSX / HyperArmor 等)。
   function shouldActivate(cfg) {
     if (!cfg.enabled) return false;
     const hosts = cfg.hosts || [];
     if (hosts.some(h => h && location.hostname.includes(h))) return true;   // 显式启用站点(加法)
-    const t = document.title || '';
+    const t = (document.title || '').trim();
     // 标题标记一律按词边界匹配 —— includes('NSX') 会把标题里仅仅提到 NSX 的新闻/文档页
     // 也当成控制台;startsWith('/ui') 会误中任何网站的 /ui-kit、/uiserver 等路径。
     // 单独的弱词 NSX 不再凭标题激活(NSX 控制台由下方 Clarity 特征覆盖)。
@@ -291,6 +293,7 @@
       /\bOperations for Logs\b/, /\bLog Insight\b/, /\bvRealize Log\b/,     // 日志工具
       /\bAria Automation\b/, /\bvRealize Automation\b/,                     // 其它 VCF 工具
       /\blifecycle-ui\b/i,                                                  // vCenter 安装/生命周期管理 UI
+      HYPERARMOR_TITLE,                                                     // HyperArmor 管理控制台
     ];
     return (
       /^\/ui(\/|$)/.test(location.pathname) ||
