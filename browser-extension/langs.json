@@ -4,42 +4,42 @@
     "zh-CN": {
       "name": "简体中文",
       "english": "Simplified Chinese",
-      "version": "3.4.47",
-      "source": "official+curated",
+      "version": "3.4.48",
+      "source": "official+curated+draft",
       "status": "stable",
-      "sha256": "28234181c337cd5eaa0d8947d9b42bcbbe535fcb44a78b2ce7fca8db729cc18d"
+      "sha256": "1e2fe715fcdb969d890407f5311bf5a36a8eae00d2b4fce2df5321d4eac07098"
     },
     "de": {
       "name": "Deutsch",
       "english": "German",
-      "version": "3.4.47",
+      "version": "3.4.48",
       "source": "official+draft",
       "status": "stable",
-      "sha256": "cabcbec624415c49f53e334a69b7db1b4b08ae98f8b71f70231d93914dba6a82"
+      "sha256": "f58ff3d61836eaa2ac7e4f4329deb07bfa233dfcd4e486295f40b42ce0ee9486"
     },
     "zh-TW": {
       "name": "繁體中文",
       "english": "Traditional Chinese",
-      "version": "3.4.47",
-      "source": "official",
+      "version": "3.4.48",
+      "source": "official+draft",
       "status": "stable",
-      "sha256": "54820ab13c834f7955ffe6c9fd7e175f04f8e7b1e5fb48cf33e8b598fee29d8a"
+      "sha256": "937962145dff51cdbca4e889afc0375380642bd3543320892e360a4edeee25ed"
     },
     "it": {
       "name": "Italiano",
       "english": "Italian",
-      "version": "3.4.47",
+      "version": "3.4.48",
       "source": "official+draft",
       "status": "stable",
-      "sha256": "06ca32e369c35f27e44798eee24db9a4863f05ab045181e4ca5236383137efc2"
+      "sha256": "be2f6318686f80ca12225298cd7385347862762e1f21cdfe8de7f0db1add016a"
     },
     "ko": {
       "name": "한국어",
       "english": "Korean",
-      "version": "3.4.47",
+      "version": "3.4.48",
       "source": "official+draft",
       "status": "stable",
-      "sha256": "f5ddf2600b04f5d26ac629f97c7b019c0838941ee34d52dc2eadf5176357c914"
+      "sha256": "b2c69f7ec6f9dbffd7533d1e57987755a676b2012149b52b0d131e5535209387"
     }
   }
 }

@@ -7,6 +7,20 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const L = require('../content/lib.js');
 
+test('applyPhrases: VCF Operations counters preserve decimals and abbreviated totals', () => {
+  assert.equal(L.applyPhrases('67.05 Cores', 'zh-CN'), '67.05 个核心');
+  assert.equal(L.applyPhrases('67.05 Cores', 'zh-TW'), '67.05 個核心');
+  const input = '1 - 50 of 298.67K items';
+  for (const lang of ['zh-CN', 'zh-TW', 'de', 'it', 'ko']) {
+    const translated = L.applyPhrases(input, lang);
+    assert.notEqual(translated, input);
+    assert.match(translated, /298\.67K/);
+    assert.match(L.applyPhrases('Limit 5,000, Provisioned 4, Limit Used 0.08%', lang), /0\.08%/);
+    assert.equal(L.applyPhrases('tenant-67.05', lang), 'tenant-67.05');
+    assert.equal(L.applyPhrases(input, 'en'), input);
+  }
+});
+
 test('applyPhrases: HyperArmor 的计数和许可状态保留当前值', () => {
   const alerts = '2–17 of 42 alerts · Last 24 hours';
   assert.equal(L.applyPhrases(alerts, 'zh-CN'), '第 2–17 条，共 42 条警示 · 最近 24 小时');
