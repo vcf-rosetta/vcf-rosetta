@@ -128,3 +128,13 @@ hr { border: none; border-top: 1px solid #e3e8ec; margin: 10px 0 8px; }
 .update-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .update-actions button { flex: 1 1 125px; padding: 7px; cursor: pointer; }
 .update-actions button:disabled { opacity: .6; cursor: wait; }
+
+.update-actions button { color: #fff; background: #175c91; border: 1px solid #124974; border-radius: 5px; text-shadow: none; box-shadow: none; font-weight: 600; }
+.update-actions button:hover { background: #124974; }
+.update-actions button:disabled { color: #33424c; background: #e2e8ed; border-color: #b9c5ce; opacity: 1; }
+.update-actions #dictInfo { flex: 1 1 100%; margin: 3px 0; color: #52616d; }
+
+.dict-update-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+.update-actions .dict-update-row #dictInfo { flex: 1; min-width: 0; }
+.dict-update-row button { flex: 0 0 135px; }
+.hint:empty { display: none; }

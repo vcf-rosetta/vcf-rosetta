@@ -22,10 +22,6 @@
     <select id="lang"><!-- 由 langs.json 动态填充 --></select>
   </label>
   <p class="offhint" id="offHint" data-i18n="offHint" hidden>Translation is off — pick a language above to start.</p>
-  <div class="dictrow">
-    <span class="meta" id="dictInfo">Dict: —</span>
-    <button id="refreshDict" class="linklike" data-i18n="refreshDict">↻ Refresh</button>
-  </div>
 
   <div class="field">
     <label for="hosts" data-i18n="hostsLabel">Enabled sites (one per line)</label>
@@ -34,10 +30,6 @@
   <div class="btn-grid grp-site">
     <button id="addCurrent" data-i18n="addCurrent">➕ Add current site</button>
     <button id="removeCurrent" data-i18n="removeCurrent">➖ Remove current site</button>
-  </div>
-  <div class="saverow">
-    <span class="meta" id="curHost">Current site: —</span>
-    <button id="save" class="grp-site" data-i18n="save">Save &amp; apply</button>
   </div>
   <p class="hint" id="status"></p>
 
@@ -58,12 +50,9 @@
       <p data-i18n="updatesHelp">Chrome updates the store version automatically. For GitHub packages, download, replace the original folder and reload the extension.</p>
       <div class="update-actions">
         <button id="checkProgramUpdate" data-i18n="checkProgramUpdate">Check program update</button>
-        <button id="updateDictionary" data-update-action data-i18n="updateDictionary">Update selected dictionary</button>
-        <button id="importDictionary" data-update-action data-i18n="importDictionary">Import dictionary JSON</button>
+        <div class="dict-update-row"><span class="meta" id="dictInfo"></span><button id="updateDictionary" data-update-action data-i18n="updateDictionary">Update selected dictionary</button></div>
       </div>
-      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/latest" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
-      <p data-i18n="importHelp">Select a translation language in the popup, then import its dict.&lt;language&gt;.json file. Refresh the console to apply. Imported data is replaced when the extension version changes.</p>
-      <input id="dictionaryFile" type="file" accept=".json,application/json" hidden>
+      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/tag/v3.4.50" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
       <p id="updateStatus" role="status" aria-live="polite"></p>
     </section>
 

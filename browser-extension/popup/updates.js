@@ -99,18 +99,7 @@
       const lang = await language();
       await save(lang, await downloadDictionary(lang));
     }));
-    const file = document.getElementById('dictionaryFile');
-    document.getElementById('importDictionary').addEventListener('click', () => file.click());
-    file.addEventListener('change', () => busy(async () => {
-      try {
-        const lang = await language();
-        const selected = file.files[0];
-        if (!selected) return;
-        if (selected.name !== 'dict.' + lang + '.json' || selected.size > MAX_BYTES) throw new Error('dictionary');
-        const data = validateDictionary(JSON.parse(await selected.text()));
-        await save(lang, { version: 'local', data });
-      } finally { file.value = ''; }
-    }));
+
   }
   window.ROSETTA_UPDATES = { mount, validateDictionary, compareVersions };
 })();

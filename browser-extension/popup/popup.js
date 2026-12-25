@@ -4,7 +4,6 @@ const hostsEl = document.getElementById('hosts');
 const statusEl = document.getElementById('status');
 const collectEl = document.getElementById('collect');
 const langEl = document.getElementById('lang');
-const curHostEl = document.getElementById('curHost');
 const { t, resolve } = window.ROSETTA_I18N;
 const uiLangEl = document.getElementById('uilang');
 
@@ -28,7 +27,6 @@ function applyUi() {
   if (orig) orig.textContent = t(ui, 'langOriginal');   // 「英文原文」选项随界面语言刷新
   refreshOffHint();
   showDict(lastDictInfo);   // 语言切换时用最近一次信息重渲(来源词本地化)
-  currentHostname().then(h => { curHostEl.textContent = t(ui, 'curHost', h); });
 }
 
 // 当前页词典信息(语言·版本·条数·来源),供测试机确认「在用哪版词典」
@@ -129,18 +127,6 @@ chrome.storage.sync.get({ enabled: true, hosts: [], collect: false, lang: 'en', 
   queryDict();   // 拉取当前页正在用的词典信息
 });
 
-// ↻ 刷新词典:让当前页内容脚本清缓存、强制重取最新词典并整页重翻
-document.getElementById('refreshDict').addEventListener('click', async () => {
-  const tab = await activeTab();
-  if (!tab || tab.id == null) { statusEl.textContent = t(ui, 'openVcFirst'); return; }
-  statusEl.textContent = t(ui, 'dictRefreshing');
-  chrome.tabs.sendMessage(tab.id, { type: 'VC_REFRESH_DICT' }, info => {
-    if (chrome.runtime.lastError) { statusEl.textContent = t(ui, 'refreshFirst'); return; }
-    showDict(info);
-    statusEl.textContent = t(ui, 'dictRefreshed');
-  });
-});
-
 async function activeTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   return tab;
@@ -163,7 +149,7 @@ document.getElementById('addCurrent').addEventListener('click', async () => {
   const tab = await activeTab();
   if (tab && tab.id != null) chrome.tabs.reload(tab.id);   // 重载让内容脚本在此站点激活
   // 若翻译语言仍为「英文原文/不翻译」,加站点也不会翻 —— 明确引导用户先选语言
-  statusEl.textContent = langEl.value === 'en' ? t(ui, 'addedOff', host) : t(ui, 'addedEnabled', host);
+  statusEl.textContent = '';
 });
 
 // ➖ 移除当前站点:从强制启用列表删除当前页地址(不可变:filter 出新数组)
@@ -239,21 +225,12 @@ document.getElementById('clear').addEventListener('click', async () => {
   });
 });
 
-document.getElementById('save').addEventListener('click', async () => {
-  // 翻译开关由「翻译语言」承担(选 English 原文 = 不翻译);保存只持久化手工编辑的站点列表并应用。
-  const hosts = hostsEl.value
-    .split('\n')
-    .map(s => s.trim())
-    .filter(Boolean);
-
+// Editing the site list saves on leaving the field. Add/remove buttons apply immediately.
+hostsEl.addEventListener('change', async () => {
+  const hosts = [...new Set(hostsEl.value.split('\n').map(value => value.trim()).filter(Boolean))];
   await chrome.storage.sync.set({ enabled: true, hosts });
-  statusEl.textContent = t(ui, 'saved');
-
-  // 通知当前标签页立即生效
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab && tab.id != null) {
-    chrome.tabs.sendMessage(tab.id, { type: 'VC_ENABLE' }, () => void chrome.runtime.lastError);
-  }
+  const tab = await activeTab();
+  if (tab && tab.id != null) chrome.tabs.reload(tab.id);
 });
 
 window.ROSETTA_UPDATES.mount(() => ui);
