@@ -19,6 +19,20 @@
       </select>
     </header>
 
+    <section class="updates" aria-label="Updates">
+      <h2><span data-i18n="updatesTitle">Updates</span> <small id="extensionVersion"></small></h2>
+      <p data-i18n="updatesHelp">Chrome updates the store version automatically. For GitHub packages, download, replace the original folder and reload the extension.</p>
+      <div class="update-actions">
+        <button id="checkProgramUpdate" data-i18n="checkProgramUpdate">Check program update</button>
+        <button id="updateDictionary" data-update-action data-i18n="updateDictionary">Update selected dictionary</button>
+        <button id="importDictionary" data-update-action data-i18n="importDictionary">Import dictionary JSON</button>
+      </div>
+      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/latest" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
+      <p data-i18n="importHelp">Select a translation language in the popup, then import its dict.&lt;language&gt;.json file. Refresh the console to apply. Imported data is replaced when the extension version changes.</p>
+      <input id="dictionaryFile" type="file" accept=".json,application/json" hidden>
+      <p id="updateStatus" role="status" aria-live="polite"></p>
+    </section>
+
     <p class="intro" data-i18n="optIntro">
       The same team behind this translator builds an open-source VMware skill family — drive vCenter, ESXi, NSX,
       vSAN and Aria in natural language with any LLM, cloud-hosted or fully local. vmware-aiops is the entry point;
@@ -50,6 +64,7 @@ vmware-aiops mcp</code></pre>
   </div>
 
   <script src="../popup/i18n.js"></script>
+  <script src="../popup/updates.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

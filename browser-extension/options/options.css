@@ -46,3 +46,11 @@ pre.cmd code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size
 @media (max-width: 560px) {
   table.skills code { white-space: normal; word-break: break-word; }
 }
+
+.updates { border-top: 1px solid #dde3e8; margin: 14px 0; padding-top: 12px; }
+.updates h2 { font-size: 14px; margin: 0 0 8px; }
+.updates small { font-weight: normal; color: #586674; }
+.updates p { font-size: 12px; line-height: 1.5; margin: 7px 0; }
+.update-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.update-actions button { flex: 1 1 125px; padding: 7px; cursor: pointer; }
+.update-actions button:disabled { opacity: .6; cursor: wait; }

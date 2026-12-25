@@ -34,7 +34,7 @@ function applyUi() {
 // 当前页词典信息(语言·版本·条数·来源),供测试机确认「在用哪版词典」
 let lastDictInfo = null;
 function srcLabel(from) {
-  return from === 'bundled' ? t(ui, 'srcBundled') : from === 'cache' ? t(ui, 'srcCache') : from === 'cdn' ? t(ui, 'srcCdn') : '—';
+  return from === 'imported' ? t(ui, 'srcImported') : from === 'bundled' ? t(ui, 'srcBundled') : from === 'cache' ? t(ui, 'srcCache') : from === 'cdn' ? t(ui, 'srcCdn') : '—';
 }
 const OFFLINE_PACK_URL = 'https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip';
 function showDict(info) {
@@ -255,3 +255,5 @@ document.getElementById('save').addEventListener('click', async () => {
     chrome.tabs.sendMessage(tab.id, { type: 'VC_ENABLE' }, () => void chrome.runtime.lastError);
   }
 });
+
+window.ROSETTA_UPDATES.mount(() => ui);

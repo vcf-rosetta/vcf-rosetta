@@ -79,3 +79,5 @@ chrome.storage.sync.get({ uiLang: '' }, cfg => {
   ui = cfg.uiLang ? resolve(cfg.uiLang) : detect();
   applyUi();
 });
+
+window.ROSETTA_UPDATES.mount(() => ui);

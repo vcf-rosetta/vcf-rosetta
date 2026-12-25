@@ -87,6 +87,18 @@
     if (!force && loadedLang === lang && Object.keys(dict).length) return true;
     const cacheKey = 'dict:' + lang;
 
+    try {
+      const key = 'dictOverride:' + lang;
+      const saved = (await chrome.storage.local.get(key))[key];
+      if (saved && saved.extensionVersion === chrome.runtime.getManifest().version) {
+        const imported = sanitizeDict(saved.data);
+        if (imported) {
+          setDict(imported); loadedLang = lang; loadedFrom = 'imported'; loadedVer = saved.version;
+          return true;
+        }
+      }
+    } catch (error) { /* Use the bundled dictionary if local storage is unavailable. */ }
+
     // ① 扩展内置(若打包时附带了 dict.<lang>.json;离线包即走这条)—— 不依赖语言目录,零联网零等待
     try {
       const res = await fetch(chrome.runtime.getURL('dict.' + lang + '.json'));

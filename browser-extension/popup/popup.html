@@ -53,6 +53,20 @@
   <p class="meta" data-i18n="contribMeta">Exported JSON stays on your device.</p>
   <p class="meta" data-i18n="footMeta">Reload to apply · UI terms only, no data.</p>
 
+    <section class="updates" aria-label="Updates">
+      <h2><span data-i18n="updatesTitle">Updates</span> <small id="extensionVersion"></small></h2>
+      <p data-i18n="updatesHelp">Chrome updates the store version automatically. For GitHub packages, download, replace the original folder and reload the extension.</p>
+      <div class="update-actions">
+        <button id="checkProgramUpdate" data-i18n="checkProgramUpdate">Check program update</button>
+        <button id="updateDictionary" data-update-action data-i18n="updateDictionary">Update selected dictionary</button>
+        <button id="importDictionary" data-update-action data-i18n="importDictionary">Import dictionary JSON</button>
+      </div>
+      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/latest" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
+      <p data-i18n="importHelp">Select a translation language in the popup, then import its dict.&lt;language&gt;.json file. Refresh the console to apply. Imported data is replaced when the extension version changes.</p>
+      <input id="dictionaryFile" type="file" accept=".json,application/json" hidden>
+      <p id="updateStatus" role="status" aria-live="polite"></p>
+    </section>
+
   <hr />
   <div class="promo">
     <a href="https://github.com/zw008/VMware-AIops" target="_blank" rel="noopener" data-i18n="adOps">🤖 run VC / Aria / ESXi with any LLM →</a>
@@ -88,6 +102,7 @@
   </div>
 
   <script src="i18n.js"></script>
+  <script src="updates.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
