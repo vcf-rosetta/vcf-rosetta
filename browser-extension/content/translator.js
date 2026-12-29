@@ -1,14 +1,16 @@
-// 翻译引擎:MutationObserver + TreeWalker,将 vCenter UI 英文文本实时替换为中文。
-// 词典由 dict.js 注入到 window.__vcDict(英文 UI 串 -> 简体中文)。
+// Translate console UI text incrementally, preserving originals for in-place language changes.
 (function () {
   'use strict';
 
-  const { TAIL_RE, normTerm, buildAux, classifyFlags, looksTranslatable, applyPhrases,
+  const { TAIL_RE, normTerm, buildAux, sanitizeDict, looksTranslatable, applyPhrases,
     hostMatches, isConsole, contextualTerm, redactTerm } = globalThis.__vcLib;
   const HYPERARMOR_TITLE = /\bHyper\s*Armor\b/i;
   let dict = Object.create(null), dictAux = Object.create(null);
   let loadedLang = null, loadedFrom = null, loadedVer = null, loadFailed = false;
-  let loadEpoch = 0, originalMode = false;
+  let loadEpoch = 0, originalMode = false, loading = false, termCount = 0;
+  let currentConfig = null, autoDetected = false, inheritedTool = null, activeTool = 'other';
+  let requestedOriginal;
+  let restoreFinished = Promise.resolve();
   // WeakMaps retain only originals actually replaced by us; detached nodes can be collected.
   const originals = new WeakMap(), originalAttrs = new WeakMap();
   function writeText(node, raw, translated) {
@@ -30,53 +32,51 @@
     if (!saved) { saved = Object.create(null); originalAttrs.set(el, saved); }
     saved[attr] = value; out[attr] = translated; el.setAttribute(attr, translated);
   }
-  async function loadDict(lang = 'en', opts = {}) {
-    const epoch = ++loadEpoch;
-    if (lang === 'en') { dict = Object.create(null); dictAux = Object.create(null); loadedLang = 'en'; loadedVer = null; loadedFrom = null; return false; }
-    try {
-      const result = await globalThis.ROSETTA_DICTIONARY.load(lang, opts);
-      if (epoch !== loadEpoch) return false;
-      dict = result.data; dictAux = buildAux(dict);
-      loadedLang = lang; loadedFrom = result.from; loadedVer = result.version; loadFailed = false;
-      return true;
-    } catch (_) { if (epoch === loadEpoch) loadFailed = true; return false; }
-  }
-
   // The extension worker is the only writer. Frames submit deltas with a clear generation.
   let collect = false, generation = null, saveTimer = null;
   let missing = new Map();
   const MISSING_MAX = 5000;
-  async function ensureMissingLoaded() {
-    const info = await chrome.runtime.sendMessage({ type: 'VC_MISSING_STATE' });
-    if (generation !== info.generation) missing.clear();
-    generation = info.generation;
-  }
-  function writeMissingNow() {
-    if (generation === null || !missing.size) return;
-    const entries = Array.from(missing, ([text, meta]) => ({ text, ...meta, context: { language: loadedLang, dictionaryVersion: loadedVer, component: meta.tool } }));
+  function setGeneration(value) {
+    if (generation === value) return;
+    clearTimeout(saveTimer);
+    saveTimer = null;
     missing.clear();
-    return chrome.runtime.sendMessage({ type: 'VC_MISSING_ADD', generation, entries }).catch(() => {});
+    generation = value;
+  }
+  async function enableCollection(epoch) {
+    const before = generation;
+    const info = await chrome.runtime.sendMessage({ type: 'VC_MISSING_STATE' });
+    if (!collect || epoch !== loadEpoch || !loadedLang || !info?.generation) return;
+    if (before === generation) setGeneration(info.generation);
+    if (!originalMode) scanPage();
+  }
+  let saving = Promise.resolve();
+  function writeMissingNow() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    if (!generation || !missing.size) return saving;
+    const entries = Array.from(missing, ([text, meta]) => ({ text, ...meta }));
+    missing.clear();
+    const message = { type: 'VC_MISSING_ADD', generation, entries };
+    saving = chrome.runtime.sendMessage(message).catch(() => ({ ok: false }));
+    return saving;
   }
   function persistMissing() {
-    if (!saveTimer) saveTimer = setTimeout(() => { saveTimer = null; writeMissingNow(); }, 1500);
+    if (saveTimer) return;
+    chrome.runtime.sendMessage({ type: 'VC_MISSING_PENDING' }).catch(() => {});
+    saveTimer = setTimeout(writeMissingNow, 1500);
   }
   window.addEventListener('pagehide', writeMissingNow);
-  function pruneMissing() {
-    const translated = Array.from(missing.keys()).filter(key => dict[key] !== undefined);
-    translated.forEach(key => missing.delete(key));
-    // The worker uses the same verified dictionary when pruning persistent entries.
-    chrome.runtime.sendMessage({ type: 'VC_MISSING_PRUNE', lang: loadedLang }).catch(() => {});
-  }
   // 来源套件识别(给采集词条标来源,便于按套件补词)。
   // 关键:VCF 套件多为 SPA,document.title 常为空或加载晚 —— 只认 title 会全部退到
-  // 裸 hostname(如 fleet-ops.knight.com),套件分不开。故合并 title + hostname + path 一起判。
+  // 裸 hostname(如 fleet-ops.example.com),套件分不开。故合并 title + hostname + path 一起判。
   function detectTool() {
-    if (inheritedTool) return inheritedTool;
     if (HYPERARMOR_TITLE.test(document.title.trim())) return 'hyperarmor';
+    if (inheritedTool) return inheritedTool;
     const hay = ((document.title || '') + ' ' + (location.hostname || '') + ' ' + (location.pathname || '')).toLowerCase();
     if (/log\s*insight|operations for logs|vrealize log|loginsight/.test(hay)) return 'log';
-    if (/aria.?operations|vcf.?operations|vrops|vrealize.?operations|fleet.?ops|\bops\b/.test(hay)) return 'aria-ops';
-    if (/aria.?automation|vrealize.?automation|\bvra\b/.test(hay)) return 'aria-automation';
+    if (/(?:aria|vcf|cloud foundation|vrealize).?operations|vrops|fleet.?ops|\bops\b/.test(hay)) return 'aria-ops';
+    if (/(?:aria|vcf|cloud foundation|vrealize).?automation|\bvra\b/.test(hay)) return 'aria-automation';
     if (/\bnsx\b/.test(hay)) return 'nsx';
     if (/sddc.?manager|\bsddc\b/.test(hay)) return 'sddc';
     if (/vsphere|vcenter|\bvcsa\b/.test(hay)) return 'vcenter';
@@ -84,12 +84,15 @@
   }
   // 异常标记 classifyFlags / 动态·噪声过滤 looksTranslatable 在 lib.js
   function recordMissing(s) {
-    if (!collect || generation === null || !looksTranslatable(s)) return;
+    if (!collect || !generation || !loadedLang || s.length > 4096 || !looksTranslatable(s)) return;
     const text = redactTerm(s);
     if (!text || !looksTranslatable(text)) return;
     const old = missing.get(text);
     if (old) old.n++;
-    else if (missing.size < MISSING_MAX) missing.set(text, { n: 1, tool: detectTool(), flags: classifyFlags(text) });
+    else if (missing.size < MISSING_MAX) missing.set(text, {
+      n: 1, tool: activeTool,
+      context: { language: loadedLang, dictionaryVersion: loadedVer, component: activeTool },
+    });
     persistMissing();
   }
 
@@ -97,8 +100,8 @@
   //   ① 用户用「添加当前站点」显式强制启用的主机 —— 任何 VCF 工具页都能这样一键加白名单;
   //   ② 自动检测 Clarity / VCF 工具特征(vCenter / SDDC Manager / Aria Operations / Aria Operations
   //      for Logs(Log Insight)/ NSX / HyperArmor 等)。
-  function shouldActivate(cfg) {
-    return !!cfg.enabled && (hostMatches(location.hostname, cfg.hosts) || isConsole(document, location) || inheritedConsole);
+  function eligible(cfg) {
+    return autoDetected || hostMatches(location.hostname, cfg.hosts);
   }
 
   // 受控模式替换 applyPhrases(s, lang) 在 lib.js:预筛按「模式是否要求数字」自动划分,
@@ -116,7 +119,7 @@
     if (node.__vcOut !== undefined && raw === node.__vcOut) return; // 正是我们的输出 -> 跳过,防回环
     const trimmed = raw.trim();
     if (CJK.test(trimmed)) return;            // 已是中文(原生或我们的输出),不动
-    const zh = contextualTerm(trimmed, loadedLang, detectTool()) || dict[trimmed];
+    const zh = contextualTerm(trimmed, loadedLang, activeTool) || dict[trimmed];
     // 替换值一律用函数形式:译文若含 "$&"、"$`" 等 String.replace 特殊模式,
     // 字符串形式会把原文/前文拼进结果(5 万条社区词条迟早踩中),函数返回值则按字面使用。
     if (zh && zh !== trimmed) {
@@ -165,7 +168,7 @@
       const val = el.getAttribute(attr);
       if (!val || val === out[attr]) return;
       const trimmed = val.trim();
-      const zh = contextualTerm(trimmed, loadedLang, detectTool()) || dict[trimmed];
+      const zh = contextualTerm(trimmed, loadedLang, activeTool) || dict[trimmed];
       if (zh && zh !== trimmed) { writeAttr(el, attr, val, zh, out); return; }
       if (zh) return;
       // 与文本节点同款的归一化二级查找(tooltip/placeholder 同样存在版本间标点漂移)
@@ -185,9 +188,18 @@
   // VCF Operations / Aria 等控制台大量用 Web Component(Clarity / 自研),正文(数据网格列头、
   // 仪表板小组件)渲染在 open shadow DOM 里;部分内嵌同源 iframe。普通 TreeWalker 不跨 shadow/
   // iframe 边界 —— 这正是「词库里有 Health/Memory 等词、界面却仍是英文」的根因。故改为递归下降,
-  // 主动穿透 open shadow root 与同源 iframe(闭合 shadow / 跨源 iframe 无法访问,自动跳过)。
-  const SKIP_TAGS = ['script', 'style', 'noscript', 'code', 'pre', 'textarea'];
-  const observedRoots = new WeakSet();   // 已挂监听的 shadow root / iframe 文档,避免重复 observe
+  // 每个 iframe 由自己的内容脚本处理。无 value 的 option 直接用文本作为表单提交值。
+  const PROTECTED = 'script,style,noscript,code,pre,textarea,option:not([value]),[translate="no" i],[contenteditable]:not([contenteditable="false" i])';
+  // Mutations can enter the queue below an excluded parent or inside its shadow root.
+  function protectedNode(node) {
+    let el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement || node.getRootNode().host;
+    while (el) {
+      if (el.isContentEditable || el.closest(PROTECTED)) return true;
+      el = el.getRootNode().host;
+    }
+    return false;
+  }
+  let observedRoots = new WeakSet();
   function observeRoot(root) {
     if (!root || observedRoots.has(root)) return;
     observedRoots.add(root);
@@ -207,16 +219,19 @@
   let drainWaiters = [];
   function drainWork() {
     workScheduled = false;
+    // An allowlisted SPA may set its product title after the first render.
+    // Resolve once per batch instead of querying the document for every term.
+    if (!originalMode) activeTool = detectTool();
     const deadline = performance.now() + 8;
     let visited = 0;
     while (work.length && visited++ < 1000 && performance.now() < deadline) {
       const root = work.pop();
       if (!root || root.isConnected === false) continue;
       try {
+        if (protectedNode(root)) continue;
         if (root.nodeType === Node.TEXT_NODE) { translateText(root); continue; }
         if (root.nodeType === Node.ELEMENT_NODE) {
           const tag = root.tagName.toLowerCase();
-          if (SKIP_TAGS.includes(tag) || root.isContentEditable) continue;
           translateAttrs(root);
           if (tag === 'iframe' || tag === 'frame') continue;
           if (root.shadowRoot) { observeRoot(root.shadowRoot); work.push(root.shadowRoot); }
@@ -261,114 +276,170 @@
     }
   }
   const observer = new MutationObserver(mutations => {
+    if (originalMode || !loadedLang) return;
     for (const m of mutations) {
       try {
         if (m.type === 'childList') m.addedNodes.forEach(schedule);
         // 跳过我们自己写回的文本节点(避免在指标实时刷新的页面上空转处理一遍又早退)
         else if (m.type === 'characterData') { if (m.target.__vcOut !== m.target.nodeValue) schedule(m.target); }
-        else if (m.type === 'attributes' && m.target.nodeType === Node.ELEMENT_NODE) translateAttrs(m.target);
+        else if (m.type === 'attributes' && m.target.isConnected && !protectedNode(m.target)) translateAttrs(m.target);
       } catch (e) { /* 单条 mutation 失败不影响同批其余 */ }
     }
   });
 
-  let started = false, inheritedConsole = false, inheritedTool = null;
-  let currentConfig = null, detectionTimer = null;
-  function init() {
+  function scanPage() {
     walkAndTranslate(document.body);
-    const titleEl = document.querySelector('title');
-    if (titleEl) walkAndTranslate(titleEl);
-    if (started) return;                  // 已在监听 -> 仅重扫,避免重复 observer
-    started = true;
-    observer.observe(document.body, {
-      childList: true, subtree: true, characterData: true,
-      attributes: true, attributeFilter: TRANSLATE_ATTRS,
-    });
+    walkAndTranslate(document.querySelector('title'));
   }
 
-  async function activateIfNeeded(cfg) {
-    currentConfig = cfg;
-    if (!shouldActivate(cfg)) {
-      if (window !== window.top && cfg.enabled && cfg.lang !== 'en') {
-        try {
-          const parent = await chrome.runtime.sendMessage({ type: 'VC_FRAME_STATUS' });
-          inheritedConsole = !!parent?.active; inheritedTool = parent?.tool || null;
-        } catch (_) { /* An unavailable parent grants no activation. */ }
-      }
-      if (!shouldActivate(currentConfig)) return;
-    }
-    if (!(await loadDict(cfg.lang))) return;   // 仅 vCenter 页面才加载选定语言字典
-    if (collect) { await ensureMissingLoaded(); pruneMissing(); }  // 剔除现已翻译的旧采集条目(采集开启时才载表)
+  // Invalidate in-flight loads immediately. A slow response must never re-enable
+  // a disabled tab or overwrite the user's most recent language selection.
+  function deactivate() {
+    ++loadEpoch;
+    loading = false;
+    loadFailed = false;
+    requestedOriginal = undefined;
+    inheritedTool = null;
+    writeMissingNow();
+    if (!loadedLang) return;
+    observer.disconnect();
+    observedRoots = new WeakSet();
+    work.length = 0;
+    pending.clear();
+    originalMode = true;
+    scanPage();
+    restoreFinished = workScheduled ? new Promise(resolve => drainWaiters.push(resolve)) : Promise.resolve();
+    loadedLang = loadedVer = loadedFrom = null;
+    dict = Object.create(null);
+    dictAux = Object.create(null);
+    termCount = 0;
+  }
+
+  let detectionTimer = null, retries = 0;
+  const inFrame = window !== window.top;
+  const detectionObserver = new MutationObserver(() => scheduleDetection(500));
+  function stopDetection() {
     detectionObserver.disconnect();
-    if (document.body) init();
-    else document.addEventListener('DOMContentLoaded', init, { once: true });
+    clearTimeout(detectionTimer);
+    detectionTimer = null;
+  }
+  function scheduleDetection(delay) {
+    if (detectionTimer || loading || loadedLang) return;
+    detectionTimer = setTimeout(() => {
+      detectionTimer = null;
+      activateIfNeeded();
+    }, delay);
+  }
+  function watchForConsole() {
+    if (document.documentElement) detectionObserver.observe(document.documentElement,
+      { childList: true, subtree: true, characterData: true });
+    if (inFrame && retries++ < 10) scheduleDetection(1000);
   }
 
-  // SPA titles and same-origin frame parents may become ready after document_idle.
-  const detectionObserver = new MutationObserver(() => {
-    if (started || detectionTimer || !currentConfig?.enabled || currentConfig.lang === 'en') return;
-    detectionTimer = setTimeout(() => { detectionTimer = null; activateIfNeeded(currentConfig); }, 500);
-  });
-  detectionObserver.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-  if (window !== window.top) {
-    let retries = 0;
-    const retry = setInterval(() => {
-      if (started || retries++ >= 10) { clearInterval(retry); return; }
-      if (currentConfig) activateIfNeeded(currentConfig);
-    }, 1000);
-  }
-
-  let switching = Promise.resolve();
-  function switchLanguage(cfg) {
-    switching = switching.then(async () => {
-      await writeMissingNow();
-      if (!started) { await activateIfNeeded(cfg); return; }
-      originalMode = true;
-      walkAndTranslate(document.body);
-      const title = document.querySelector('title'); if (title) walkAndTranslate(title);
-      await new Promise(resolve => drainWaiters.push(resolve));
-      const translate = cfg.lang !== 'en' && shouldActivate(cfg);
-      currentConfig = cfg;
-      if (translate && await loadDict(cfg.lang)) { originalMode = false; init(); }
-    }).catch(() => { loadFailed = true; });
-    return switching;
-  }
-
-  chrome.storage.sync.get({ hosts: [], enabled: true, collect: false, lang: 'en' }, cfg => {
-    collect = !!cfg.collect;
-    activateIfNeeded(cfg);
-  });
-
-  // 设置变化时即时生效:对「尚未翻译、但现在应当翻译」的页面(如刚记住的站点、刚选好语言)
-  // 立刻激活,无需手动点击或刷新。只做加法激活,不主动 reload —— 语言切换/停用的清屏由弹窗刷新负责,
-  // 且非 vCenter 页面会被 shouldActivate 挡掉,这里对它们是无操作。
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes.missingGeneration) { missing.clear(); generation = changes.missingGeneration.newValue; return; }
-    if (area !== 'sync') return;
-    if (changes.collect) { collect = !!changes.collect.newValue; if (collect && started) ensureMissingLoaded(); }
-    if (changes.enabled || changes.hosts || changes.lang) {
-      chrome.storage.sync.get({ hosts: [], enabled: true, collect: false, lang: 'en' }, switchLanguage);
+  async function activateIfNeeded() {
+    const cfg = currentConfig;
+    if (loadedLang || loading || !cfg?.enabled || cfg.lang === 'en') return;
+    const epoch = loadEpoch;
+    loading = true;
+    try {
+      let parent;
+      if (inFrame) {
+        try { parent = await chrome.runtime.sendMessage({ type: 'VC_FRAME_STATUS' }); }
+        catch (_) { /* Without a same-origin parent, require independent detection. */ }
+        if (epoch !== loadEpoch) return;
+      }
+      autoDetected ||= isConsole(document, location);
+      const inherited = parent?.active && parent.lang === cfg.lang &&
+        (parent.detected || hostMatches(parent.hostname, cfg.hosts));
+      if (!eligible(cfg) && !inherited) {
+        loading = false;
+        watchForConsole();
+        return;
+      }
+      stopDetection();
+      inheritedTool = inherited && !autoDetected ? parent.tool : null;
+      activeTool = detectTool();
+      const before = generation;
+      const [result] = await Promise.all([
+        chrome.runtime.sendMessage({ type: 'VC_DICTIONARY', lang: cfg.lang }), restoreFinished,
+      ]);
+      if (epoch !== loadEpoch) return;
+      const verified = sanitizeDict(JSON.parse(result.raw));
+      if (!verified) throw new Error('dictionary');
+      dict = verified;
+      dictAux = buildAux(dict);
+      termCount = Object.keys(dict).length;
+      loadedLang = cfg.lang;
+      loadedFrom = result.from;
+      loadedVer = result.version;
+      loadFailed = false;
+      originalMode = requestedOriginal ?? !!(inherited && parent.originalMode);
+      if (before === generation && result.generation) setGeneration(result.generation);
+      observeRoot(document.body);
+      if (!originalMode) scanPage();
+      if (collect && !generation) enableCollection(epoch).catch(() => {});
+    } catch (_) {
+      if (epoch === loadEpoch) loadFailed = true;
+    } finally {
+      if (epoch === loadEpoch) loading = false;
     }
+  }
+
+  function configure(cfg) {
+    const previous = currentConfig;
+    currentConfig = cfg;
+    const collectionChanged = collect !== !!cfg.collect;
+    collect = !!cfg.collect;
+    if (!collect) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      missing.clear();
+    }
+    if (previous && previous.enabled === cfg.enabled && previous.lang === cfg.lang &&
+        hostMatches(location.hostname, previous.hosts) === hostMatches(location.hostname, cfg.hosts)) {
+      if (collectionChanged && collect && loadedLang) enableCollection(loadEpoch).catch(() => {});
+      return;
+    }
+    stopDetection();
+    deactivate();
+    retries = 0;
+    activateIfNeeded();
+  }
+
+  const defaults = { hosts: [], enabled: true, collect: false, lang: 'en' };
+  let configRequest = 0;
+  function readConfig() {
+    const request = ++configRequest;
+    chrome.storage.sync.get(defaults, cfg => { if (request === configRequest) configure(cfg); });
+  }
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.missingGeneration) setGeneration(changes.missingGeneration.newValue);
+    if (area === 'sync' && Object.keys(defaults).some(key => changes[key])) readConfig();
   });
+  readConfig();
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === 'VC_ORIGINAL_MODE') {
-      originalMode = !!msg.on; walkAndTranslate(document.body);
-      const title = document.querySelector('title'); if (title) walkAndTranslate(title);
+      if (loading && inFrame) requestedOriginal = !!msg.on;
+      if (!loadedLang) return;
+      originalMode = !!msg.on;
+      scanPage();
       sendResponse({ originalMode });
     } else if (msg.type === 'VC_PARENT_ACTIVE') {
-      sendResponse({ active: started, origin: location.origin, tool: detectTool() });
-    } else if (msg.type === 'VC_COLLECT') {
-      collect = !!msg.on;
-      // 开启采集时先把存量表合并进内存(表是惰性载入的),再整页重扫
-      if (collect) ensureMissingLoaded().then(() => { if (Object.keys(dict).length) walkAndTranslate(document.body); });
+      // A same-origin frame may join its parent's pending download. Waiting for
+      // it to finish first could exhaust the frame's detection retries.
+      const active = !!loadedLang || (loading && eligible(currentConfig));
+      sendResponse({ active, lang: currentConfig?.lang, origin: location.origin, hostname: location.hostname,
+        detected: autoDetected, tool: activeTool, originalMode: !!loadedLang && originalMode });
+    } else if (msg.type === 'VC_FLUSH_MISSING') {
+      writeMissingNow().then(result => sendResponse({ ok: !result || result.ok === true }));
+      return true;
+    } else if (msg.type === 'VC_DICT_INFO') {
+      sendResponse({
+        lang: loadedLang || 'en', version: loadedVer, count: termCount, from: loadedFrom,
+        failed: loadFailed, loading, selected: currentConfig?.lang,
+        originalMode: !!loadedLang && originalMode, component: loadedLang ? activeTool : null,
+      });
     }
-    else if (msg.type === 'VC_FLUSH_MISSING') {
-      Promise.resolve(writeMissingNow()).then(() => sendResponse({ ok: true })); return true;
-    }
-    // 当前页加载的词典信息(语言/版本/条数/来源)—— 供弹窗显示「我在用哪版」
-    else if (msg.type === 'VC_DICT_INFO') {
-      sendResponse({ lang: loadedLang || 'en', version: loadedVer, count: Object.keys(dict).length, from: loadedFrom, failed: loadFailed, originalMode, component: detectTool() });
-    }
-
   });
 })();

@@ -18,13 +18,13 @@
     const out = Object.create(null);
     let n = 0;
     for (const k in j) {
-      if (typeof j[k] === 'string') { out[k] = j[k]; n++; }
+      if (Object.hasOwn(j, k) && typeof j[k] === 'string') { out[k] = j[k]; n++; }
     }
     return n > 0 ? out : null;
   }
 
   function normalizeHost(value) {
-    if (typeof value !== 'string' || !value.trim()) return '';
+    if (typeof value !== 'string' || !value.trim() || /[\s\\*]/.test(value.trim())) return '';
     try {
       const url = new URL(value.includes('://') ? value.trim() : 'https://' + value.trim());
       if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) return '';
@@ -38,9 +38,9 @@
   function isConsole(doc, loc) {
     if (doc.querySelector('vsphere-client')) return true;
     const title = (doc.title || '').trim();
-    const product = /^(?:(?:VMware|Broadcom)\s+)?(?:vSphere(?:\s+Client)?|vCenter(?:\s+Server)?|SDDC Manager|(?:VMware )?Cloud Foundation(?: Operations)?|(?:Aria|VCF|vRealize) Operations(?: for (?:Logs|Networks))?|Log Insight|vRealize Log Insight|(?:Aria|vRealize) Automation|NSX(?:-T)?(?: Manager)?|Hyper\s*Armor(?: Management Console)?)(?:\s*[-|–:].*)?$/i;
-    const shell = !!doc.querySelector('clr-header, .clr-app-container, clr-main-container, #root, #app, app-root');
-    return product.test(title) && (shell || /^\/(?:ui|login|nsx|operations)(?:\/|$)/.test(loc.pathname));
+    const product = /^(?:(?:VMware|Broadcom)\s+)?(?:vSphere(?:\s+Client)?|vCenter(?:\s+Server)?|SDDC Manager|(?:VMware )?Cloud Foundation(?: Operations| Automation)?|(?:Aria|VCF|vRealize) Operations(?: for (?:Logs|Networks))?|Log Insight|vRealize Log Insight|(?:Aria|VCF|vRealize) Automation|NSX(?:-T)?(?: Manager)?|Hyper\s*Armor(?: Management Console)?)(?:\s*[-|–:].*)?$/i;
+    return product.test(title) && (/^\/(?:ui|login|nsx|operations)(?:\/|$)/.test(loc.pathname) ||
+      !!doc.querySelector('clr-header, .clr-app-container, clr-main-container, #root, #app, app-root'));
   }
   // Apply security terminology only inside HyperArmor; storage Block keeps its meaning.
   const SECURITY_TERMS = {
@@ -50,22 +50,27 @@
     Enforce: { 'zh-CN': '强制执行', 'zh-TW': '強制執行', de: 'Erzwingen', it: 'Applica', ko: '적용' },
     Monitor: { 'zh-CN': '监控', 'zh-TW': '監控', de: 'Überwachen', it: 'Monitora', ko: '모니터링' },
   };
+  const securityIndex = new Map(Object.entries(SECURITY_TERMS).map(([k, v]) => [k.toLowerCase(), v]));
   function contextualTerm(text, lang, tool) {
     if (tool !== 'hyperarmor') return undefined;
-    const term = Object.keys(SECURITY_TERMS).find(key => key.toLowerCase() === text.toLowerCase());
-    return term ? SECURITY_TERMS[term][lang] : undefined;
+    const term = securityIndex.get(text.replace(TAIL_RE, '').toLowerCase());
+    if (!term || !Object.hasOwn(term, lang)) return undefined;
+    return term[lang] + (text.match(TAIL_RE)?.[0] || '');
   }
   // Best-effort minimization, not a guarantee that arbitrary page text has no sensitive data.
   function redactTerm(text) {
     if (typeof text !== 'string' || text.length > 4096) return '';
-    if (/\b(?:password|secret|token|api[- ]?key)\s*[:=]\s*\S+/i.test(text)) return '';
+    if (/\b(?:password|(?:client[-_ ]?)?secret|(?:(?:access|refresh|id)[-_ ]?)?token|api[-_ ]?key|authorization|cookie)["']?\s*[:=]\s*\S+|\bbearer\s+\S+|-----BEGIN [\w ]*PRIVATE KEY-----/i.test(text)) return '';
     return text
+      .replace(/\bhttps?:\/\/[^\s<>"']+/gi, '<url>')
+      .replace(/\b[\w.-]+\\[\w.@-]+\b/g, '<account>')
       .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi, '<email>')
       .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '<id>')
+      .replace(/(?<![\w:])[0-9a-f]{2}(?::[0-9a-f]{2}){5}(?![\w:])/gi, '<mac>')
+      .replace(/(?<![\w:])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?:%[\w.-]+)?(?![\w:])/gi,
+        token => token.includes('::') || token.split(':').length === 8 ? '<ip>' : token)
       .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '<ip>')
       .replace(/\b(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]{1,}\b/gi, '<host>')
-      .replace(/\b[\w.-]+\\[\w.@-]+\b/g, '<account>')
-      .replace(/\b[0-9a-f]{2}(?::[0-9a-f]{2}){5}\b/gi, '<mac>')
       .replace(/\b\d{8,}\b/g, '<id>');
   }
 
@@ -73,7 +78,7 @@
   // 词典键与页面文本常只差大小写 / 尾部 ":"、"…"、"..."(不同版本控制台的措辞漂移,
   // 如 9.0.x 与 9.1 同一标签一个带冒号一个不带)。精确匹配 miss 后按归一化形式再查一次,
   // 命中后把页面端的尾部标点原样带回译文。
-  const TAIL_RE = /\s*(\.{3}|…|:|:)$/;
+  const TAIL_RE = /\s*(?:\.{3}|…|:|：)$/;
   function normTerm(s) {
     return s.toLowerCase().replace(TAIL_RE, '').replace(/[\s ]+/g, ' ').trim();
   }

@@ -1,4 +1,5 @@
 // Read-only local/CI gate. Uses public keys; no signing key required.
+import { languages, packageFiles } from './package-files.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -15,15 +16,23 @@ const payload = Buffer.from(envelope.payload, 'base64');
 check(payload.equals(read('langs.json')), 'Signed catalog differs from langs.json; sign the rebuilt catalog');
 check(verify('sha256', payload, { key: createPublicKey({ key: keys[envelope.keyId], format: 'jwk' }), dsaEncoding: 'ieee-p1363' }, Buffer.from(envelope.signature, 'base64')), 'Invalid catalog signature');
 const langs = Object.keys(catalog.languages);
-check(langs.length === 5, 'Expected five languages');
+check(langs.length === languages.length && languages.every(l => langs.includes(l)), 'Unexpected language set');
+const git = args => execFileSync('git', args, { cwd: ext, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 20 * 1024 * 1024 });
+const tags = new Set(git(['tag', '-l', 'v*']).toString().split('\n'));
+const committed = JSON.parse(git(['show', 'HEAD:browser-extension/langs.json']));
+
 for (const lang of langs) {
   const m = catalog.languages[lang];
   check(createHash('sha256').update(read('dict.' + lang + '.json')).digest('hex') === m.sha256, 'Dictionary hash mismatch: ' + lang);
-  // Existing dictionary versions cannot silently change their bytes.
-  let oldCatalog;
-  try { oldCatalog = JSON.parse(execFileSync('git', ['show', 'HEAD:browser-extension/langs.json'], { cwd: ext, stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_) {}
-  const old = oldCatalog?.languages?.[lang];
+  check(/^\d{1,9}\.\d{1,9}\.\d{1,9}$/.test(m.version), 'Invalid version: ' + lang);
+  const old = committed.languages[lang];
   check(!old || old.sha256 === m.sha256 || old.version !== m.version, 'Changed dictionary requires a new version: ' + lang);
+  // HEAD and the checkout are the same in CI. The CDN serves bytes from the tag.
+  const tag = 'v' + m.version;
+  if (tags.has(tag)) {
+    const tagged = git(['show', tag + ':browser-extension/dict.' + lang + '.json']);
+    check(createHash('sha256').update(tagged).digest('hex') === m.sha256, 'Dictionary differs from published ' + tag + ': ' + lang);
+  }
 }
 for (const page of ['popup/popup.html', 'options/options.html']) {
   const html = read(page).toString();
@@ -34,12 +43,12 @@ if (process.argv.includes('--archives')) {
     check(existsSync(resolve(ext, file)), 'Missing archive: ' + file);
     execFileSync('unzip', ['-tq', resolve(ext, file)]);
     const names = execFileSync('unzip', ['-Z1', resolve(ext, file)], { encoding: 'utf8' }).trim().split('\n');
-    check(names.every(name => !/(?:^|\/)(?:tests|scripts|node_modules|\.git)(?:\/|$)|\.pem$|^plugin\//.test(name)), 'Unexpected private/development files in ' + file);
-    const required = ['manifest.json', 'langs.json', 'trusted-keys.json', 'shared/dictionary.js', 'background/worker.js', 'content/lib.js', 'content/translator.js', 'popup/popup.html', 'popup/popup.js', 'popup/i18n.js', 'popup/updates.js', 'options/options.html', 'reports/report.html', 'reports/report.js', 'data/coverage.json', 'data/terminology.json', 'data/dictionary-history.json'];
-    if (file.includes('offline')) required.push(...langs.map(lang => 'dict.' + lang + '.json'));
-    else check(!names.some(name => /^dict\./.test(name)), 'Store ZIP unexpectedly contains dictionaries');
-    for (const entry of required) check(names.includes(entry), 'Missing packaged file: ' + entry);
-    for (const entry of names.filter(name => !name.endsWith('/'))) check(execFileSync('unzip', ['-p', resolve(ext, file), entry], { maxBuffer: 20 * 1024 * 1024 }).equals(read(entry)), 'Archive/source mismatch: ' + entry);
+    const expected = packageFiles(file.endsWith('-offline.zip'));
+    check(JSON.stringify(names.sort()) === JSON.stringify(expected), 'Missing, unexpected or duplicate package file in ' + file);
+    for (const entry of expected) {
+      const bytes = execFileSync('unzip', ['-p', resolve(ext, file), entry], { maxBuffer: 20 * 1024 * 1024 });
+      check(bytes.equals(read(entry)), 'Archive/source mismatch: ' + entry);
+    }
     console.log('Verified ' + file);
   }
 }

@@ -113,6 +113,8 @@ origin (comma-separated origins are supported):
 node plugin/server/serve.mjs --cert ./certs/server.crt --key ./certs/server.key --host 192.0.2.10 --port 8443 --origin https://vcenter.example.com
 ```
 
-Only GET and HEAD are served. CORS is granted only to configured origins;
-malformed URLs return 400, and internal errors do not disclose filesystem paths.
+The server accepts GET and HEAD requests. By default, only pages on the same
+origin can embed the UI. Each exact HTTPS origin supplied with `--origin`
+can also embed it and make cross-origin requests. Wildcards are rejected.
+Malformed URLs return 400, and internal errors do not disclose filesystem paths.
 The R1 server remains a test component and is not part of the browser extension.

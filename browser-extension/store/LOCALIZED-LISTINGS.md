@@ -1,4 +1,4 @@
-# Store metadata for 3.4.53
+# Store metadata for 3.4.54
 
 Replace each matching language’s short and full description in the developer dashboard. The ZIP contains the same short descriptions in `_locales/*/messages.json`. Existing store translations must be updated separately.
 

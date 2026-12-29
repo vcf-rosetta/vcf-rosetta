@@ -2,12 +2,20 @@
 
 ## 贡献词条
 
-1. 在扩展弹窗开启 **收集未翻译词条**，浏览相关页面。
-2. 点 **导出 JSON**，在本机审阅文件。
-3. 在 [词条贡献 Issue](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml) 中注明组件、版本、页面和目标语言。仅贴相关界面词条，先移除主机名、账户名和业务数据等敏感信息。
+1. 在扩展弹窗的 **反馈** 页开启 **收集未翻译词条**，浏览出现漏译的页面，完成后可关闭收集。
+2. 点 **预览并导出 JSON**。在本机检查文件，只保留相关词条，清除主机名、IP、账号、许可证、凭据和业务数据。GitHub 的公开附件在添加时就会上传。
+3. 打开 **社区实测与术语**，选择对应的格子，再点 **去 GitHub 反馈**。也可以直接打开[反馈表单](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml)。核对组件、控制台版本和目标语言，手动附上脱敏文件或粘贴相关词条。
 
-## 维护者(我只管拉)
-1. 收到带 `translation-contribution` 标签的 Issue,把里面的 JSON 数组存成文件,例如 `/tmp/terms.json`。
+## 如何点亮社区实测地图
+
+- **待点亮** 表示该组件、控制台版本和目标语言还缺少可核实的记录。旧文件缺少目标语言时仍可用于补词。
+- **已收反馈** 表示维护者核对了这三个信息和漏译反馈。收到 JSON 只能说明用户遇到过漏译。
+- **部分实测** 需要能核实的页面、操作步骤和翻译结果。请尽量附上扩展和词典版本。即使没有漏译，也欢迎直接描述测试过程。实测记录只涵盖当时测试的流程。
+
+维护者在 `browser-extension/data/coverage.json` 按组件、控制台版本和语言维护记录。反馈使用 `feedback`，实测使用 `field-partial`。两者都应填写可核对的公开来源 `evidenceRef`，实测还要标明 `programUnderFieldTest`。新记录随扩展发布。点击格子、提交文件、合并词条和运行模拟测试都不会自动点亮。
+
+## 维护者处理词条
+1. 收到带 `translation-contribution` 标签的 Issue 后，检查脱敏情况和语言，将相关词条数组或导出文件保存到本地，例如 `/tmp/terms.json`。
 2. 去重整理成待译骨架:
    ```bash
    node contrib/merge-incoming.mjs /tmp/terms.json zh-CN

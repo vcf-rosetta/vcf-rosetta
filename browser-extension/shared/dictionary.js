@@ -1,12 +1,12 @@
-// One authenticated, bounded dictionary loader for content scripts and the worker.
+// The worker owns all dictionary downloads and verification.
 (function (root) {
   'use strict';
   const LANGUAGES = ['zh-CN', 'zh-TW', 'de', 'it', 'ko'];
   const HOSTS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net'];
   const MAX_BYTES = 20 * 1024 * 1024;
-  const VERSION = /^\d+\.\d+\.\d+$/;
+  const VERSION = /^\d{1,9}\.\d{1,9}\.\d{1,9}$/;
   function compareVersions(a, b) {
-    if (!VERSION.test(a) || !VERSION.test(b)) throw new Error('version');
+    if (typeof a !== 'string' || typeof b !== 'string' || !VERSION.test(a) || !VERSION.test(b)) throw new Error('version');
     const aa = a.split('.').map(Number), bb = b.split('.').map(Number);
     for (let i = 0; i < 3; i++) if (aa[i] !== bb[i]) return aa[i] > bb[i] ? 1 : -1;
     return 0;
@@ -31,7 +31,7 @@
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), timeoutMs);
     let reader;
     try {
-      const response = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl.signal });
+      const response = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: ctl.signal });
       if (!response.ok || Number(response.headers.get('content-length')) > maxBytes) throw new Error('download');
       reader = response.body.getReader();
       const chunks = []; let length = 0;
@@ -58,7 +58,7 @@
     if (!value || !value.languages) throw new Error('catalog');
     for (const lang of LANGUAGES) {
       const m = value.languages[lang];
-      if (!m || !VERSION.test(m.version) || !/^[a-f0-9]{64}$/.test(m.sha256)) throw new Error('catalog');
+      if (typeof m?.version !== 'string' || !VERSION.test(m.version) || typeof m.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(m.sha256)) throw new Error('catalog');
     }
     return value;
   }
@@ -73,9 +73,10 @@
   async function load(lang, { force = false, localOnly = false } = {}) {
     if (!LANGUAGES.includes(lang)) throw new Error('language');
     const catalogKey = 'verifiedCatalog:' + lang;
-    const [bundled, keys, stored] = await Promise.all([localJson('langs.json'), localJson('trusted-keys.json'), chrome.storage.local.get(['dict:' + lang, 'dictOverride:' + lang, catalogKey])]);
+    const [bundled, keys, stored] = await Promise.all([localJson('langs.json'), localJson('trusted-keys.json'), chrome.storage.local.get(['dict:' + lang, catalogKey])]);
     validateCatalog(bundled);
-    let meta = bundled.languages[lang], proof = null;
+    const baseline = bundled.languages[lang];
+    let meta = baseline, proof = null;
     const choices = [];
     async function consider(envelope) {
       const catalog = await verifyCatalog(envelope, keys);
@@ -107,24 +108,47 @@
       if (choices[0]) return choices[0];
       throw new Error('download');
     }
+    let catalogCurrent = false;
     for (const host of HOSTS) {
       try {
         const envelope = JSON.parse(decode(await fetchBytes('https://' + host + '/gh/vcf-rosetta/vcf-rosetta@main/browser-extension/langs.signed.json', { maxBytes: 128000, timeoutMs: 4000 })));
-        await consider(envelope);
-        // Never persist a catalog that rolls the selected language back.
-        if (proof === envelope) await chrome.storage.local.set({ [catalogKey]: envelope });
+        const candidate = (await verifyCatalog(envelope, keys)).languages[lang];
+        const delta = compareVersions(candidate.version, meta.version);
+        if (delta < 0 || (delta === 0 && candidate.sha256 !== meta.sha256)) continue;
+        if (delta > 0) { meta = candidate; proof = envelope; }
+        catalogCurrent = true;
         break;
       } catch (_) { /* Try another mirror; retain the bundled trust baseline. */ }
     }
-    if (choices[0] && (compareVersions(choices[0].version, meta.version) > 0 || (!force && compareVersions(choices[0].version, meta.version) === 0))) return choices[0];
-    for (const host of HOSTS) {
-      try {
-        const bytes = await fetchBytes('https://' + host + '/gh/vcf-rosetta/vcf-rosetta@v' + meta.version + '/browser-extension/dict.' + lang + '.json');
-        const record = await checked(decode(bytes), meta.version, meta.sha256, proof, 'cdn');
-        await chrome.storage.local.set({ ['dict:' + lang]: { raw: record.raw, version: record.version, sha256: record.sha256, catalog: proof } });
-        await chrome.storage.local.remove('dictOverride:' + lang);
-        return record;
-      } catch (_) { /* Replace only after a complete authenticated download. */ }
+    if (choices[0] && !catalogCurrent) return { ...choices[0], stale: true };
+    if (choices[0] && !force && choices[0].version === meta.version) return choices[0];
+    // A signed catalog can reach a mirror before its tagged dictionary. A first
+    // install can still use the version pinned by the extension in that case.
+    const targets = [{ ...meta, proof }];
+    if (!choices.length && meta !== baseline) targets.push({ ...baseline, proof: null });
+    for (const target of targets) {
+      for (const host of HOSTS) {
+        let record;
+        try {
+          const bytes = await fetchBytes('https://' + host + '/gh/vcf-rosetta/vcf-rosetta@v' + target.version + '/browser-extension/dict.' + lang + '.json');
+          record = await checked(decode(bytes), target.version, target.sha256, target.proof, 'cdn');
+        } catch (_) { continue; }
+        // Commit the proof together with the verified bytes, never in advance.
+        const { raw, version, sha256, catalog } = record;
+        try {
+          await chrome.storage.local.set({
+            ['dict:' + lang]: { raw, version, sha256, catalog },
+            ['dictInfo:' + lang]: { version, sha256 },
+            [catalogKey]: catalog,
+          });
+        } catch (_) {
+          // The valid download can still serve this page. Retrying other CDNs
+          // would not fix a local storage failure.
+          return { ...record, uncached: true };
+        }
+        await chrome.storage.local.remove('dictOverride:' + lang).catch(() => {});
+        return { ...record, stale: !catalogCurrent || target.version !== meta.version };
+      }
     }
     if (choices[0]) return { ...choices[0], stale: true };
     throw new Error('download');

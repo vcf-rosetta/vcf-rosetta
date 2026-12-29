@@ -5,12 +5,14 @@ import { webcrypto, generateKeyPairSync, sign } from 'node:crypto';
 import vm from 'node:vm';
 const source = readFileSync(new URL('../shared/dictionary.js', import.meta.url), 'utf8');
 const langs = ['zh-CN', 'zh-TW', 'de', 'it', 'ko'];
-function setup(fetcher) {
+function setup(fetcher, { failSave = false } = {}) {
   const stored = {}, requests = [];
   const ctx = vm.createContext({ crypto: webcrypto, TextEncoder, TextDecoder, Uint8Array, atob, AbortController, setTimeout, clearTimeout,
     fetch: async (...args) => { requests.push(args[0]); return fetcher(...args); },
     chrome: { runtime: { getURL: p => 'chrome-extension://test/' + p }, storage: { local: {
-      get: async keys => Object.fromEntries(keys.map(k => [k, stored[k]])), set: async data => Object.assign(stored, data), remove: async key => { delete stored[key]; },
+      get: async keys => Object.fromEntries(keys.map(k => [k, stored[k]])),
+      set: async data => { if (failSave) throw new Error('disk full'); Object.assign(stored, data); },
+      remove: async key => { delete stored[key]; },
     } } },
   });
   vm.runInContext(source, ctx);
@@ -78,6 +80,40 @@ test('corrupt downloaded bytes do not replace the last verified copy', async () 
   const result = await env.api.load('zh-CN', { force: true });
   assert.equal(result.version, '3.4.48'); assert.equal(result.stale, true);
   assert.equal(env.stored['dict:zh-CN'], undefined);
+  assert.equal(env.stored['verifiedCatalog:zh-CN'], undefined);
+});
+test('a delayed release tag does not break a first install and recovers on the next check', async () => {
+  const f = await fixture(), routes = router(f);
+  let published = false;
+  const env = setup(async url => !published && url.includes('@v3.4.52/') ? new Response('', { status: 404 }) : routes(url));
+  const first = await env.api.load('de');
+  assert.equal(first.version, '3.4.48');
+  assert.equal(first.stale, true);
+  assert.equal(env.stored['dict:de'].catalog, null);
+  published = true;
+  assert.equal((await env.api.load('de')).version, '3.4.52');
+  assert.equal(env.stored['dictInfo:de'].version, '3.4.52');
+});
+test('manual updates report unavailable or older catalogs and preserve a newer verified copy', async () => {
+  const f = await fixture();
+  let remote = f.envelope;
+  const env = setup(async url => router(f, { remote })(url));
+  await env.api.load('it');
+  const cached = env.stored['dict:it'];
+  for (remote of [{}, f.signed(f.baseline)]) {
+    const result = await env.api.load('it', { force: true });
+    assert.equal(result.stale, true);
+    assert.equal(result.version, '3.4.52');
+    assert.equal(env.stored['dict:it'], cached);
+  }
+  assert.equal(env.requests.filter(url => url.includes('@v')).length, 1);
+});
+test('a failed cache write still serves the verified dictionary without repeated downloads', async () => {
+  const f = await fixture(), env = setup(router(f), { failSave: true });
+  const result = await env.api.load('ko');
+  assert.equal(result.uncached, true);
+  assert.equal(result.data.Hello, '你好');
+  assert.equal(env.requests.filter(url => url.includes('@v')).length, 1);
 });
 test('manual update does not hide the next signed dictionary release', async () => {
   const f = await fixture(); let current = f.envelope;
@@ -120,7 +156,7 @@ test('all six interfaces expose current controls without removed import instruct
   vm.runInContext(readFileSync(new URL('../popup/i18n.js', import.meta.url), 'utf8'), context);
   const { STRINGS, UI_LANGS } = context.window.ROSETTA_I18N;
   for (const lang of UI_LANGS) {
-    for (const key of ['updateFailed', 'updateFallback', 'siteSaved', 'hostInvalid', 'dictOff', 'dictNotConsole', 'exportPreview', 'exportReview', 'downloadJson', 'cancelExport', 'settingsTitle']) {
+    for (const key of ['dictLoading', 'saveFailed', 'feedbackFailed', 'updateFailed', 'updateFallback', 'siteSaved', 'hostInvalid', 'dictOff', 'dictNotConsole', 'exportPreview', 'exportReview', 'downloadJson', 'cancelExport', 'settingsTitle']) {
       assert.equal(typeof STRINGS[lang][key], 'string', lang + ':' + key);
     }
     assert.ok(!STRINGS[lang].updateFailed.includes('dict.<'));

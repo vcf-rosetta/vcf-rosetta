@@ -7,245 +7,214 @@
       "consoleVersion": "9.1.2",
       "language": "zh-CN",
       "status": "field-partial",
-      "programUnderFieldTest": "earlier releases"
+      "programUnderFieldTest": "earlier releases",
+      "evidenceRef": "docs/RELEASE-3.4.53.md"
     },
     {
       "component": "vcenter",
       "consoleVersion": "9.1.2",
       "language": "zh-TW",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "vcenter",
       "consoleVersion": "9.1.2",
       "language": "de",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "vcenter",
       "consoleVersion": "9.1.2",
       "language": "it",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "vcenter",
       "consoleVersion": "9.1.2",
       "language": "ko",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "hyperarmor",
       "consoleVersion": "9.1.2",
       "language": "zh-CN",
       "status": "field-partial",
-      "programUnderFieldTest": "earlier releases"
+      "programUnderFieldTest": "earlier releases",
+      "evidenceRef": "docs/RELEASE-3.4.53.md"
     },
     {
       "component": "hyperarmor",
       "consoleVersion": "9.1.2",
       "language": "zh-TW",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "hyperarmor",
       "consoleVersion": "9.1.2",
       "language": "de",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "hyperarmor",
       "consoleVersion": "9.1.2",
       "language": "it",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "hyperarmor",
       "consoleVersion": "9.1.2",
       "language": "ko",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-ops",
       "consoleVersion": "9.1.2",
       "language": "zh-CN",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-ops",
       "consoleVersion": "9.1.2",
       "language": "zh-TW",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-ops",
       "consoleVersion": "9.1.2",
       "language": "de",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-ops",
       "consoleVersion": "9.1.2",
       "language": "it",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-ops",
       "consoleVersion": "9.1.2",
       "language": "ko",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "nsx",
       "consoleVersion": "9.1.2",
       "language": "zh-CN",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "nsx",
       "consoleVersion": "9.1.2",
       "language": "zh-TW",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "nsx",
       "consoleVersion": "9.1.2",
       "language": "de",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "nsx",
       "consoleVersion": "9.1.2",
       "language": "it",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "nsx",
       "consoleVersion": "9.1.2",
       "language": "ko",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-automation",
       "consoleVersion": "9.1.2",
       "language": "zh-CN",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-automation",
       "consoleVersion": "9.1.2",
       "language": "zh-TW",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-automation",
       "consoleVersion": "9.1.2",
       "language": "de",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-automation",
       "consoleVersion": "9.1.2",
       "language": "it",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "aria-automation",
       "consoleVersion": "9.1.2",
       "language": "ko",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "sddc",
       "consoleVersion": "9.1.2",
       "language": "zh-CN",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "sddc",
       "consoleVersion": "9.1.2",
       "language": "zh-TW",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "sddc",
       "consoleVersion": "9.1.2",
       "language": "de",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "sddc",
       "consoleVersion": "9.1.2",
       "language": "it",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "sddc",
       "consoleVersion": "9.1.2",
       "language": "ko",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "log",
       "consoleVersion": "9.1.2",
       "language": "zh-CN",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "log",
       "consoleVersion": "9.1.2",
       "language": "zh-TW",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "log",
       "consoleVersion": "9.1.2",
       "language": "de",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "log",
       "consoleVersion": "9.1.2",
       "language": "it",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     },
     {
       "component": "log",
       "consoleVersion": "9.1.2",
       "language": "ko",
-      "status": "pending",
-      "programUnderFieldTest": "earlier releases"
+      "status": "pending"
     }
   ]
 }

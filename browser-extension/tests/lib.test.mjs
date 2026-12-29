@@ -201,17 +201,25 @@ test('allowlist normalizes hosts and never uses substring matching', () => {
   assert.equal(L.hostMatches('[::1]', ['[::1]']), true);
   assert.equal(L.normalizeHost('https://user:pass@vc.example.com'), '');
   assert.equal(L.normalizeHost('https://vc.example.com/ui'), '');
+  assert.equal(L.normalizeHost('*.example.com'), '');
+  assert.equal(L.normalizeHost('vc.\nexample.com'), '');
+  assert.equal(L.normalizeHost('https://edge01.example.com/'), 'edge01.example.com');
 });
 test('console recognition requires product and UI evidence', () => {
   const doc = (title, selector = '') => ({ title, querySelector: query => query.split(',').some(q => q.trim() === selector) ? {} : null });
   assert.equal(L.isConsole(doc('News about vCenter'), { pathname: '/ui' }), false);
   assert.equal(L.isConsole(doc('Unrelated', 'clr-main-container'), { pathname: '/' }), false);
   assert.equal(L.isConsole(doc('HyperArmor', '#root'), { pathname: '/' }), true);
+  assert.equal(L.isConsole(doc('VCF Automation', '#app'), { pathname: '/' }), true);
+  assert.equal(L.isConsole(doc('VMware Cloud Foundation Automation'), { pathname: '/ui' }), true);
+  assert.equal(L.isConsole(doc('News about VCF Automation', '#root'), { pathname: '/ui' }), false);
   assert.equal(L.isConsole(doc('VMware vSphere Client'), { pathname: '/ui' }), true);
 });
 test('security actions are contextual in all five languages without changing storage terms', () => {
   for (const [lang, block] of Object.entries({ 'zh-CN': '阻止', 'zh-TW': '封鎖', de: 'Blockieren', it: 'Blocca', ko: '차단' })) {
     assert.equal(L.contextualTerm('Block', lang, 'hyperarmor'), block);
+    assert.equal(L.contextualTerm('BLOCK…', lang, 'hyperarmor'), block + '…');
+    assert.equal(L.contextualTerm('Block ：', lang, 'hyperarmor'), block + ' ：');
     assert.equal(L.contextualTerm('Block', lang, 'vcenter'), undefined);
     assert.equal(L.contextualTerm('Do not Block', lang, 'hyperarmor'), undefined);
     assert.equal(L.contextualTerm('Not allowed', lang, 'hyperarmor'), undefined);
@@ -219,7 +227,13 @@ test('security actions are contextual in all five languages without changing sto
 });
 test('collection masks identifiers and refuses obvious secret assignments', () => {
   assert.equal(L.redactTerm('Password: abc123'), '');
-  const text = L.redactTerm('Host esxi01.example.com at 10.0.0.1 for user@example.com license 0090740208');
+  const text = L.redactTerm('Host esxi01.example.com at 10.0.0.1 for user@example.com license 0012345678');
   assert.equal(text, 'Host <host> at <ip> for <email> license <id>');
   assert.equal(L.redactTerm('Found 4 virtual machines'), 'Found 4 virtual machines');
+  for (const secret of ['Authorization: Basic hidden', 'Bearer hidden', '{"access_token":"hidden"}', 'api_key = hidden', 'clientSecret=hidden']) {
+    assert.equal(L.redactTerm(secret), '');
+  }
+  const masked = L.redactTerm('Visit https://vc.example.com/ui?user=private as LAB.LOCAL\\admin on [2001:db8::1] or fe80::22%en0 at 09:22:33');
+  assert.equal(masked, 'Visit <url> as <account> on [<ip>] or <ip> at 09:22:33');
+  assert.equal(L.redactTerm(masked), masked);
 });

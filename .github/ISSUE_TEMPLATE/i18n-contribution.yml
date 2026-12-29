@@ -1,8 +1,14 @@
-name: i18n 词条贡献 / Translation contribution
-description: 提交从 Rosetta 扩展采集到的未翻译界面词条 / Submit untranslated UI strings collected by the Rosetta extension
-title: "[i18n] <语言> 缺词 <数量> 条"
+name: 翻译反馈 / Translation feedback
+description: 分享脱敏的漏译 JSON 或已测试的操作流程 / Share a redacted JSON export or a tested workflow
+title: "[i18n] "
 labels: ["i18n", "translation-contribution"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的反馈公开可见，添加附件时文件就会上传。** 请在本机检查 JSON，只保留相关界面词条，先删除主机名、IP、账号、许可证、凭据和业务数据。
+
+        **This is a public issue. Files upload when attached.** Review JSON locally first. Keep only relevant UI text. Remove hostnames, IP addresses, account names, licenses, credentials and business data.
   - type: input
     id: lang
     attributes: { label: 目标语言 / Target language, placeholder: "如 zh-CN / zh-TW / de / it / ko" }
@@ -12,11 +18,25 @@ body:
     attributes: { label: 地区或署名 / Region or credit (可选), placeholder: "CN-华东 / Zhang San" }
   - type: input
     id: context
-    attributes: { label: "组件、版本与页面 / Component, version and screen", placeholder: "vCenter 9.1.2 / VM overview" }
+    attributes:
+      label: 组件和控制台版本 / Component and console version
+      description: 请确认预填信息与实际环境一致。 / Check any prefilled values against your environment.
+      placeholder: "vCenter 9.1.2"
+    validations: { required: true }
   - type: textarea
     id: terms
     attributes:
-      label: 未翻译词条 JSON / Untranslated strings (JSON array)
-      description: 先审阅本地导出文件，去掉敏感信息，再粘贴相关界面词条的 JSON 字符串数组。
-      render: json
+      label: 翻译反馈 / Translation feedback
+      description: |
+        请附上脱敏后的 JSON 或粘贴相关词条。只反馈实测结果时，可直接说明页面、操作步骤和实际译文。
+
+        Attach redacted JSON or paste the relevant strings. To report a test without a file, describe the screen, steps and translations you saw.
     validations: { required: true }
+  - type: textarea
+    id: workflow
+    attributes:
+      label: 补充实测记录（选填） / Additional test details (optional)
+      description: |
+        请注明扩展和词典版本、测试的页面、操作步骤与翻译效果。维护者核对后，可在社区实测地图标记对应流程。
+
+        Include the extension and dictionary versions, screen, steps and translation results. Maintainers review workflow evidence before marking a partial field test.

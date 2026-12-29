@@ -42,9 +42,11 @@ Dictionaries download on demand (via jsDelivr with mirror fallbacks) and stay up
 
 > GitHub Releases ship **only** the offline pack, so whatever you download always includes the dictionaries.
 
-## Found untranslated text?
+## Found untranslated text? Help light up the community testing map
 
-Enable **Collect untranslated terms** in the popup, browse the affected pages, then export a local JSON file. Review the file and share only the relevant UI strings after removing sensitive details.
+In the popup, open **Feedback** and turn on **Collect untranslated terms**. Visit the affected screens, then select **Preview and export JSON**. Review the file locally. Keep only relevant UI strings and remove hostnames, account names and business data. The extension never uploads files.
+
+Open **Community tests and terms** and select a cell to prefill the GitHub form. Check the console version before attaching your redacted file. We mark confirmed reports as **Feedback received**. Include the screen, steps and translations you saw so we can verify a partial field test. The map updates with extension releases.
 
 [Translation feedback](https://github.com/vcf-rosetta/vcf-rosetta/issues/new?template=i18n-contribution.yml)
 

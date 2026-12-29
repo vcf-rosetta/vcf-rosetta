@@ -1,5 +1,5 @@
 {
-  "_note": "实采回流(vc.knight.com 2026-06,vc-missing-466.json):ESXi 主机硬件/驱动程序(VIB 描述、NIC/存储驱动、LSU 插件)、主机摘要硬件字段、H5 菜单/动作、登录与会话提示。剔除了运行时数据(主机名/VLAN/序列号/版本号)、纯标识符(VIB 包名 esx-base/lpfc/nsx-*、角色名、VSPHERE.LOCAL\\*)与产品专名(VMware/Broadcom/vSphere/PodVM 等保留原文)。审定遵循 plugin/i18n/README.md 红线。",
+  "_note": "实采回流(2026-06,vc-missing-466.json):ESXi 主机硬件/驱动程序(VIB 描述、NIC/存储驱动、LSU 插件)、主机摘要硬件字段、H5 菜单/动作、登录与会话提示。剔除了运行时数据(主机名/VLAN/序列号/版本号)、纯标识符(VIB 包名 esx-base/lpfc/nsx-*、角色名、VSPHERE.LOCAL\\*)与产品专名(VMware/Broadcom/vSphere/PodVM 等保留原文)。审定遵循 plugin/i18n/README.md 红线。",
 
   "An embedded web UI for ESXi.": "ESXi 的嵌入式 Web UI。",
   "Container runtime for ESX.": "ESX 的容器运行时。",

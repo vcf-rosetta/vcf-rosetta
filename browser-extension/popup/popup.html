@@ -1,111 +1,539 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <link rel="stylesheet" href="popup.css" />
-</head>
-<body>
-  <div class="topbar">
-    <h1 data-i18n="title">VCF 9 UI Translator</h1>
-    <select class="uilang" id="uilang" title="Interface language">
-      <option value="en">EN</option>
-      <option value="zh-CN">简中</option>
-      <option value="zh-TW">繁中</option>
-      <option value="de">DE</option>
-      <option value="it">IT</option>
-      <option value="ko">KO</option>
-    </select>
-  </div>
-
-  <label class="row">
-    <span data-i18n="language">Language</span>
-    <select id="lang"><!-- 由 langs.json 动态填充 --></select>
-  </label>
-  <p class="offhint" id="offHint" data-i18n="offHint" hidden>Translation is off — pick a language above to start.</p>
-
-  <button id="originalMode" data-i18n="showOriginal" disabled>Show original English</button>
-  <div class="field">
-    <label for="hosts" data-i18n="hostsLabel">Enabled sites (one per line)</label>
-    <textarea id="hosts" rows="3" placeholder="vc.example.com&#10;ops.example.com&#10;172.20.10.50"></textarea>
-  </div>
-  <div class="btn-grid grp-site">
-    <button id="addCurrent" data-i18n="addCurrent">➕ Add current site</button>
-    <button id="removeCurrent" data-i18n="removeCurrent">➖ Remove current site</button>
-  </div>
-  <p class="hint" id="status" role="status" aria-live="polite"></p>
-
-  <hr />
-  <label class="row">
-    <span data-i18n="collect">Collect untranslated terms (debug)</span>
-    <input type="checkbox" id="collect" />
-  </label>
-  <div class="btn-grid grp-contrib">
-    <button id="dump" data-i18n="dump">Export JSON</button>
-    <button id="clear" data-i18n="clear">Clear</button>
-  </div>
-  <details><summary data-i18n="feedbackDetails">Feedback details (optional)</summary>
-    <label for="feedbackEnvironment" data-i18n="environmentVersion">Console version</label><select id="feedbackEnvironment"><option value="unknown">—</option><option>9.1.2</option><option>9.1</option><option>9.0</option><option value="other">Other</option></select>
-    <label for="feedbackSteps" data-i18n="reproduction">Steps to reproduce (no sensitive information)</label><textarea id="feedbackSteps" maxlength="2000" rows="2"></textarea>
-  </details>
-  <button id="reports" data-i18n="reportsTitle">Coverage, terminology and dictionary history</button>
-  <p class="meta" data-i18n="contribMeta">Exported JSON stays on your device.</p>
-  <p class="meta" data-i18n="footMeta">Reload to apply · UI terms only, no data.</p>
-
-    <section class="updates" aria-label="Updates">
-      <h2><span data-i18n="updatesTitle">Updates</span> <small id="extensionVersion"></small></h2>
-      <p data-i18n="updatesHelp">Chrome updates the store version automatically. For GitHub packages, download, replace the original folder and reload the extension.</p>
-      <div class="update-actions">
-        <button id="checkProgramUpdate" data-i18n="checkProgramUpdate">Check program update</button>
-        <div class="dict-update-row"><span class="meta" id="dictInfo"></span><button id="updateDictionary" data-update-action data-i18n="updateDictionary">Update selected dictionary</button></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VCF 9 UI Translator</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="../icons/icon48.png" width="30" height="30" alt="" />
+      <h1>VCF 9 UI Translator</h1>
+      <div class="interface">
+        <svg
+          class="ic globe"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z" />
+        </svg>
+        <select class="uilang" id="uilang" title="Interface language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="de">DE</option>
+          <option value="it">IT</option>
+          <option value="ko">KO</option>
+        </select>
+        <svg
+          class="ic down"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </div>
-      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
-      <p id="dictionaryNotes" class="meta"></p>
-      <p id="updateStatus" role="status" aria-live="polite"></p>
-    </section>
-
-  <hr />
-  <div class="promo">
-    <a href="https://github.com/zw008/VMware-AIops" target="_blank" rel="noopener" data-i18n="adOps">🤖 run VC / Aria / ESXi with any LLM →</a>
-    <a href="https://github.com/industrial-aiops/industrial-aiops" target="_blank" rel="noopener" data-i18n="adOt">🏭 LLM ops for OT control →</a>
-  </div>
-  <button id="about" class="grp-about" data-i18n="about">ℹ️ About / Contact</button>
-  <div id="aboutPanel" class="aboutpanel" hidden>
-    <p class="ap-team" data-i18n="aboutTeam">Developers — questions or a new language? Email any of us:</p>
-    <ul>
-      <li>Tony Yuan · <a href="mailto:mycloud2015@126.com">mycloud2015@126.com</a></li>
-      <li>Jingsong Yang · <a href="mailto:yjs@tanzu.eu.org">yjs@tanzu.eu.org</a></li>
-      <li>Wei Zhou · <a href="mailto:zhouwei008@gmail.com">zhouwei008@gmail.com</a></li>
-    </ul>
-    <div class="ap-support">
-      <p class="ap-support-lead" data-i18n="donateLead">Find this useful? Support the project — no ads, no tracking, just tools kept clean and content-focused. Your donation helps ship new tools and keep it that way.</p>
-      <a class="ap-donate" id="donatePaypal" href="https://www.paypal.com/ncp/payment/VL35WTGKRJVAN" target="_blank" rel="noopener" data-i18n="donateBtn">💚 Donate via PayPal →</a>
-      <div class="ap-donate-wx" id="donateWechat" hidden>
-        <img src="donate-wechat.jpg" alt="微信赞赏码" width="180" height="180" />
+    </header>
+    <nav role="tablist">
+      <button role="tab" type="button" id="tab-home" aria-controls="home" aria-selected="true" tabindex="0">
+        <svg
+          class="ic translate"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M2 5h12M8 2v3m4 0C11 11 7 15 3 17M5 9c1 2 4 5 6 6m1 6 5-13 5 13m-8-4h6" />
+        </svg>
+        <span data-i18n="navHome"></span>
+      </button>
+      <button
+        role="tab"
+        type="button"
+        id="tab-feedback"
+        aria-controls="feedback"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <svg
+          class="ic chat"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M20 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8h-1ZM7 8h10M7 12h6" />
+        </svg>
+        <span data-i18n="navFeedback"></span>
+      </button>
+      <button
+        role="tab"
+        type="button"
+        id="tab-updates"
+        aria-controls="updates"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <svg
+          class="ic refresh"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M20 4v6h-6M4 20v-6h6M4 9a8.4 8.4 0 0 1 16 1M4 14a8.4 8.4 0 0 0 16 1" />
+        </svg>
+        <span data-i18n="navUpdates"></span>
+      </button>
+    </nav>
+    <main>
+      <section id="home" role="tabpanel" aria-labelledby="tab-home">
+        <div class="line">
+          <label for="lang" data-i18n="language"></label>
+          <span id="state" role="status"></span>
+        </div>
+        <div class="select">
+          <select id="lang"></select>
+          <svg
+            class="ic down"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
+        <p class="note" id="offHint" data-i18n="offHint" hidden></p>
+        <p class="note" id="unavailable" hidden></p>
+        <button id="originalMode" type="button" class="primary wide" disabled>
+          <svg
+            class="ic eye"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+          </svg>
+          <span data-i18n="showOriginal"></span>
+        </button>
+        <div class="sites">
+          <div class="line">
+            <h2 data-i18n="sites"></h2>
+            <button id="manage" class="plain" aria-expanded="false" aria-controls="editSites">
+              <span data-i18n="siteList"></span>
+              <svg
+                class="ic right"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <div id="singleSite" class="site">
+            <svg
+              class="ic monitor"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15V5A1.5 1.5 0 0 1 4 3.5ZM12 17v3M8 20.5h8"
+              />
+            </svg>
+            <span id="hostName"></span>
+            <button id="addCurrent" type="button" class="mini secondary">
+              <svg
+                class="ic plus"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+              <span data-i18n="siteAdd"></span>
+            </button>
+            <button id="removeCurrent" type="button" class="mini secondary">
+              <svg
+                class="ic minus"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+              </svg>
+              <span data-i18n="siteRemove"></span>
+            </button>
+          </div>
+          <div id="editSites" hidden>
+            <label for="hosts" data-i18n="hostsLabel"></label>
+            <textarea
+              id="hosts"
+              rows="3"
+              spellcheck="false"
+              placeholder="vc.example.com&#10;ops.example.com"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+      <section hidden id="feedback" role="tabpanel" aria-labelledby="tab-feedback">
+        <div class="line">
+          <label for="collect" data-i18n="collection"></label>
+          <input id="collect" type="checkbox" role="switch" />
+        </div>
+        <p class="note" data-i18n="collectionNote"></p>
+        <div class="line formrow">
+          <label for="feedbackEnvironment" data-i18n="environmentVersion"></label>
+          <div class="select">
+            <select id="feedbackEnvironment">
+              <option value="unknown">—</option>
+              <option>9.1.2</option>
+              <option>9.1</option>
+              <option>9.0</option>
+              <option value="other">Other</option>
+            </select>
+            <svg
+              class="ic down"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+        </div>
+        <label for="feedbackSteps" data-i18n="stepsLabel"></label>
+        <textarea id="feedbackSteps" maxlength="2000" rows="2"></textarea>
+        <div class="actions">
+          <button id="dump" type="button" class="primary">
+            <svg
+              class="ic eye"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+            </svg>
+            <span data-i18n="previewBtn"></span>
+          </button>
+          <button id="clear" type="button" class="plain danger">
+            <svg
+              class="ic trash"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+            </svg>
+            <span data-i18n="clear"></span>
+          </button>
+        </div>
+      </section>
+      <section hidden id="updates" role="tabpanel" aria-labelledby="tab-updates">
+        <div class="line release">
+          <div>
+            <svg
+              class="ic box"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 20V12m9-5-9 5-9-5m4.5-2.5 9 5" />
+            </svg>
+            <div>
+              <h2 data-i18n="extensionName"></h2>
+              <small id="extensionVersion"></small>
+            </div>
+          </div>
+          <button class="secondary mini" id="checkProgramUpdate" data-i18n="programCheck"></button>
+        </div>
+        <div class="line release">
+          <div>
+            <svg
+              class="ic book"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14" />
+            </svg>
+            <div>
+              <h2 data-i18n="dictionaryName"></h2>
+              <small id="dictInfo"></small>
+            </div>
+          </div>
+          <button
+            class="primary mini"
+            id="updateDictionary"
+            data-update-action
+            data-i18n="dictionaryCheck"
+          ></button>
+        </div>
+        <p id="updateStatus" role="status"></p>
+        <p id="dictionaryNotes"></p>
+        <div class="links">
+          <a
+            href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp"
+            target="_blank"
+            rel="noopener"
+          >
+            <span data-i18n="updateStore"></span>
+            <svg
+              class="ic external"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7m0-7L10 14" />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip"
+            target="_blank"
+            rel="noopener"
+          >
+            <span data-i18n="updateGithub"></span>
+            <svg
+              class="ic external"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7m0-7L10 14" />
+            </svg>
+          </a>
+        </div>
+        <p class="note" data-i18n="updatesHelp"></p>
+      </section>
+      <div id="aboutPanel" class="aboutpanel" role="region" hidden>
+        <div class="line">
+          <h2 data-i18n="navAbout"></h2>
+          <button id="aboutClose" class="plain" data-i18n="backHome"></button>
+        </div>
+        <p class="ap-team" data-i18n="aboutTeam">
+          Developers — questions or a new language? Email any of us:
+        </p>
+        <ul>
+          <li>
+            Tony Yuan ·
+            <a href="mailto:mycloud2015@126.com">mycloud2015@126.com</a>
+          </li>
+          <li>
+            Jingsong Yang ·
+            <a href="mailto:yjs@tanzu.eu.org">yjs@tanzu.eu.org</a>
+          </li>
+          <li>
+            Wei Zhou ·
+            <a href="mailto:zhouwei008@gmail.com">zhouwei008@gmail.com</a>
+          </li>
+        </ul>
+        <div class="ap-support">
+          <p class="ap-support-lead" data-i18n="donateLead">
+            Find this useful? Support the project — no ads, no tracking, just tools kept clean and
+            content-focused. Your donation helps ship new tools and keep it that way.
+          </p>
+          <a
+            class="ap-donate"
+            id="donatePaypal"
+            href="https://www.paypal.com/ncp/payment/VL35WTGKRJVAN"
+            target="_blank"
+            rel="noopener"
+            data-i18n="donateBtn"
+          >
+            💚 Donate via PayPal →
+          </a>
+          <div class="ap-donate-wx" id="donateWechat" hidden>
+            <img src="donate-wechat.jpg" alt="微信赞赏码" width="180" height="180" />
+          </div>
+        </div>
+        <p class="ap-note" data-i18n="aboutNote">
+          License: Apache-2.0 · local UI-text replacement only, not affiliated with VMware/Broadcom.
+        </p>
+        <div class="ap-skill">
+          <p class="ap-skill-lead" data-i18n="aboutSkill">
+            Managing the vCenter behind these pages? Meet VMware AIOps — operate vCenter / ESXi in plain
+            language with any LLM, cloud or local.
+          </p>
+          <p class="ap-skill-links">
+            <a
+              href="https://github.com/zw008/VMware-AIops"
+              target="_blank"
+              rel="noopener"
+              data-i18n="aboutSkillLink"
+            >
+              VMware AIOps on GitHub →
+            </a>
+            <a href="#" id="openSkills" data-i18n="aboutSkillMore">All VMware skills &amp; install →</a>
+          </p>
+          <p class="ap-skill-lead" data-i18n="aboutOt">
+            Running OT / industrial control? Industrial AIOps brings the same LLM-driven operations to ICS /
+            SCADA.
+          </p>
+          <p class="ap-skill-links">
+            <a
+              href="https://github.com/industrial-aiops/industrial-aiops"
+              target="_blank"
+              rel="noopener"
+              data-i18n="aboutOtLink"
+            >
+              Industrial AIOps on GitHub →
+            </a>
+          </p>
+        </div>
       </div>
-    </div>
-    <p class="ap-note" data-i18n="aboutNote">License: Apache-2.0 · local UI-text replacement only, not affiliated with VMware/Broadcom.</p>
-    <div class="ap-skill">
-      <p class="ap-skill-lead" data-i18n="aboutSkill">Managing the vCenter behind these pages? Meet VMware AIOps — operate vCenter / ESXi in plain language with any LLM, cloud or local.</p>
-      <p class="ap-skill-links">
-        <a href="https://github.com/zw008/VMware-AIops" target="_blank" rel="noopener" data-i18n="aboutSkillLink">VMware AIOps on GitHub →</a>
-        <a href="#" id="openSkills" data-i18n="aboutSkillMore">All VMware skills &amp; install →</a>
-      </p>
-      <p class="ap-skill-lead" data-i18n="aboutOt">Running OT / industrial control? Industrial AIOps brings the same LLM-driven operations to ICS / SCADA.</p>
-      <p class="ap-skill-links">
-        <a href="https://github.com/industrial-aiops/industrial-aiops" target="_blank" rel="noopener" data-i18n="aboutOtLink">Industrial AIOps on GitHub →</a>
-      </p>
-    </div>
-  </div>
 
-  <dialog id="exportDialog" aria-labelledby="exportTitle">
-    <h2 id="exportTitle" data-i18n="exportPreview">Preview export</h2>
-    <p data-i18n="exportReview">Review before sharing.</p>
-    <textarea id="exportPreview" rows="12" readonly aria-label="JSON"></textarea>
-    <div class="btn-grid"><button id="downloadJson" data-i18n="downloadJson">Download JSON</button><button id="cancelExport" data-i18n="cancelExport">Cancel</button></div>
-  </dialog>
-  <script src="../content/lib.js"></script>
-  <script src="i18n.js"></script>
-  <script src="updates.js"></script>
-  <script src="popup.js"></script>
-</body>
+      <p id="status" role="status"></p>
+    </main>
+    <footer>
+      <button id="reports" class="plain">
+        <svg
+          class="ic book"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14" />
+        </svg>
+        <span data-i18n="reportsLink"></span>
+        <svg
+          class="ic external"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7m0-7L10 14" />
+        </svg>
+      </button>
+      <button id="about" class="plain">
+        <svg
+          class="ic info"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM11 11h1v5h1m-1-9v.5" />
+        </svg>
+        <span data-i18n="navAbout"></span>
+      </button>
+    </footer>
+    <dialog id="exportDialog" aria-labelledby="exportTitle">
+      <h2 id="exportTitle" data-i18n="exportPreview"></h2>
+      <p class="note" data-i18n="exportReview"></p>
+      <textarea id="exportPreview" rows="10" readonly aria-label="JSON"></textarea>
+      <div class="actions">
+        <button id="downloadJson" type="button" class="primary">
+          <svg
+            class="ic download"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+          </svg>
+          <span data-i18n="downloadJson"></span>
+        </button>
+        <button class="secondary" id="cancelExport" data-i18n="cancelExport"></button>
+      </div>
+    </dialog>
+    <dialog id="confirmClear">
+      <h2 data-i18n="clearConfirm"></h2>
+      <div class="actions">
+        <button class="delete" id="doClear" data-i18n="clear"></button>
+        <button class="secondary" id="cancelClear" data-i18n="cancelExport"></button>
+      </div>
+    </dialog>
+    <script src="../content/lib.js"></script>
+    <script src="i18n.js"></script>
+    <script src="updates.js"></script>
+    <script src="popup.js"></script>
+  </body>
 </html>

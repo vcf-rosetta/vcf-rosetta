@@ -1,4 +1,4 @@
-# Chrome Web Store listing — 3.4.53
+# Chrome Web Store listing — 3.4.54
 
 ## Name
 VCF 9 UI Translator
@@ -25,7 +25,7 @@ Translate displayed VMware / VCF console interface text locally into the user's 
 ## Permission justifications
 - **storage** stores preferences in Chrome sync storage, and verified dictionary caches, update status and optional collected terms locally. Chrome may sync preferences through the user's Google account.
 - **unlimitedStorage** accommodates five cached dictionaries and bounded optional feedback without evicting a verified fallback dictionary.
-- **activeTab** reads the active tab URL for explicit site controls and reloads the console after a language or site setting change. It does not record a browsing history log.
+- **activeTab** reads the active tab URL when you add or remove a site. Site and language changes apply in place. The extension does not log browsing history.
 - **Content-script matches (`https://*/*`)** support consoles on arbitrary customer-owned internal hostnames. The script checks page title and UI markers before loading a dictionary or translating. A generic `/ui` path or Clarity framework alone does not activate it. Users can explicitly add consoles that detection misses. Detection itself reads limited page markers.
 - **CDN host permissions** allow only the three configured jsDelivr endpoints for signed catalog and dictionary JSON downloads. No remote executable code is downloaded.
 

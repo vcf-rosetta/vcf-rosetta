@@ -28,6 +28,7 @@ jobs:
           node --check browser-extension/popup/popup.js
           node --check browser-extension/popup/i18n.js
           node --check browser-extension/options/options.js
+          node --check browser-extension/reports/report.js
           node --check browser-extension/shared/dictionary.js
           node --check browser-extension/background/worker.js
           node --check browser-extension/popup/updates.js
@@ -51,8 +52,6 @@ jobs:
       - name: Install Chromium
         working-directory: browser-extension/tests
         run: npx playwright install --with-deps chromium
-      - name: Real browser integration
-        run: node browser-extension/tests/browser.mjs
       - name: Pack dry-run (store zip)
         run: node browser-extension/scripts/pack-store.mjs
       - name: Pack dry-run (offline zip)
@@ -68,3 +67,7 @@ jobs:
 
       - name: Verify all package contents
         run: node browser-extension/scripts/verify-release.mjs --archives
+      - name: Test both packaged extensions in isolated Chromium profiles
+        run: |
+          node browser-extension/tests/browser.mjs --archive
+          node browser-extension/tests/browser-store.mjs

@@ -1,5 +1,5 @@
 {
-  "_note": "实采回流(vc.knight.com 2026-06,vc-missing-1226.json,采集器去长度上限后首采,长描述完整回流)。覆盖:Supervisor/命名空间向导、虚拟机自定义规范向导、DirectPath、锁定模式/加密模式、保护与恢复、主机映像生命周期、迁移网络向导、CEIP 等 H5 长描述与标签。Supervisor 依词库主流(87/120)保留英文。剔除运行时数据(会话/空闲/容量明细/UA/版本号/事件日志)与产品专名。审定遵循 plugin/i18n/README.md 红线。",
+  "_note": "实采回流(2026-06,vc-missing-1226.json,采集器去长度上限后首采,长描述完整回流)。覆盖:Supervisor/命名空间向导、虚拟机自定义规范向导、DirectPath、锁定模式/加密模式、保护与恢复、主机映像生命周期、迁移网络向导、CEIP 等 H5 长描述与标签。Supervisor 依词库主流(87/120)保留英文。剔除运行时数据(会话/空闲/容量明细/UA/版本号/事件日志)与产品专名。审定遵循 plugin/i18n/README.md 红线。",
   "Access Type": "访问类型",
   "Activate a Supervisor": "激活 Supervisor",
   "Active Guest Memory": "活动的来宾内存",

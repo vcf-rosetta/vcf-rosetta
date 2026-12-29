@@ -1,5 +1,5 @@
 {
-  "_note": "实采回流(vc.knight.com 2026-06,截图)。H5 客户端长描述/标签:vSAN 服务页(Data Reduction and Encryption)、选择创建类型对话框(将模板转换为虚拟机描述)。这些串长度此前超过采集器 120 字符上限,从未被采集;本次连同上限上调一并补译。",
+  "_note": "实采回流(2026-06,截图)。H5 客户端长描述/标签:vSAN 服务页(Data Reduction and Encryption)、选择创建类型对话框(将模板转换为虚拟机描述)。这些串长度此前超过采集器 120 字符上限,从未被采集;本次连同上限上调一并补译。",
 
   "Data Reduction and Encryption": "数据缩减和加密",
   "Data reduction": "数据缩减",

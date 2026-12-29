@@ -13,6 +13,19 @@ test('malformed URLs return 400 and a following valid request still works', asyn
   assert.equal((await request(handler, '/plugin.json')).status, 200);
   assert.equal((await request(handler, '/toString')).status, 404);
 });
+test('embedding is same-origin by default and limited to explicit HTTPS origins', async () => {
+  const read = async () => Buffer.from('ok');
+  const local = createHandler('/unused', { read });
+  const response = await request(local, '/', { method: 'HEAD' });
+  assert.equal(response.headers['content-security-policy'], "frame-ancestors 'self'");
+  assert.equal(response.headers.vary, 'Origin');
+  assert.equal(response.body, undefined);
+  const configured = createHandler('/unused', { read, origins: ['https://vc.example.com:8443'] });
+  assert.equal((await request(configured, '/')).headers['content-security-policy'], "frame-ancestors 'self' https://vc.example.com:8443");
+  for (const origin of ['https://*.example.com', 'http://example.com', 'https://vc.example.com/path']) {
+    assert.throws(() => createHandler('/unused', { origins: [origin] }));
+  }
+});
 test('R1 method, origin and error handling preserve availability without path disclosure', async () => {
   const handler = createHandler('/secret/absolute/path', { origins: ['https://vc.example.com'], read: async () => { throw new Error('secret filesystem path'); } });
   assert.equal((await request(handler, '/', { headers: { origin: 'https://other.invalid' } })).status, 403);
