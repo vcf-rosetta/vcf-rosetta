@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_extName__",
-  "version": "3.4.50",
+  "version": "3.4.53",
   "description": "__MSG_extDesc__",
   "permissions": [
     "storage",
@@ -41,6 +41,7 @@
       ],
       "js": [
         "content/lib.js",
+        "shared/dictionary.js",
         "content/translator.js"
       ],
       "all_frames": true,
@@ -55,12 +56,16 @@
     {
       "resources": [
         "dict.*.json",
-        "langs.json"
+        "langs.json",
+        "trusted-keys.json"
       ],
       "matches": [
         "https://*/*"
       ],
       "use_dynamic_url": true
     }
-  ]
+  ],
+  "background": {
+    "service_worker": "background/worker.js"
+  }
 }

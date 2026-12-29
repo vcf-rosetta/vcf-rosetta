@@ -163,3 +163,14 @@ cmp /tmp/vcf-rosetta-offline.zip browser-extension/dist/vcf-rosetta-offline.zip
 - 只翻译**词库里有的**字符串;界面新词需补进 `plugin/i18n`(官方语言包未覆盖的 H5 对话框/Aria Ops 新界面长描述,靠采集回流 + 人工补)。
 - 动态拼接 / 变量插值文本(部分由 `translator.js` 的受控模式 PHRASES 兜底,如容量明细、会话/空闲时长、计数行)、闭合 shadow DOM、canvas/图片内文字 —— 不翻译。
   > 跨源 iframe 已由 `all_frames: true` 覆盖(见上「工作原理」),不再是边界。
+
+
+## 3.4.51 维护更新
+
+程序版本与词典版本独立显示。本版增加五种语言的 HyperArmor 安全动作上下文翻译、
+签名词典目录、完整下载校验和失败回退、后台更新、精确站点匹配、集中采集和导出预览。
+普通离线翻译不联网；主动更新词典会联网。设置可能经 Chrome 同步，采集文件仅在本机生成，
+分享前仍需检查敏感信息。详见 [隐私政策](store/PRIVACY.md)。
+
+发布前需签署目录并校验安装包，操作与密钥备份流程见 [发布说明](../docs/RELEASING.md)。
+新增签名私钥位于维护机的用户配置目录，不会进入 Git 或安装包。

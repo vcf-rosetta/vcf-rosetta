@@ -192,3 +192,34 @@ test('applyPhrases: 缺语言条目退英文原串,绝不跨语言污染', () =>
 test('applyPhrases: 未命中任何模式返回原串', () => {
   assert.equal(L.applyPhrases('Some arbitrary label', 'zh-CN'), 'Some arbitrary label');
 });
+
+test('allowlist normalizes hosts and never uses substring matching', () => {
+  assert.equal(L.hostMatches('10.0.0.1.example.invalid', ['10.0.0.1']), false);
+  assert.equal(L.hostMatches('evil-vc.example.com', ['vc.example.com']), false);
+  assert.equal(L.hostMatches('sub.vc.example.com', ['vc.example.com']), false);
+  assert.equal(L.hostMatches('VC.EXAMPLE.COM.', ['https://vc.example.com']), true);
+  assert.equal(L.hostMatches('[::1]', ['[::1]']), true);
+  assert.equal(L.normalizeHost('https://user:pass@vc.example.com'), '');
+  assert.equal(L.normalizeHost('https://vc.example.com/ui'), '');
+});
+test('console recognition requires product and UI evidence', () => {
+  const doc = (title, selector = '') => ({ title, querySelector: query => query.split(',').some(q => q.trim() === selector) ? {} : null });
+  assert.equal(L.isConsole(doc('News about vCenter'), { pathname: '/ui' }), false);
+  assert.equal(L.isConsole(doc('Unrelated', 'clr-main-container'), { pathname: '/' }), false);
+  assert.equal(L.isConsole(doc('HyperArmor', '#root'), { pathname: '/' }), true);
+  assert.equal(L.isConsole(doc('VMware vSphere Client'), { pathname: '/ui' }), true);
+});
+test('security actions are contextual in all five languages without changing storage terms', () => {
+  for (const [lang, block] of Object.entries({ 'zh-CN': '阻止', 'zh-TW': '封鎖', de: 'Blockieren', it: 'Blocca', ko: '차단' })) {
+    assert.equal(L.contextualTerm('Block', lang, 'hyperarmor'), block);
+    assert.equal(L.contextualTerm('Block', lang, 'vcenter'), undefined);
+    assert.equal(L.contextualTerm('Do not Block', lang, 'hyperarmor'), undefined);
+    assert.equal(L.contextualTerm('Not allowed', lang, 'hyperarmor'), undefined);
+  }
+});
+test('collection masks identifiers and refuses obvious secret assignments', () => {
+  assert.equal(L.redactTerm('Password: abc123'), '');
+  const text = L.redactTerm('Host esxi01.example.com at 10.0.0.1 for user@example.com license 0090740208');
+  assert.equal(text, 'Host <host> at <ip> for <email> license <id>');
+  assert.equal(L.redactTerm('Found 4 virtual machines'), 'Found 4 virtual machines');
+});

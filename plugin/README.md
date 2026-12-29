@@ -102,3 +102,17 @@ sudo systemctl restart vcf-rosetta-plugin           # 重启服务用新包(syst
 | 部署 INCOMPATIBLE | 看 vsphere-ui 日志 `grep -i vcfrosetta …`(manifest 问题) |
 
 详细排障见 [../docs/QUICKSTART-R1.md](../docs/QUICKSTART-R1.md)。
+
+### R1 test-server access controls
+
+The Node R1 server binds to `127.0.0.1` by default. For a vCenter on another
+machine, explicitly select the listening interface and the exact vCenter HTTPS
+origin (comma-separated origins are supported):
+
+```sh
+node plugin/server/serve.mjs --cert ./certs/server.crt --key ./certs/server.key --host 192.0.2.10 --port 8443 --origin https://vcenter.example.com
+```
+
+Only GET and HEAD are served. CORS is granted only to configured origins;
+malformed URLs return 400, and internal errors do not disclose filesystem paths.
+The R1 server remains a test component and is not part of the browser extension.

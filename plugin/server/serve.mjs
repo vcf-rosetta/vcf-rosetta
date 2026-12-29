@@ -14,7 +14,8 @@
 import https from "node:https";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { dirname, join, normalize } from "node:path";
+import { dirname, join } from "node:path";
+import { createHandler } from "./handler.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PLUGIN_ROOT = join(__dirname, "..");
@@ -33,47 +34,14 @@ if (!certPath || !keyPath) {
   process.exit(1);
 }
 
-// Map request paths to files. Manifest is exposed at /plugin.json.
-const ROUTES = {
-  // vSphere 9.x downloads the plug-in as a .zip package (client.url -> plugin.zip),
-  // not a bare plugin.json. Build it with scripts/build-zip.sh first.
-  "/plugin.zip": { file: join(PLUGIN_ROOT, "dist", "plugin.zip"), type: "application/zip" },
-  "/plugin.json": { file: join(PLUGIN_ROOT, "manifest", "plugin.json"), type: "application/json" },
-  "/": { file: join(PLUGIN_ROOT, "ui", "index.html"), type: "text/html; charset=utf-8" },
-  "/index.html": { file: join(PLUGIN_ROOT, "ui", "index.html"), type: "text/html; charset=utf-8" },
-  "/locale-probe.js": { file: join(PLUGIN_ROOT, "ui", "locale-probe.js"), type: "application/javascript; charset=utf-8" },
-};
-
+const host = arg("host", "127.0.0.1");
+const origins = arg("origin", "").split(",").filter(Boolean);
+const handler = createHandler(PLUGIN_ROOT, { origins });
 const [cert, key] = await Promise.all([readFile(certPath), readFile(keyPath)]);
-
-https
-  .createServer({ cert, key }, async (req, res) => {
-    const path = normalize(decodeURIComponent(new URL(req.url, "https://x").pathname));
-    const peer = req.socket.remoteAddress;
-    const ts = new Date().toISOString();
-    const route = ROUTES[path];
-    if (!route) {
-      console.log(`[${ts}] ${peer} ${req.method} ${path} -> 404`);
-      res.writeHead(404, { "content-type": "text/plain" });
-      res.end("404");
-      return;
-    }
-    console.log(`[${ts}] ${peer} ${req.method} ${path} -> 200`);
-    try {
-      const body = await readFile(route.file);
-      // CORS + framing: vSphere Client loads plug-in UI inside its own frame.
-      res.writeHead(200, {
-        "content-type": route.type,
-        "access-control-allow-origin": "*",
-      });
-      res.end(body);
-    } catch (err) {
-      res.writeHead(500, { "content-type": "text/plain" });
-      res.end("500: " + err.message);
-    }
-  })
-  .listen(port, () => {
-    console.log(`R1 plug-in server on https://0.0.0.0:${port}`);
-    console.log(`  manifest:  https://<this-host-fqdn>:${port}/plugin.json`);
-    console.log(`  use that URL as -pluginUrl when registering (see scripts/register.sh)`);
-  });
+const server = https.createServer({ cert, key }, handler);
+server.requestTimeout = 15000;
+server.headersTimeout = 10000;
+server.listen(port, host, () => {
+  console.log(`R1 testing server on https://${host}:${port}`);
+  console.log("Remote access requires --host <interface>; cross-origin access requires --origin https://<vcenter-host>.");
+});

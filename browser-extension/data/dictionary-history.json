@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "releases": [
+    {
+      "version": "3.4.48",
+      "components": [
+        "aria-ops",
+        "nsx"
+      ],
+      "summary": {
+        "en": "Expanded administration, certificate, audit, dashboard and settings coverage. Dictionaries use mixed official, curated and draft sources.",
+        "zh-CN": "扩展管理、证书、审计、仪表板及设置页面的覆盖。词典混合官方、整理和草稿来源。",
+        "zh-TW": "擴充管理、憑證、稽核、儀表板與設定頁面。詞典混合官方、整理與草稿來源。",
+        "de": "Mehr Abdeckung für Verwaltung, Zertifikate, Audit, Dashboards und Einstellungen; gemischte offizielle, kuratierte und Entwurfsquellen.",
+        "it": "Copertura ampliata per amministrazione, certificati, audit, dashboard e impostazioni; fonti ufficiali, curate e bozze.",
+        "ko": "관리, 인증서, 감사, 대시보드 및 설정 화면의 번역 범위 확장. 공식 자료, 정리된 용어 및 초안이 혼합되어 있습니다."
+      }
+    }
+  ]
+}

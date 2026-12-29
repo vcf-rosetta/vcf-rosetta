@@ -138,3 +138,9 @@ hr { border: none; border-top: 1px solid #e3e8ec; margin: 10px 0 8px; }
 .update-actions .dict-update-row #dictInfo { flex: 1; min-width: 0; }
 .dict-update-row button { flex: 0 0 135px; }
 .hint:empty { display: none; }
+
+#exportDialog { box-sizing: border-box; width: 96%; max-height: 95vh; border: 1px solid #7b8c9b; border-radius: 7px; padding: 10px; }
+#exportDialog::backdrop { background: #172b4d88; }
+#exportDialog p { font-size: 12px; line-height: 1.5; }
+#exportPreview { width: 100%; box-sizing: border-box; font: 11px monospace; color: #172b4d; background: #f5f7fa; }
+.meta { color: #52616d; }

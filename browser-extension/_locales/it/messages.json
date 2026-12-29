@@ -6,6 +6,6 @@
     "message": "VCF 9 UI Translator — traduce in tempo reale la console vCenter / VCF"
   },
   "extDesc": {
-    "message": "Traduci VCF 9.x, vCenter, ESX, Operations, Automation, NSX e HyperArmor nel browser."
+    "message": "Traduce l’interfaccia di VMware Cloud Foundation nella lingua scelta, direttamente nel browser."
   }
 }

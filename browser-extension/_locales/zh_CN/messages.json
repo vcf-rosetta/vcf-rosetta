@@ -6,6 +6,6 @@
     "message": "VCF 9 UI Translator — 实时翻译 vCenter / VCF 控制台界面"
   },
   "extDesc": {
-    "message": "在浏览器中翻译 VCF 9.x、vCenter、ESX、Operations、Automation、NSX 和 HyperArmor 控制台界面。"
+    "message": "在浏览器本地将 VMware Cloud Foundation 控制台界面翻译为你选择的语言。"
   }
 }

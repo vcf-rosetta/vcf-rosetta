@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "evidence": "Previous user-reported VCF 9.1.2 validation, not an exhaustive test of this program release. Synthetic browser tests are separate.",
+  "rows": [
+    {
+      "component": "vcenter",
+      "consoleVersion": "9.1.2",
+      "language": "zh-CN",
+      "status": "field-partial",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "vcenter",
+      "consoleVersion": "9.1.2",
+      "language": "zh-TW",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "vcenter",
+      "consoleVersion": "9.1.2",
+      "language": "de",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "vcenter",
+      "consoleVersion": "9.1.2",
+      "language": "it",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "vcenter",
+      "consoleVersion": "9.1.2",
+      "language": "ko",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "hyperarmor",
+      "consoleVersion": "9.1.2",
+      "language": "zh-CN",
+      "status": "field-partial",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "hyperarmor",
+      "consoleVersion": "9.1.2",
+      "language": "zh-TW",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "hyperarmor",
+      "consoleVersion": "9.1.2",
+      "language": "de",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "hyperarmor",
+      "consoleVersion": "9.1.2",
+      "language": "it",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "hyperarmor",
+      "consoleVersion": "9.1.2",
+      "language": "ko",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-ops",
+      "consoleVersion": "9.1.2",
+      "language": "zh-CN",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-ops",
+      "consoleVersion": "9.1.2",
+      "language": "zh-TW",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-ops",
+      "consoleVersion": "9.1.2",
+      "language": "de",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-ops",
+      "consoleVersion": "9.1.2",
+      "language": "it",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-ops",
+      "consoleVersion": "9.1.2",
+      "language": "ko",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "nsx",
+      "consoleVersion": "9.1.2",
+      "language": "zh-CN",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "nsx",
+      "consoleVersion": "9.1.2",
+      "language": "zh-TW",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "nsx",
+      "consoleVersion": "9.1.2",
+      "language": "de",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "nsx",
+      "consoleVersion": "9.1.2",
+      "language": "it",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "nsx",
+      "consoleVersion": "9.1.2",
+      "language": "ko",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-automation",
+      "consoleVersion": "9.1.2",
+      "language": "zh-CN",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-automation",
+      "consoleVersion": "9.1.2",
+      "language": "zh-TW",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-automation",
+      "consoleVersion": "9.1.2",
+      "language": "de",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-automation",
+      "consoleVersion": "9.1.2",
+      "language": "it",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "aria-automation",
+      "consoleVersion": "9.1.2",
+      "language": "ko",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "sddc",
+      "consoleVersion": "9.1.2",
+      "language": "zh-CN",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "sddc",
+      "consoleVersion": "9.1.2",
+      "language": "zh-TW",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "sddc",
+      "consoleVersion": "9.1.2",
+      "language": "de",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "sddc",
+      "consoleVersion": "9.1.2",
+      "language": "it",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "sddc",
+      "consoleVersion": "9.1.2",
+      "language": "ko",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "log",
+      "consoleVersion": "9.1.2",
+      "language": "zh-CN",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "log",
+      "consoleVersion": "9.1.2",
+      "language": "zh-TW",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "log",
+      "consoleVersion": "9.1.2",
+      "language": "de",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "log",
+      "consoleVersion": "9.1.2",
+      "language": "it",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    },
+    {
+      "component": "log",
+      "consoleVersion": "9.1.2",
+      "language": "ko",
+      "status": "pending",
+      "programUnderFieldTest": "earlier releases"
+    }
+  ]
+}

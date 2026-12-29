@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "defaultReview": "unknown",
+  "terms": [
+    {
+      "term": "Block",
+      "component": "hyperarmor",
+      "priority": "critical",
+      "source": "context-override",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    },
+    {
+      "term": "Allow",
+      "component": "hyperarmor",
+      "priority": "critical",
+      "source": "context-override",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    },
+    {
+      "term": "Audit",
+      "component": "hyperarmor",
+      "priority": "critical",
+      "source": "context-override",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    },
+    {
+      "term": "Enforce",
+      "component": "hyperarmor",
+      "priority": "critical",
+      "source": "context-override",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    },
+    {
+      "term": "Monitor",
+      "component": "hyperarmor",
+      "priority": "critical",
+      "source": "context-override",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    },
+    {
+      "term": "Delete",
+      "component": "all",
+      "priority": "critical",
+      "source": "mixed-dictionary",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    },
+    {
+      "term": "Permissions",
+      "component": "all",
+      "priority": "critical",
+      "source": "mixed-dictionary",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    },
+    {
+      "term": "Certificate",
+      "component": "all",
+      "priority": "critical",
+      "source": "mixed-dictionary",
+      "review": "pending",
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "it",
+        "ko"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "vcf-rosetta-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test:browser": "node browser.mjs" },
+  "devDependencies": { "playwright": "1.61.0" }
+}

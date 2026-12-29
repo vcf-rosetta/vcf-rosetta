@@ -23,6 +23,52 @@
     return n > 0 ? out : null;
   }
 
+  function normalizeHost(value) {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    try {
+      const url = new URL(value.includes('://') ? value.trim() : 'https://' + value.trim());
+      if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) return '';
+      return url.hostname.toLowerCase().replace(/\.$/, '');
+    } catch (_) { return ''; }
+  }
+  function hostMatches(host, entries) {
+    const normalized = normalizeHost(host);
+    return !!normalized && Array.isArray(entries) && entries.some(entry => normalizeHost(entry) === normalized);
+  }
+  function isConsole(doc, loc) {
+    if (doc.querySelector('vsphere-client')) return true;
+    const title = (doc.title || '').trim();
+    const product = /^(?:(?:VMware|Broadcom)\s+)?(?:vSphere(?:\s+Client)?|vCenter(?:\s+Server)?|SDDC Manager|(?:VMware )?Cloud Foundation(?: Operations)?|(?:Aria|VCF|vRealize) Operations(?: for (?:Logs|Networks))?|Log Insight|vRealize Log Insight|(?:Aria|vRealize) Automation|NSX(?:-T)?(?: Manager)?|Hyper\s*Armor(?: Management Console)?)(?:\s*[-|–:].*)?$/i;
+    const shell = !!doc.querySelector('clr-header, .clr-app-container, clr-main-container, #root, #app, app-root');
+    return product.test(title) && (shell || /^\/(?:ui|login|nsx|operations)(?:\/|$)/.test(loc.pathname));
+  }
+  // Apply security terminology only inside HyperArmor; storage Block keeps its meaning.
+  const SECURITY_TERMS = {
+    Block: { 'zh-CN': '阻止', 'zh-TW': '封鎖', de: 'Blockieren', it: 'Blocca', ko: '차단' },
+    Allow: { 'zh-CN': '允许', 'zh-TW': '允許', de: 'Zulassen', it: 'Consenti', ko: '허용' },
+    Audit: { 'zh-CN': '审计', 'zh-TW': '稽核', de: 'Überprüfen', it: 'Controlla', ko: '감사' },
+    Enforce: { 'zh-CN': '强制执行', 'zh-TW': '強制執行', de: 'Erzwingen', it: 'Applica', ko: '적용' },
+    Monitor: { 'zh-CN': '监控', 'zh-TW': '監控', de: 'Überwachen', it: 'Monitora', ko: '모니터링' },
+  };
+  function contextualTerm(text, lang, tool) {
+    if (tool !== 'hyperarmor') return undefined;
+    const term = Object.keys(SECURITY_TERMS).find(key => key.toLowerCase() === text.toLowerCase());
+    return term ? SECURITY_TERMS[term][lang] : undefined;
+  }
+  // Best-effort minimization, not a guarantee that arbitrary page text has no sensitive data.
+  function redactTerm(text) {
+    if (typeof text !== 'string' || text.length > 4096) return '';
+    if (/\b(?:password|secret|token|api[- ]?key)\s*[:=]\s*\S+/i.test(text)) return '';
+    return text
+      .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi, '<email>')
+      .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '<id>')
+      .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '<ip>')
+      .replace(/\b(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]{1,}\b/gi, '<host>')
+      .replace(/\b[\w.-]+\\[\w.@-]+\b/g, '<account>')
+      .replace(/\b[0-9a-f]{2}(?::[0-9a-f]{2}){5}\b/gi, '<mac>')
+      .replace(/\b\d{8,}\b/g, '<id>');
+  }
+
   // ── 归一化二级索引 ─────────────────────────────────────────
   // 词典键与页面文本常只差大小写 / 尾部 ":"、"…"、"..."(不同版本控制台的措辞漂移,
   // 如 9.0.x 与 9.1 同一标签一个带冒号一个不带)。精确匹配 miss 后按归一化形式再查一次,
@@ -363,6 +409,7 @@
   }
 
   return {
+    normalizeHost, hostMatches, isConsole, contextualTerm, redactTerm,
     TAIL_RE: TAIL_RE,
     normTerm: normTerm,
     sanitizeDict: sanitizeDict,

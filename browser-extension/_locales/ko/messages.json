@@ -6,6 +6,6 @@
     "message": "VCF 9 UI Translator — vCenter / VCF 콘솔 UI를 실시간 번역"
   },
   "extDesc": {
-    "message": "브라우저에서 VCF 9.x, vCenter, ESX, Operations, Automation, NSX 및 HyperArmor 콘솔을 번역합니다."
+    "message": "브라우저에서 VMware Cloud Foundation 콘솔의 화면 문구를 선택한 언어로 번역합니다."
   }
 }

@@ -8,7 +8,7 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <h1 data-i18n="optTitle">VMware Skill Family for LLMs</h1>
+      <h1 data-i18n="settingsTitle">VCF 9 UI Translator settings</h1>
       <select class="uilang" id="uilang" title="Interface language">
         <option value="en">EN</option>
         <option value="zh-CN">简中</option>
@@ -19,6 +19,7 @@
       </select>
     </header>
 
+    <p><a href="../reports/report.html" data-i18n="reportsTitle">Coverage, terminology and dictionary history</a></p>
     <section class="updates" aria-label="Updates">
       <h2><span data-i18n="updatesTitle">Updates</span> <small id="extensionVersion"></small></h2>
       <p data-i18n="updatesHelp">Chrome updates the store version automatically. For GitHub packages, download, replace the original folder and reload the extension.</p>
@@ -26,7 +27,8 @@
         <button id="checkProgramUpdate" data-i18n="checkProgramUpdate">Check program update</button>
         <button id="updateDictionary" data-update-action data-i18n="updateDictionary">Update selected dictionary</button>
       </div>
-      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/tag/v3.4.50" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
+      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
+      <p id="dictionaryNotes" class="meta"></p>
       <p id="updateStatus" role="status" aria-live="polite"></p>
     </section>
 

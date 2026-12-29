@@ -32,11 +32,13 @@ function applyUi() {
 // 当前页词典信息(语言·版本·条数·来源),供测试机确认「在用哪版词典」
 let lastDictInfo = null;
 function srcLabel(from) {
-  return from === 'imported' ? t(ui, 'srcImported') : from === 'bundled' ? t(ui, 'srcBundled') : from === 'cache' ? t(ui, 'srcCache') : from === 'cdn' ? t(ui, 'srcCdn') : '—';
+  return from === 'bundled' ? t(ui, 'srcBundled') : from === 'cache' ? t(ui, 'srcCache') : from === 'cdn' ? t(ui, 'srcCdn') : '—';
 }
 const OFFLINE_PACK_URL = 'https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip';
 function showDict(info) {
   lastDictInfo = info;
+  const original = document.getElementById('originalMode');
+  if (original) { original.disabled = !info?.count || langEl.value === 'en'; original.textContent = t(ui, info?.originalMode ? 'resumeTranslation' : 'showOriginal'); }
   const el = document.getElementById('dictInfo');
   if (!el) return;
   // 词典彻底取不到(所有 CDN 不可达且无缓存):明确告知 + 给出离线包出路,不再静默显示"—"
@@ -51,7 +53,8 @@ function showDict(info) {
     el.append(a);
     return;
   }
-  if (!info || !info.lang || info.lang === 'en' || !info.count) { el.textContent = t(ui, 'dictNone'); return; }
+  if (langEl.value === 'en') { el.textContent = t(ui, 'dictOff'); return; }
+  if (!info || !info.lang || info.lang === 'en' || !info.count) { el.textContent = t(ui, 'dictNotConsole'); return; }
   el.textContent = `${info.lang} v${info.version || '?'} · ${info.count} ${t(ui, 'dictTerms')} · ${srcLabel(info.from)}`;
 }
 function queryDict() {
@@ -134,14 +137,15 @@ async function activeTab() {
 
 async function currentHostname() {
   const tab = await activeTab();
-  try { return tab && tab.url ? new URL(tab.url).hostname : ''; } catch (e) { return ''; }
+  try { return tab && tab.url && new URL(tab.url).protocol === 'https:' ? new URL(tab.url).hostname : ''; } catch (e) { return ''; }
 }
 
 // ➕ 添加当前站点并启用:把当前页 IP/域名加入强制启用列表(不可变:新数组)
 document.getElementById('addCurrent').addEventListener('click', async () => {
   const host = await currentHostname();
   if (!host || /^(chrome|edge|about)/.test(host)) { statusEl.textContent = t(ui, 'notTranslatable'); return; }
-  const list = hostsEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+  const list = parseHosts();
+  if (!list) return;
   if (list.includes(host)) { statusEl.textContent = t(ui, 'already', host); return; }
   const next = [...list, host];
   hostsEl.value = next.join('\n');
@@ -149,14 +153,15 @@ document.getElementById('addCurrent').addEventListener('click', async () => {
   const tab = await activeTab();
   if (tab && tab.id != null) chrome.tabs.reload(tab.id);   // 重载让内容脚本在此站点激活
   // 若翻译语言仍为「英文原文/不翻译」,加站点也不会翻 —— 明确引导用户先选语言
-  statusEl.textContent = '';
+  statusEl.textContent = t(ui, 'siteSaved');
 });
 
 // ➖ 移除当前站点:从强制启用列表删除当前页地址(不可变:filter 出新数组)
 document.getElementById('removeCurrent').addEventListener('click', async () => {
   const host = await currentHostname();
   if (!host) { statusEl.textContent = t(ui, 'cantIdentify'); return; }
-  const list = hostsEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+  const list = parseHosts();
+  if (!list) return;
   if (!list.includes(host)) { statusEl.textContent = t(ui, 'notInList', host); return; }
   const next = list.filter(h => h !== host);
   hostsEl.value = next.join('\n');
@@ -186,9 +191,8 @@ if (openSkillsEl) {
 langEl.addEventListener('change', async () => {
   await chrome.storage.sync.set({ lang: langEl.value });
   refreshOffHint();
-  const tab = await activeTab();
-  if (tab && tab.id != null) chrome.tabs.reload(tab.id);
-  statusEl.textContent = t(ui, 'switched');
+  queryDict();
+  statusEl.textContent = t(ui, 'languageApplied');
 });
 
 // 采集开关:即时生效
@@ -201,36 +205,57 @@ collectEl.addEventListener('change', async () => {
   statusEl.textContent = collectEl.checked ? t(ui, 'collectOn') : t(ui, 'collectOff');
 });
 
-// 导出未翻译词条
+// Export only to a local file, with a review step and no host/title metadata.
+let exportPayload = null;
+const exportDialog = document.getElementById('exportDialog');
 document.getElementById('dump').addEventListener('click', async () => {
-  const tab = await activeTab();
-  if (tab && tab.id != null) {
-    chrome.tabs.sendMessage(tab.id, { type: 'VC_DUMP' }, resp => {
-      if (chrome.runtime.lastError) { statusEl.textContent = t(ui, 'refreshFirst'); return; }
-      statusEl.textContent = t(ui, 'exported', (resp && resp.count) || 0);
-    });
-  }
+  try {
+    const tab = await activeTab();
+    if (tab?.id != null) await chrome.tabs.sendMessage(tab.id, { type: 'VC_FLUSH_MISSING' }).catch(() => {});
+    exportPayload = await chrome.runtime.sendMessage({ type: 'VC_MISSING_EXPORT' });
+    exportPayload.report = { environmentVersion: document.getElementById('feedbackEnvironment').value, reproduction: globalThis.__vcLib.redactTerm(document.getElementById('feedbackSteps').value) };
+    if (exportPayload.error) throw new Error(exportPayload.error);
+    document.getElementById('exportPreview').value = JSON.stringify(exportPayload, null, 2);
+    exportDialog.showModal();
+  } catch (_) { statusEl.textContent = t(ui, 'updateFailed'); }
 });
-
-// 采集到的未翻译词条【只能本地导出】。此前还有 GitHub Issue / mailto 两条一键回流通道,
-// 但它们会把页面文本放进 URL 发往 github.com,与「页面内容绝不离开设备」的隐私承诺冲突,
-// 已于 3.4.46 移除。用户仍可自行把导出的 JSON 附到 Issue 里。
-
+document.getElementById('cancelExport').addEventListener('click', () => exportDialog.close());
+document.getElementById('downloadJson').addEventListener('click', () => {
+  if (!exportPayload) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'vc-missing-' + exportPayload.total + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  exportDialog.close(); statusEl.textContent = t(ui, 'exported', exportPayload.total);
+});
 document.getElementById('clear').addEventListener('click', async () => {
-  const tab = await activeTab();
-  if (!tab || tab.id == null) { statusEl.textContent = t(ui, 'openVcFirst'); return; }
-  chrome.tabs.sendMessage(tab.id, { type: 'VC_CLEAR_MISSING' }, () => {
-    void chrome.runtime.lastError;
-    statusEl.textContent = t(ui, 'cleared');
-  });
+  try { await chrome.runtime.sendMessage({ type: 'VC_MISSING_CLEAR' }); statusEl.textContent = t(ui, 'cleared'); }
+  catch (_) { statusEl.textContent = t(ui, 'updateFailed'); }
 });
-
-// Editing the site list saves on leaving the field. Add/remove buttons apply immediately.
-hostsEl.addEventListener('change', async () => {
-  const hosts = [...new Set(hostsEl.value.split('\n').map(value => value.trim()).filter(Boolean))];
-  await chrome.storage.sync.set({ enabled: true, hosts });
-  const tab = await activeTab();
-  if (tab && tab.id != null) chrome.tabs.reload(tab.id);
-});
+function parseHosts() {
+  const lines = hostsEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+  const hosts = lines.map(globalThis.__vcLib.normalizeHost);
+  if (hosts.some(host => !host)) { statusEl.textContent = t(ui, 'hostInvalid'); return null; }
+  return [...new Set(hosts)];
+}
+let hostTimer = null;
+async function saveHosts(reload = false) {
+  clearTimeout(hostTimer);
+  const hosts = parseHosts(); if (!hosts) return;
+  try {
+    await chrome.storage.sync.set({ enabled: true, hosts });
+    statusEl.textContent = t(ui, 'siteSaved');
+    if (reload) { const tab = await activeTab(); if (tab?.id != null) chrome.tabs.reload(tab.id); }
+  } catch (_) { statusEl.textContent = t(ui, 'updateFailed'); }
+}
+hostsEl.addEventListener('input', () => { clearTimeout(hostTimer); hostTimer = setTimeout(() => saveHosts(), 600); });
+hostsEl.addEventListener('change', () => saveHosts(true));
 
 window.ROSETTA_UPDATES.mount(() => ui);
+
+document.getElementById('originalMode').addEventListener('click', async () => {
+  const tab = await activeTab(); if (tab?.id == null) return;
+  try { await chrome.tabs.sendMessage(tab.id, { type: 'VC_ORIGINAL_MODE', on: !lastDictInfo?.originalMode }); queryDict(); }
+  catch (_) { statusEl.textContent = t(ui, 'dictNotConsole'); }
+});
+document.getElementById('reports').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('reports/report.html') }));

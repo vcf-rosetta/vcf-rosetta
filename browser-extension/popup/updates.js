@@ -1,105 +1,52 @@
-// Shared update controls for the popup and options page.
+// UI subscribes to the persistent worker job; closing the popup does not cancel downloads.
 (function () {
   'use strict';
-  const CDN_HOSTS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net'];
-  const ROOT = '/gh/vcf-rosetta/vcf-rosetta@';
-  const LANGUAGES = ['zh-CN', 'zh-TW', 'de', 'it', 'ko'];
-  const MAX_BYTES = 20 * 1024 * 1024;
-
-  function validateDictionary(value) {
-    if (!value || Array.isArray(value) || typeof value !== 'object') throw new Error('dictionary');
-    const entries = Object.entries(value);
-    if (!entries.length || entries.length > 150000) throw new Error('dictionary');
-    const result = Object.create(null);
-    const placeholders = /\{\d+\}|%\d*\$?[sd@]/g;
-    for (const [key, text] of entries) {
-      if (!key.trim() || typeof text !== 'string' || !text.trim()) throw new Error('dictionary');
-      if ((key.match(placeholders) || []).sort().join() !== (text.match(placeholders) || []).sort().join()) throw new Error('dictionary');
-      result[key] = text;
-    }
-    return result;
-  }
-
-  function compareVersions(a, b) {
-    const left = a.split('.').map(Number);
-    const right = b.split('.').map(Number);
-    for (let i = 0; i < 3; i++) {
-      if (left[i] !== right[i]) return left[i] > right[i] ? 1 : -1;
-    }
-    return 0;
-  }
-
-  async function fetchBytes(host, ref, name) {
-    const response = await fetch('https://' + host + ROOT + ref + '/' + name, {
-      cache: 'no-store', signal: AbortSignal.timeout(20000), credentials: 'omit',
-    });
-    if (!response.ok || Number(response.headers.get('content-length')) > MAX_BYTES) throw new Error('download');
-    const bytes = await response.arrayBuffer();
-    if (bytes.byteLength > MAX_BYTES) throw new Error('download');
-    return bytes;
-  }
-
-  async function downloadDictionary(lang) {
-    const bundled = await (await fetch(chrome.runtime.getURL('langs.json'))).json();
-    let meta = bundled.languages[lang];
-    for (const host of CDN_HOSTS) {
-      try {
-        const bytes = await fetchBytes(host, 'main', 'browser-extension/langs.json');
-        const candidate = JSON.parse(new TextDecoder().decode(bytes)).languages[lang];
-        if (/^\d+\.\d+\.\d+$/.test(candidate.version) && /^[a-f0-9]{64}$/.test(candidate.sha256) &&
-            compareVersions(candidate.version, meta.version) > 0) meta = candidate;
-      } catch (error) { /* Try the next mirror and retain the packaged catalog. */ }
-    }
-    for (const host of CDN_HOSTS) {
-      try {
-        const bytes = await fetchBytes(host, 'v' + meta.version, 'browser-extension/dict.' + lang + '.json');
-        const digest = await crypto.subtle.digest('SHA-256', bytes);
-        const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-        if (hash !== meta.sha256) throw new Error('hash');
-        return { version: meta.version, data: validateDictionary(JSON.parse(new TextDecoder().decode(bytes))) };
-      } catch (error) { /* Preserve the installed dictionary until a complete download succeeds. */ }
-    }
-    throw new Error('download');
-  }
-
   function mount(getUi) {
-    const version = chrome.runtime.getManifest().version;
-    document.getElementById('extensionVersion').textContent = 'v' + version;
+    document.getElementById('extensionVersion').textContent = 'v' + chrome.runtime.getManifest().version;
     const status = document.getElementById('updateStatus');
+    const button = document.getElementById('updateDictionary');
     const say = key => { status.textContent = window.ROSETTA_I18N.t(getUi(), key); };
-    const buttons = Array.from(document.querySelectorAll('[data-update-action]'));
-    async function language() {
-      const cfg = await chrome.storage.sync.get({ lang: 'en' });
-      if (!LANGUAGES.includes(cfg.lang)) throw new Error('language');
-      return cfg.lang;
+    async function notes(job) {
+      const el = document.getElementById('dictionaryNotes'); if (!el) return;
+      try {
+        const cfg = await chrome.storage.sync.get({ lang: 'en' });
+        const catalog = await (await fetch(chrome.runtime.getURL('langs.json'))).json();
+        const history = await (await fetch(chrome.runtime.getURL('data/dictionary-history.json'))).json();
+        const saved = (await chrome.storage.local.get('dict:' + cfg.lang))['dict:' + cfg.lang];
+        const version = job?.lang === cfg.lang && job.version ? job.version : saved?.version || catalog.languages[cfg.lang]?.version;
+        const release = history.releases.find(r => r.version === version);
+        el.textContent = version ? cfg.lang + ' v' + version + ' — ' + (release ? (release.summary[getUi()] || release.summary.en) : window.ROSETTA_I18N.t(getUi(), 'noHistory')) : '';
+        if (job?.state === 'done') el.textContent += ' ' + window.ROSETTA_I18N.t(getUi(), 'refreshNeeded');
+      } catch (_) { el.textContent = ''; }
     }
-    async function save(lang, record) {
-      await chrome.storage.local.set({ ['dictOverride:' + lang]: { ...record, extensionVersion: version } });
-      say('updateSaved');
+    notes();
+    function show(job) {
+      notes(job);
+      if (!job || job.state === 'idle') return;
+      button.disabled = job.state === 'running';
+      const keys = { running: 'updateWorking', done: 'updateSaved', error: 'updateFailed', fallback: 'updateFallback' };
+      say(keys[job.state] || 'updateFailed');
+      if (job.version) status.textContent += ' (' + job.lang + ' v' + job.version + ')';
     }
-    async function busy(task) {
-      buttons.forEach(button => { button.disabled = true; });
-      say('updateWorking');
-      try { await task(); }
-      catch (error) { say(error.message === 'language' ? 'updateChooseLanguage' : 'updateFailed'); }
-      finally { buttons.forEach(button => { button.disabled = false; }); }
-    }
-    const checkProgram = document.getElementById('checkProgramUpdate');
-    checkProgram.addEventListener('click', () => {
-      checkProgram.disabled = true;
-      say('updateWorking');
-      chrome.runtime.requestUpdateCheck((result) => {
-        checkProgram.disabled = false;
+    chrome.runtime.sendMessage({ type: 'VC_UPDATE_STATUS' }).then(show).catch(() => {});
+    chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.updateJob) show(changes.updateJob.newValue); if (area === 'sync' && (changes.lang || changes.uiLang)) notes(); });
+    button.addEventListener('click', async () => {
+      button.disabled = true; say('updateWorking');
+      try {
+        const result = await chrome.runtime.sendMessage({ type: 'VC_UPDATE_DICT' });
+        if (result.error) { button.disabled = false; say(result.error === 'language' ? 'updateChooseLanguage' : 'updateFailed'); }
+        else show(result);
+      } catch (_) { button.disabled = false; say('updateFailed'); }
+    });
+    const program = document.getElementById('checkProgramUpdate');
+    program.addEventListener('click', () => {
+      program.disabled = true; say('updateWorking');
+      chrome.runtime.requestUpdateCheck(result => {
+        program.disabled = false;
         if (chrome.runtime.lastError) { say('updateManual'); return; }
-        const keys = { update_available: 'updateAvailable', no_update: 'updateCurrent', throttled: 'updateThrottled' };
-        say(keys[result] || 'updateFailed');
+        say(({ update_available: 'updateAvailable', no_update: 'updateCurrent', throttled: 'updateThrottled' })[result] || 'updateFailed');
       });
     });
-    document.getElementById('updateDictionary').addEventListener('click', () => busy(async () => {
-      const lang = await language();
-      await save(lang, await downloadDictionary(lang));
-    }));
-
   }
-  window.ROSETTA_UPDATES = { mount, validateDictionary, compareVersions };
+  window.ROSETTA_UPDATES = { mount };
 })();

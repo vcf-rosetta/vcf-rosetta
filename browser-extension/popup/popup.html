@@ -23,6 +23,7 @@
   </label>
   <p class="offhint" id="offHint" data-i18n="offHint" hidden>Translation is off — pick a language above to start.</p>
 
+  <button id="originalMode" data-i18n="showOriginal" disabled>Show original English</button>
   <div class="field">
     <label for="hosts" data-i18n="hostsLabel">Enabled sites (one per line)</label>
     <textarea id="hosts" rows="3" placeholder="vc.example.com&#10;ops.example.com&#10;172.20.10.50"></textarea>
@@ -31,7 +32,7 @@
     <button id="addCurrent" data-i18n="addCurrent">➕ Add current site</button>
     <button id="removeCurrent" data-i18n="removeCurrent">➖ Remove current site</button>
   </div>
-  <p class="hint" id="status"></p>
+  <p class="hint" id="status" role="status" aria-live="polite"></p>
 
   <hr />
   <label class="row">
@@ -42,6 +43,11 @@
     <button id="dump" data-i18n="dump">Export JSON</button>
     <button id="clear" data-i18n="clear">Clear</button>
   </div>
+  <details><summary data-i18n="feedbackDetails">Feedback details (optional)</summary>
+    <label for="feedbackEnvironment" data-i18n="environmentVersion">Console version</label><select id="feedbackEnvironment"><option value="unknown">—</option><option>9.1.2</option><option>9.1</option><option>9.0</option><option value="other">Other</option></select>
+    <label for="feedbackSteps" data-i18n="reproduction">Steps to reproduce (no sensitive information)</label><textarea id="feedbackSteps" maxlength="2000" rows="2"></textarea>
+  </details>
+  <button id="reports" data-i18n="reportsTitle">Coverage, terminology and dictionary history</button>
   <p class="meta" data-i18n="contribMeta">Exported JSON stays on your device.</p>
   <p class="meta" data-i18n="footMeta">Reload to apply · UI terms only, no data.</p>
 
@@ -52,7 +58,8 @@
         <button id="checkProgramUpdate" data-i18n="checkProgramUpdate">Check program update</button>
         <div class="dict-update-row"><span class="meta" id="dictInfo"></span><button id="updateDictionary" data-update-action data-i18n="updateDictionary">Update selected dictionary</button></div>
       </div>
-      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/tag/v3.4.50" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
+      <p><a href="https://chromewebstore.google.com/detail/vcf-9-ui-translator/fcpofclniofejlnhfckblonhecghkbmp" target="_blank" rel="noopener" data-i18n="updateStore">Chrome Web Store</a> · <a href="https://github.com/vcf-rosetta/vcf-rosetta/releases/latest/download/vcf-rosetta-offline.zip" target="_blank" rel="noopener" data-i18n="updateGithub">GitHub offline package</a></p>
+      <p id="dictionaryNotes" class="meta"></p>
       <p id="updateStatus" role="status" aria-live="polite"></p>
     </section>
 
@@ -90,6 +97,13 @@
     </div>
   </div>
 
+  <dialog id="exportDialog" aria-labelledby="exportTitle">
+    <h2 id="exportTitle" data-i18n="exportPreview">Preview export</h2>
+    <p data-i18n="exportReview">Review before sharing.</p>
+    <textarea id="exportPreview" rows="12" readonly aria-label="JSON"></textarea>
+    <div class="btn-grid"><button id="downloadJson" data-i18n="downloadJson">Download JSON</button><button id="cancelExport" data-i18n="cancelExport">Cancel</button></div>
+  </dialog>
+  <script src="../content/lib.js"></script>
   <script src="i18n.js"></script>
   <script src="updates.js"></script>
   <script src="popup.js"></script>
